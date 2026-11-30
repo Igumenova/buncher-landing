@@ -1,10 +1,11 @@
 const MIN_LETTER_DELAY = 60;
 const MAX_LETTER_DELAY = 130;
-const getLetterDelay = () => Math.round(
-  MIN_LETTER_DELAY + Math.random() * (MAX_LETTER_DELAY - MIN_LETTER_DELAY),
-);
+const getLetterDelay = () =>
+  Math.round(
+    MIN_LETTER_DELAY + Math.random() * (MAX_LETTER_DELAY - MIN_LETTER_DELAY),
+  );
 const LETTER_FADE_DURATION = 120;
-const HOLD_DELAY = 3000;
+const HOLD_DELAY = 1000;
 const CHANGE_DURATION = 250;
 
 export function initRotatingHeading(getHeadings, isInteractionPaused) {
@@ -45,7 +46,10 @@ export function initRotatingHeading(getHeadings, isInteractionPaused) {
   const scheduleNextPhrase = (revealDuration = 0) => {
     window.clearTimeout(nextPhraseTimeout);
     if (isMotionPaused()) return;
-    nextPhraseTimeout = window.setTimeout(startNextPhrase, revealDuration + HOLD_DELAY);
+    nextPhraseTimeout = window.setTimeout(
+      startNextPhrase,
+      revealDuration + HOLD_DELAY,
+    );
   };
 
   const render = (animate = true) => {

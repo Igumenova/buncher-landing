@@ -15,6 +15,7 @@ export const copy = {
     invalidEmail: 'Введите корректный email',
     sending: 'Отправляем…',
     success: 'Спасибо за подписку! Будем держать вас в курсе обновлений.',
+    alreadySubscribed: 'Этот email уже ожидает приглашения.',
     failure: 'Не удалось отправить. Попробуйте ещё раз.',
   },
   en: {
@@ -33,6 +34,7 @@ export const copy = {
     invalidEmail: 'Enter a valid email address',
     sending: 'Sending…',
     success: 'Thanks for subscribing! We’ll keep you posted on updates.',
+    alreadySubscribed: 'This email is already on the waitlist.',
     failure: 'Could not send. Please try again.',
   },
 };

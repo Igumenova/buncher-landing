@@ -9,6 +9,7 @@ export function initSubscribe(getCopy) {
   const description = document.getElementById("subscribe-description");
   const prompt = description.querySelector(".subscribe__prompt");
   const success = description.querySelector(".subscribe__success");
+  const duplicate = description.querySelector(".subscribe__duplicate");
   const errorMessage = description.querySelector(".subscribe__error");
   // Selection APIs require type="text", so email validation uses a separate input.
   const emailValidator = document.createElement("input");
@@ -19,12 +20,18 @@ export function initSubscribe(getCopy) {
 
   const renderStatus = () => {
     const isSuccess = state === "success";
+    const isDuplicate = state === "alreadySubscribed";
     const isError = ["invalidEmail", "failure"].includes(state);
     if (isError) errorMessage.textContent = getCopy()[state];
     description.classList.toggle("is-success", isSuccess);
+    description.classList.toggle("is-duplicate", isDuplicate);
     description.classList.toggle("is-error", isError);
-    prompt.setAttribute("aria-hidden", String(isSuccess || isError));
+    prompt.setAttribute(
+      "aria-hidden",
+      String(isSuccess || isError || isDuplicate),
+    );
     success.setAttribute("aria-hidden", String(!isSuccess));
+    duplicate.setAttribute("aria-hidden", String(!isDuplicate));
     errorMessage.setAttribute("aria-hidden", String(!isError));
     status.textContent = state ? getCopy()[state] : "";
     status.dataset.state = isError ? "error" : state;
@@ -76,8 +83,13 @@ export function initSubscribe(getCopy) {
       });
       if (!response.ok)
         throw new Error(`Lead request failed: ${response.status}`);
-      form.reset();
-      state = "success";
+      const result = await response.json();
+      if (result.alreadyExists === true) {
+        state = "alreadySubscribed";
+      } else {
+        form.reset();
+        state = "success";
+      }
     } catch {
       state = "failure";
     } finally {

@@ -491,6 +491,7 @@ button {
   line-height: 16px;
 
   &.is-success .subscribe__prompt,
+  &.is-duplicate .subscribe__prompt,
   &.is-error .subscribe__prompt {
     opacity: 0;
     transform: translateY(-3px);
@@ -498,6 +499,7 @@ button {
     transition-delay: 0s, 0s, 120ms;
   }
   &.is-success .subscribe__success,
+  &.is-duplicate .subscribe__duplicate,
   &.is-error .subscribe__error {
     opacity: 1;
     transform: translateY(0);
@@ -507,6 +509,7 @@ button {
 }
 .subscribe__prompt,
 .subscribe__success,
+.subscribe__duplicate,
 .subscribe__error {
   grid-area: 1 / 1;
   transition:
@@ -518,6 +521,7 @@ button {
   transition-delay: 100ms, 100ms, 0s;
 }
 .subscribe__success,
+.subscribe__duplicate,
 .subscribe__error {
   opacity: 0;
   transform: translateY(3px);
