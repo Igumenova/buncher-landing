@@ -9,8 +9,8 @@ export function initIconHover() {
   const hover = window.matchMedia('(hover: hover)');
 
   // Temporary preview: include the social placeholders without links.
-  document.querySelectorAll('.socials__item, .legal-dialog__close').forEach(item => {
-    const icon = item.querySelector('.socials__icon, .legal-dialog__close-icon');
+  document.querySelectorAll('.socials__item, .legal-dialog__close, .language__toggle').forEach(item => {
+    const icon = item.querySelector('.socials__icon, .legal-dialog__close-icon, .language__icon');
     if (!icon) return;
     const [x, y, width, height] = icon.getAttribute('viewBox').split(/\s+/).map(Number);
     let scale = 1;

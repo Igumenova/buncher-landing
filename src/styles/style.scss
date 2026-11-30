@@ -260,11 +260,14 @@ button {
   border: 0;
   background: transparent;
   color: var(--color-control);
-
-  img {
-    width: 36px;
-    height: 36px;
-  }
+}
+.language__icon {
+  width: 36px;
+  height: 36px;
+  overflow: visible;
+  fill: currentColor;
+  shape-rendering: geometricPrecision;
+  pointer-events: none;
 }
 .language__options {
   position: absolute;
@@ -882,7 +885,7 @@ button {
   .brand__wordmark {
     --wordmark-width: 114px;
   }
-  .language__toggle img {
+  .language__icon {
     width: 24px;
     height: 24px;
   }
