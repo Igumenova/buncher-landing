@@ -4,13 +4,13 @@ const GROW_DURATION = 180;
 const SETTLE_DURATION = 180;
 const RETURN_DURATION = 200;
 
-export function initSocialHover() {
+export function initIconHover() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hover = window.matchMedia('(hover: hover)');
 
-  // Temporary preview: include the placeholders without links.
-  document.querySelectorAll('.socials__item').forEach(item => {
-    const icon = item.querySelector('.socials__icon');
+  // Temporary preview: include the social placeholders without links.
+  document.querySelectorAll('.socials__item, .legal-dialog__close').forEach(item => {
+    const icon = item.querySelector('.socials__icon, .legal-dialog__close-icon');
     if (!icon) return;
     const [x, y, width, height] = icon.getAttribute('viewBox').split(/\s+/).map(Number);
     let scale = 1;

@@ -5,7 +5,7 @@ import { initVectorField } from './vectorField';
 import { initInputCaret } from './inputCaret';
 import { initViewportSizing } from './viewport';
 import { initRotatingHeading } from './rotatingHeading';
-import { initSocialHover } from './socialHover';
+import { initIconHover } from './iconHover';
 
 export function initLanding() {
   let locale = navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
@@ -105,6 +105,7 @@ export function initLanding() {
       openDocument = button.dataset.openLegal;
       renderLegal();
       dialog.showModal();
+      dialog.scrollTop = 0;
     });
   });
   document.querySelector('[data-close-legal]').addEventListener('click', () => dialog.close());
@@ -119,6 +120,6 @@ export function initLanding() {
   initVectorField();
   initInputCaret();
   initViewportSizing();
-  initSocialHover();
+  initIconHover();
   setLocale(locale);
 }
