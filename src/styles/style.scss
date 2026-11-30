@@ -131,7 +131,29 @@ button {
   background: url("../img/brand-symbol.svg") center / 100% 100% no-repeat;
 }
 .brand__wordmark {
-  width: 143px;
+  --wordmark-width: 143px;
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--wordmark-width) * 159 / 143);
+  height: calc(var(--wordmark-width) * 37 / 143);
+  &:lang(en) .brand__wordmark-image--ru {
+    visibility: hidden;
+  }
+  &:lang(en) .brand__wordmark-image--en {
+    visibility: visible;
+  }
+}
+.brand__wordmark-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--wordmark-width);
+  height: 100%;
+  &--en {
+    width: 100%;
+    height: calc(var(--wordmark-width) * 29 / 143);
+    visibility: hidden;
+  }
 }
 
 @supports (mask-image: url("")) {
@@ -619,7 +641,7 @@ button {
     gap: 10px;
   }
   .brand__wordmark {
-    width: 114px;
+    --wordmark-width: 114px;
   }
   .language__toggle img {
     width: 24px;
@@ -696,7 +718,7 @@ button {
     --heading-size: 32px;
   }
   .brand__wordmark {
-    width: 86px;
+    --wordmark-width: 86px;
   }
   .hero__title {
     min-height: 0;
