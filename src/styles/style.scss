@@ -17,6 +17,27 @@ $brand-edge-weight: math.div(
   initial-value: 0%;
 }
 
+@property --field-gradient-color-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b58723;
+}
+@property --field-gradient-color-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c45120;
+}
+@property --field-gradient-color-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #38179c;
+}
+@property --field-gradient-color-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #13aa87;
+}
+
 @font-face {
   font-family: "Montserrat";
   src: url("../fonts/montserrat-variable.ttf") format("truetype");
@@ -346,7 +367,7 @@ button {
 }
 .subscribe__field {
   --field-color-duration: 200ms;
-  --field-fill: var(--color-muted);
+  --field-fill: #fff;
   --field-stroke: transparent;
   --field-accent: var(--color-muted);
   position: relative;
@@ -354,6 +375,7 @@ button {
   max-width: 100%;
   height: var(--field-height);
   margin-inline: auto;
+  animation: field-gradient-flow var(--field-gradient-duration) linear infinite;
   transition: opacity 180ms ease;
 
   &:has(.subscribe__input:disabled) {
@@ -367,8 +389,13 @@ button {
   &:has(.subscribe__input[aria-invalid="true"]) {
     --field-fill: #fff;
     --field-stroke: var(--color-input-outline);
-    .subscribe__placeholder {
+    animation-play-state: paused;
+    .subscribe__gradient,
+    .subscribe__arrow-gradient {
       opacity: 0;
+    }
+    .subscribe__arrow-base {
+      opacity: 1;
     }
     .subscribe__button-outline {
       stroke: var(--field-stroke);
@@ -377,6 +404,33 @@ button {
   &:has(.subscribe__input[aria-invalid="true"]) {
     --field-stroke: var(--color-error);
     --field-accent: var(--color-error);
+  }
+}
+@keyframes field-gradient-flow {
+  0%,
+  100% {
+    --field-gradient-color-1: #b58723;
+    --field-gradient-color-2: #c45120;
+    --field-gradient-color-3: #38179c;
+    --field-gradient-color-4: #13aa87;
+  }
+  25% {
+    --field-gradient-color-1: #c45120;
+    --field-gradient-color-2: #38179c;
+    --field-gradient-color-3: #13aa87;
+    --field-gradient-color-4: #b58723;
+  }
+  50% {
+    --field-gradient-color-1: #38179c;
+    --field-gradient-color-2: #13aa87;
+    --field-gradient-color-3: #b58723;
+    --field-gradient-color-4: #c45120;
+  }
+  75% {
+    --field-gradient-color-1: #13aa87;
+    --field-gradient-color-2: #b58723;
+    --field-gradient-color-3: #c45120;
+    --field-gradient-color-4: #38179c;
   }
 }
 .subscribe__shape,
@@ -403,13 +457,22 @@ button {
   transition: stroke var(--field-color-duration) ease;
 }
 .subscribe__placeholder {
-  fill: #fff;
-  font-family: var(--font-family);
-  font-size: var(--email-size);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
+  fill: #000;
+}
+.subscribe__gradient {
   transition: opacity var(--field-color-duration) ease;
+}
+.subscribe__gradient-stop--1 {
+  stop-color: var(--field-gradient-color-1);
+}
+.subscribe__gradient-stop--2 {
+  stop-color: var(--field-gradient-color-2);
+}
+.subscribe__gradient-stop--3 {
+  stop-color: var(--field-gradient-color-3);
+}
+.subscribe__gradient-stop--4 {
+  stop-color: var(--field-gradient-color-4);
 }
 .subscribe__input {
   --input-ink: var(--color-input-inactive);
@@ -526,6 +589,14 @@ button {
   width: 7px;
   height: 12px;
   transition: transform 150ms ease;
+}
+.subscribe__arrow-base {
+  opacity: 0;
+  transition: opacity var(--field-color-duration) ease;
+}
+.subscribe__arrow-gradient {
+  color: var(--field-gradient-color-4);
+  transition: opacity var(--field-color-duration) ease;
 }
 .subscribe__description {
   display: grid;
