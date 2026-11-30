@@ -53,7 +53,14 @@ module.exports = (_env, argv = {}) => {
     optimization: {
       splitChunks: { chunks: 'all' },
       minimizer: [
-        new CssMinimizerWebpackPlugin(),
+        new CssMinimizerWebpackPlugin({
+          minimizerOptions: {
+            preset: ['default', {
+              // Typed @property initial values must retain units, including 0%.
+              convertValues: false,
+            }],
+          },
+        }),
         new TerserWebpackPlugin({ extractComments: false }),
       ],
     },
