@@ -1,3 +1,12 @@
+const MIN_LETTER_DELAY = 60;
+const MAX_LETTER_DELAY = 130;
+const getLetterDelay = () => Math.round(
+  MIN_LETTER_DELAY + Math.random() * (MAX_LETTER_DELAY - MIN_LETTER_DELAY),
+);
+const LETTER_FADE_DURATION = 120;
+const HOLD_DELAY = 3000;
+const CHANGE_DURATION = 250;
+
 export function initRotatingHeading(getHeadings, isInteractionPaused) {
   const heading = document.querySelector("[data-heading]");
   const phrase = document.querySelector("[data-rotating-title]");
@@ -6,16 +15,41 @@ export function initRotatingHeading(getHeadings, isInteractionPaused) {
   let phraseIndex = mobile.matches ? 1 : 0;
   let typingTimeout;
   let transitionTimeout;
+  let nextPhraseTimeout;
   let letters = [];
 
-  const isPaused = () =>
-    document.hidden || reducedMotion.matches || isInteractionPaused();
+  const isMotionPaused = () => document.hidden || reducedMotion.matches;
+  const isPaused = () => isMotionPaused() || isInteractionPaused();
   const showAllLetters = () => {
     window.clearTimeout(typingTimeout);
     letters.forEach((letter) => letter.classList.add("is-visible"));
   };
 
+  const startNextPhrase = () => {
+    if (isMotionPaused()) return;
+    if (isInteractionPaused()) {
+      nextPhraseTimeout = window.setTimeout(startNextPhrase, CHANGE_DURATION);
+      return;
+    }
+    phrase.classList.add("is-changing");
+    transitionTimeout = window.setTimeout(() => {
+      if (isPaused()) {
+        render(false);
+        return;
+      }
+      phraseIndex = (phraseIndex + 1) % getHeadings().length;
+      render();
+    }, CHANGE_DURATION);
+  };
+
+  const scheduleNextPhrase = (revealDuration = 0) => {
+    window.clearTimeout(nextPhraseTimeout);
+    if (isMotionPaused()) return;
+    nextPhraseTimeout = window.setTimeout(startNextPhrase, revealDuration + HOLD_DELAY);
+  };
+
   const render = (animate = true) => {
+    window.clearTimeout(nextPhraseTimeout);
     window.clearTimeout(transitionTimeout);
     window.clearTimeout(typingTimeout);
     phrase.classList.remove("is-changing");
@@ -40,20 +74,25 @@ export function initRotatingHeading(getHeadings, isInteractionPaused) {
 
     if (!animate || isPaused()) {
       showAllLetters();
+      scheduleNextPhrase();
       return;
     }
     let letterIndex = 0;
     const typeNextLetter = () => {
       if (isPaused()) {
         showAllLetters();
+        scheduleNextPhrase(LETTER_FADE_DURATION);
         return;
       }
       letters[letterIndex].classList.add("is-visible");
       letterIndex += 1;
-      if (letterIndex < letters.length)
-        typingTimeout = window.setTimeout(typeNextLetter, 95);
+      if (letterIndex < letters.length) {
+        typingTimeout = window.setTimeout(typeNextLetter, getLetterDelay());
+      } else {
+        scheduleNextPhrase(LETTER_FADE_DURATION);
+      }
     };
-    typingTimeout = window.setTimeout(typeNextLetter, 95);
+    typingTimeout = window.setTimeout(typeNextLetter, getLetterDelay());
   };
 
   mobile.addEventListener("change", () => {
@@ -62,20 +101,8 @@ export function initRotatingHeading(getHeadings, isInteractionPaused) {
   });
   reducedMotion.addEventListener("change", () => render(false));
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) render(false);
+    render(false);
   });
-  window.setInterval(() => {
-    if (isPaused()) return;
-    phrase.classList.add("is-changing");
-    transitionTimeout = window.setTimeout(() => {
-      if (isPaused()) {
-        render(false);
-        return;
-      }
-      phraseIndex = (phraseIndex + 1) % getHeadings().length;
-      render();
-    }, 250);
-  }, 2800);
 
   return { reset: () => render() };
 }

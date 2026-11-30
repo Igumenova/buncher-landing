@@ -24,7 +24,17 @@
     calc(var(--title-top) - var(--page-top) - var(--brand-height))
   );
   --hero-gap: min(5.833333vw, 12.5dvh);
-  --heading-size: clamp(48px, 5.104167vw, 98px);
+  --hero-inline-padding: 0px;
+  --heading-max-size: 98px;
+  --heading-width-ratio: 17.5;
+  --heading-size: min(
+    var(--heading-max-size),
+    calc(
+      (100vw - max(var(--page-inline), env(safe-area-inset-left)) -
+          max(var(--page-inline), env(safe-area-inset-right)) -
+          2 * var(--hero-inline-padding)) / var(--heading-width-ratio)
+    )
+  );
   --heading-line-height: 1;
   --form-width: 330px;
   --field-height: 42px;
@@ -43,7 +53,9 @@
     --brand-height: 40px;
     --hero-offset: 56px;
     --hero-gap: 42px;
-    --heading-size: clamp(30px, calc(13.377927vw - 10.167224px), 40px);
+    --hero-inline-padding: 12px;
+    --heading-max-size: 40px;
+    --heading-width-ratio: 10.65;
     --heading-line-height: 1.1;
     --form-width: 100%;
     --field-height: 38px;
