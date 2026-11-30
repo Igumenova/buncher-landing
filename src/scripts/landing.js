@@ -8,11 +8,7 @@ import { initRotatingHeading } from './rotatingHeading';
 import { initIconHover } from './iconHover';
 
 export function initLanding() {
-  let locale = navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
-  try {
-    const savedLocale = localStorage.getItem('buncher:language');
-    if (savedLocale === 'ru' || savedLocale === 'en') locale = savedLocale;
-  } catch { /* Storage may be disabled. */ }
+  let locale = document.documentElement.lang;
   const getCopy = () => copy[locale];
   const languageToggle = document.querySelector('[data-language-toggle]');
   const languageOptions = document.getElementById('language-options');
@@ -57,6 +53,9 @@ export function initLanding() {
     renderLegal();
     document.dispatchEvent(new CustomEvent('landing:language'));
   };
+
+  setLocale(locale);
+  document.documentElement.classList.remove('is-localizing');
 
   languageToggle.addEventListener('click', () => {
     const shouldOpen = languageOptions.hidden;
@@ -121,5 +120,4 @@ export function initLanding() {
   initInputCaret();
   initViewportSizing();
   initIconHover();
-  setLocale(locale);
 }

@@ -21,7 +21,7 @@ export const copy = {
   en: {
     title: 'Buncher',
     home: 'Buncher — home',
-    headings: ['Professional matchmaker', 'Workspace', 'Independent messenger'],
+    headings: ['Professional matchmaker', 'Team workspace', 'Independent messenger'],
     emailLabel: 'Email address',
     subscribe: 'Subscribe',
     subscribeDesktop: 'Subscribe for updates and join the app’s beta release',
