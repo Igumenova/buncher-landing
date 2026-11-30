@@ -305,6 +305,12 @@ button {
   max-width: 100%;
   height: var(--field-height);
   margin-inline: auto;
+  transition: opacity 180ms ease;
+
+  &:has(.subscribe__input:disabled) {
+    opacity: 0.55;
+    cursor: wait;
+  }
 
   &:focus-within,
   &:has(.subscribe__input:not(:placeholder-shown)),
@@ -447,7 +453,6 @@ button {
   }
   &:disabled {
     cursor: wait;
-    opacity: 0.6;
   }
 }
 .subscribe__button-fill {
@@ -467,11 +472,43 @@ button {
   transition: transform 150ms ease;
 }
 .subscribe__description {
+  display: grid;
   margin: 28px 0 0;
   color: var(--color-muted);
   font-size: 16px;
   font-weight: 500;
   line-height: 16px;
+
+  &.is-success .subscribe__prompt {
+    opacity: 0;
+    transform: translateY(-3px);
+    visibility: hidden;
+    transition-delay: 0s, 0s, 120ms;
+  }
+  &.is-success .subscribe__success {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    transition-delay: 100ms, 100ms, 0s;
+  }
+}
+.subscribe__prompt,
+.subscribe__success {
+  grid-area: 1 / 1;
+  transition:
+    opacity 120ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 120ms;
+}
+.subscribe__prompt {
+  transition-delay: 100ms, 100ms, 0s;
+}
+.subscribe__success {
+  opacity: 0;
+  transform: translateY(3px);
+  visibility: hidden;
+  transition-duration: 200ms, 240ms, 0s;
+  transition-delay: 0s, 0s, 200ms;
 }
 .subscribe__status {
   position: absolute;

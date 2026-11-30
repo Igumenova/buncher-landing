@@ -14,7 +14,7 @@ export const copy = {
     close: 'Закрыть',
     invalidEmail: 'Введите корректный email',
     sending: 'Отправляем…',
-    success: 'Спасибо! Мы сообщим о бета-релизе.',
+    success: 'Спасибо за подписку! Будем держать вас в курсе обновлений.',
     failure: 'Не удалось отправить. Попробуйте ещё раз.',
   },
   en: {
@@ -32,7 +32,7 @@ export const copy = {
     close: 'Close',
     invalidEmail: 'Enter a valid email address',
     sending: 'Sending…',
-    success: 'Thank you! We’ll let you know about the beta release.',
+    success: 'Thanks for subscribing! We’ll keep you posted on updates.',
     failure: 'Could not send. Please try again.',
   },
 };

@@ -6,6 +6,9 @@ export function initSubscribe(getCopy) {
   const input = form.elements.email;
   const button = form.querySelector("[data-submit]");
   const status = document.getElementById("subscribe-status");
+  const description = document.getElementById("subscribe-description");
+  const prompt = description.querySelector(".subscribe__prompt");
+  const success = description.querySelector(".subscribe__success");
   // Selection APIs require type="text", so email validation uses a separate input.
   const emailValidator = document.createElement("input");
   emailValidator.type = "email";
@@ -14,13 +17,21 @@ export function initSubscribe(getCopy) {
   let isSending = false;
 
   const renderStatus = () => {
+    const isSuccess = state === "success";
+    description.classList.toggle("is-success", isSuccess);
+    prompt.setAttribute("aria-hidden", String(isSuccess));
+    success.setAttribute("aria-hidden", String(!isSuccess));
+    status.classList.toggle(
+      "visually-hidden",
+      isSuccess || state === "sending",
+    );
     status.textContent = state ? getCopy()[state] : "";
     status.dataset.state = ["invalidEmail", "failure"].includes(state)
       ? "error"
       : state;
   };
 
-  document.addEventListener("landing:language", renderStatus);
+  document.addEventListener("landing:language", () => renderStatus());
   input.addEventListener("input", () => {
     input.removeAttribute("aria-invalid");
     if (!isSending) {
@@ -50,7 +61,7 @@ export function initSubscribe(getCopy) {
     input.removeAttribute("aria-invalid");
     isSending = true;
     button.disabled = true;
-    input.readOnly = true;
+    input.disabled = true;
     button.setAttribute("aria-busy", "true");
     state = "sending";
     renderStatus();
@@ -74,7 +85,7 @@ export function initSubscribe(getCopy) {
       window.clearTimeout(timeout);
       isSending = false;
       button.disabled = false;
-      input.readOnly = false;
+      input.disabled = false;
       button.removeAttribute("aria-busy");
       renderStatus();
     }
