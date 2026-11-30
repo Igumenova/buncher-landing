@@ -1,5 +1,21 @@
+@use "sass:math";
 @use "./tokens";
 @use "./reset";
+
+$brand-symbol-ratio: 0.95;
+$brand-gradient-angle: 105deg;
+// Project the symbol's right-center onto the gradient at 200% background width.
+$brand-edge-weight: math.div(
+  2 * $brand-symbol-ratio * math.sin($brand-gradient-angle),
+  2 * $brand-symbol-ratio * math.sin($brand-gradient-angle) +
+    math.abs(math.cos($brand-gradient-angle))
+);
+
+@property --brand-gradient-progress {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
 
 @font-face {
   font-family: "Montserrat";
@@ -125,7 +141,7 @@ button {
 }
 .brand__symbol {
   display: block;
-  width: calc(var(--brand-height) * 0.95);
+  width: calc(var(--brand-height) * #{$brand-symbol-ratio});
   height: var(--brand-height);
   flex-shrink: 0;
   background: url("../img/brand-symbol.svg") center / 100% 100% no-repeat;
@@ -156,28 +172,57 @@ button {
   }
 }
 
-@supports (mask-image: url("")) {
-  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    .brand__symbol {
-      mask: url("../img/brand-symbol.svg") center / 100% 100% no-repeat;
-      background-image: linear-gradient(
-        105deg,
-        var(--color-muted),
+@supports (mask-image: url("")) and
+  (background: color-mix(in srgb, #000, #fff)) {
+  @media (forced-colors: none) {
+    .brand__wordmark-image {
+      opacity: 0;
+    }
+    .brand__wordmark::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--wordmark-width);
+      height: 100%;
+      mask: url("../img/brand-wordmark-ru.svg") center / 100% 100% no-repeat;
+      background-color: color-mix(
+        in srgb,
         var(--color-text),
         var(--color-muted)
+          calc(var(--brand-gradient-progress) * #{$brand-edge-weight})
       );
-      background-size: 200% 100%;
-      animation: brand-gradient-flow var(--brand-gradient-duration) ease-in-out
-        infinite alternate;
+    }
+    .brand__wordmark:lang(en)::after {
+      width: 100%;
+      height: calc(var(--wordmark-width) * 29 / 143);
+      mask-image: url("../img/brand-wordmark-en.svg");
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .brand {
+        animation: brand-gradient-flow var(--brand-gradient-duration) ease-in-out
+          infinite alternate;
+      }
+      .brand__symbol {
+        mask: url("../img/brand-symbol.svg") center / 100% 100% no-repeat;
+        background-image: linear-gradient(
+          $brand-gradient-angle,
+          var(--color-muted),
+          var(--color-text),
+          var(--color-muted)
+        );
+        background-size: 200% 100%;
+        background-position: var(--brand-gradient-progress) 50%;
+      }
     }
   }
 }
 @keyframes brand-gradient-flow {
   from {
-    background-position: 0% 50%;
+    --brand-gradient-progress: 0%;
   }
   to {
-    background-position: 100% 50%;
+    --brand-gradient-progress: 100%;
   }
 }
 
