@@ -299,6 +299,7 @@ button {
 .subscribe__field {
   --field-fill: var(--color-muted);
   --field-stroke: transparent;
+  --field-accent: var(--color-muted);
   position: relative;
   width: var(--form-width);
   max-width: 100%;
@@ -307,7 +308,8 @@ button {
 
   &:focus-within,
   &:has(.subscribe__input:not(:placeholder-shown)),
-  &:has(.subscribe__input:is(:autofill, :-webkit-autofill)) {
+  &:has(.subscribe__input:is(:autofill, :-webkit-autofill)),
+  &:has(.subscribe__input[aria-invalid="true"]) {
     --field-fill: #fff;
     --field-stroke: var(--color-input-outline);
     .subscribe__shape-outline {
@@ -317,14 +319,15 @@ button {
       opacity: 0;
     }
     .subscribe__button-outline {
-      stroke: var(--color-input-outline);
+      stroke: var(--field-stroke);
     }
     .subscribe__input {
       box-shadow: 0 0 0 1000px #fff inset;
     }
   }
-  &:has([aria-invalid="true"]) {
+  &:has(.subscribe__input[aria-invalid="true"]) {
     --field-stroke: var(--color-error);
+    --field-accent: var(--color-error);
   }
 }
 .subscribe__shape,
@@ -371,7 +374,7 @@ button {
   clip-path: url(#email-field-clip);
   color: var(--input-ink);
   -webkit-text-fill-color: var(--input-ink);
-  caret-color: var(--color-muted);
+  caret-color: var(--field-accent);
   font-size: 18px;
   font-weight: 400;
   line-height: var(--field-height);
@@ -380,6 +383,9 @@ button {
   }
   &:focus {
     --input-ink: var(--color-input-active);
+  }
+  &[aria-invalid="true"] {
+    --input-ink: var(--color-error);
   }
   &:-webkit-autofill {
     box-shadow: 0 0 0 1000px #fff inset;
@@ -395,7 +401,7 @@ button {
   top: 50%;
   width: 3px;
   transform: translateY(-50%);
-  background: var(--color-muted);
+  background: var(--field-accent);
   pointer-events: none;
   animation: input-caret-blink 1.05s step-end infinite;
 }
@@ -430,7 +436,7 @@ button {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-muted);
+  color: var(--field-accent);
   &::before {
     content: "";
     position: absolute;
