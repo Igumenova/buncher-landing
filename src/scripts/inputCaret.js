@@ -14,7 +14,7 @@ export function initInputCaret() {
     const focused = document.activeElement === input;
     const selection = input.selectionStart !== input.selectionEnd;
     if (!focused || selection || isComposing || input.readOnly || input.disabled) {
-      caret.hidden = true;
+      caret.classList.add('is-hidden');
       return;
     }
     const style = getComputedStyle(input);
@@ -25,7 +25,7 @@ export function initInputCaret() {
     const end = input.getBoundingClientRect().width - parseFloat(style.paddingRight);
     const left = start + measure.getBoundingClientRect().width - input.scrollLeft;
     const caretWidth = parseFloat(getComputedStyle(caret).width);
-    caret.hidden = left < start - 1 || left > end + 1;
+    caret.classList.toggle('is-hidden', left < start - 1 || left > end + 1);
     caret.style.left = `${Math.min(end - caretWidth, Math.max(start, left))}px`;
     caret.style.height = `${parseFloat(style.fontSize) * 1.1}px`;
   };

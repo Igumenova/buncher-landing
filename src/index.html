@@ -4,7 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="Банчер — рабочее пространство и нишевый матчмейкер. Подпишитесь на обновления приложения." />
+    <meta name="description" content="Банчер — профессиональный матчмейкер, рабочее пространство и независимый мессенджер. Подпишитесь на обновления приложения." />
+    <link rel="preload" href="<%= require('./fonts/montserrat-latin-cyrillic.woff2') %>" as="font" type="font/woff2" crossorigin />
+    <style>
+      html.is-localizing [data-copy],
+      html.is-localizing [data-heading] { visibility: hidden; }
+    </style>
+    <script id="initial-locale">
+      (() => {
+        let locale = navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+        try {
+          const saved = localStorage.getItem('buncher:language');
+          if (saved === 'ru' || saved === 'en') locale = saved;
+        } catch { /* Storage may be disabled. */ }
+        document.documentElement.lang = locale;
+        document.documentElement.classList.add('is-localizing');
+      })();
+    </script>
     <link rel="icon" href="img/favicons/favicon.ico?v=2" sizes="any" />
     <link rel="icon" href="img/favicons/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="img/favicons/apple-touch-icon.png" />
@@ -18,11 +34,17 @@
       <header class="site-header">
         <a class="brand" href="./" aria-label="Банчер — главная">
           <span class="brand__symbol" aria-hidden="true"></span>
-          <img class="brand__wordmark" src="img/brand-wordmark-ru.svg" alt="банчер" width="143" height="37" />
+          <span class="brand__wordmark" aria-hidden="true">
+            <img class="brand__wordmark-image brand__wordmark-image--ru" src="img/brand-wordmark-ru.svg" alt="" width="143" height="37" />
+            <img class="brand__wordmark-image brand__wordmark-image--en" src="img/brand-wordmark-en.svg" alt="" width="159" height="29" />
+          </span>
         </a>
         <div class="language">
           <button class="language__toggle" type="button" aria-label="Выбрать язык" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options" data-language-toggle>
-            <img src="img/ui/language.svg" width="36" height="36" alt="" />
+            <svg class="language__icon" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+              <path d="M33.6319 30.4873L27.3038 15.1592C27.1869 14.8761 26.9887 14.6341 26.7341 14.4638C26.4796 14.2935 26.1802 14.2026 25.874 14.2026C25.5678 14.2026 25.2684 14.2935 25.0139 14.4638C24.7593 14.6341 24.5611 14.8761 24.4442 15.1592L18.1161 30.4873C18.0374 30.6753 17.9966 30.877 17.9961 31.0807C17.9956 31.2845 18.0353 31.4864 18.1131 31.6748C18.1908 31.8631 18.305 32.0343 18.4491 32.1784C18.5932 32.3225 18.7643 32.4367 18.9527 32.5145C19.141 32.5922 19.3429 32.632 19.5467 32.6315C19.7505 32.631 19.9521 32.5903 20.1401 32.5116C20.3281 32.4329 20.4987 32.3179 20.6421 32.1731C20.7855 32.0283 20.8988 31.8566 20.9757 31.6679L22.2645 28.5467H29.4835L30.7723 31.6679C30.8892 31.9511 31.0874 32.1932 31.3421 32.3636C31.5967 32.5339 31.8961 32.6249 32.2025 32.6248C32.4567 32.6247 32.7069 32.5619 32.931 32.442C33.1552 32.3221 33.3463 32.1489 33.4876 31.9376C33.6288 31.7262 33.7158 31.4834 33.7409 31.2304C33.7659 30.9775 33.7283 30.7222 33.6312 30.4873H33.6319ZM23.5421 25.4529L25.8744 19.8033L28.2066 25.4529H23.5421Z"/>
+              <path d="M18.8325 24.1116C19.0728 23.7796 19.1716 23.3659 19.1071 22.9611C19.0427 22.5564 18.8202 22.1938 18.4887 21.953C18.4746 21.9424 17.434 21.1704 15.923 19.511C18.7109 15.7366 20.2901 11.4427 20.9341 9.42187H23.2031C23.6134 9.42187 24.0068 9.2589 24.2969 8.96881C24.587 8.67871 24.75 8.28526 24.75 7.875C24.75 7.46474 24.587 7.07129 24.2969 6.78119C24.0068 6.4911 23.6134 6.32812 23.2031 6.32812H15.0469V4.92187C15.0469 4.51162 14.8839 4.11816 14.5938 3.82807C14.3037 3.53797 13.9103 3.375 13.5 3.375C13.0897 3.375 12.6963 3.53797 12.4062 3.82807C12.1161 4.11816 11.9531 4.51162 11.9531 4.92187V6.32812H3.79688C3.38662 6.32812 2.99316 6.4911 2.70307 6.78119C2.41297 7.07129 2.25 7.46474 2.25 7.875C2.25 8.28526 2.41297 8.67871 2.70307 8.96881C2.99316 9.2589 3.38662 9.42187 3.79688 9.42187H17.666C16.9966 11.3168 15.7641 14.3086 13.8839 17.0409C11.6754 14.1103 10.8548 12.214 10.8485 12.1985C10.6868 11.8249 10.3844 11.53 10.0067 11.3779C9.62905 11.2258 9.20666 11.2288 8.83115 11.3861C8.45564 11.5434 8.15729 11.8424 8.0008 12.2183C7.84432 12.5941 7.84232 13.0165 7.99523 13.3938C8.03602 13.4909 9.01828 15.8006 11.712 19.2952C11.7766 19.3788 11.8406 19.4604 11.9046 19.542C9.14555 22.6603 6.43852 24.5946 5.30578 25.219C4.94559 25.4154 4.6782 25.7469 4.56243 26.1405C4.44665 26.5341 4.49198 26.9576 4.68844 27.3178C4.88489 27.678 5.21639 27.9454 5.61 28.0612C6.0036 28.1769 6.42708 28.1316 6.78727 27.9352C6.93914 27.8522 10.2045 26.0445 13.9331 21.9171C15.5166 23.6102 16.605 24.409 16.6704 24.4554C16.8349 24.5749 17.0214 24.6608 17.2192 24.7082C17.4169 24.7555 17.6221 24.7634 17.8229 24.7314C18.0237 24.6994 18.2162 24.6281 18.3895 24.5217C18.5627 24.4152 18.7133 24.2756 18.8325 24.1109V24.1116Z"/>
+            </svg>
           </button>
           <div class="language__options" id="language-options" role="menu" aria-label="Язык" hidden>
             <button type="button" lang="en" role="menuitemradio" data-language="en" aria-checked="false" tabindex="-1" aria-label="English">EN</button>
@@ -32,34 +54,53 @@
       </header>
 
       <main class="hero">
-        <h1 class="hero__title" aria-label="Рабочее пространство. Нишевый матчмейкер." data-heading>
-          <span class="hero__phrase" aria-hidden="true" data-rotating-title>Рабочее пространство</span>
+        <h1 class="hero__title" aria-label="Профессиональный матчмейкер. Рабочее пространство. Независимый мессенджер." data-heading>
+          <span class="hero__phrase" aria-hidden="true" data-rotating-title>Профессиональный матчмейкер</span>
         </h1>
         <div class="subscribe">
           <form class="subscribe__form" id="subscribe-form" novalidate>
             <label class="visually-hidden" for="email" data-copy="emailLabel">Электронная почта</label>
             <div class="subscribe__field">
               <svg class="subscribe__shape" viewBox="0 0 330 42" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-field-shape>
-                <defs><clipPath id="email-field-clip" clipPathUnits="userSpaceOnUse"><path data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" /></clipPath></defs>
+                <defs>
+                  <clipPath id="email-field-clip" clipPathUnits="userSpaceOnUse"><path data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" /></clipPath>
+                  <linearGradient id="email-field-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100%" y2="0" color-interpolation="sRGB">
+                    <stop class="subscribe__gradient-stop--1" offset="12.02%" stop-color="#b58723" />
+                    <stop class="subscribe__gradient-stop--2" offset="38.94%" stop-color="#c45120" />
+                    <stop class="subscribe__gradient-stop--3" offset="66.83%" stop-color="#38179c" />
+                    <stop class="subscribe__gradient-stop--4" offset="91.35%" stop-color="#13aa87" />
+                  </linearGradient>
+                </defs>
                 <path class="subscribe__shape-fill" data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" />
-                <text class="subscribe__placeholder" x="0" y="50%" dominant-baseline="central" clip-path="url(#email-field-clip)">EMAIL</text>
+                <g class="subscribe__gradient">
+                  <rect x="-1" y="-1" width="332" height="44" fill="url(#email-field-gradient)" clip-path="url(#email-field-clip)" data-field-gradient-fill />
+                  <text class="subscribe__placeholder" x="12.95584" y="50%" dominant-baseline="central" data-field-placeholder>EMAIL</text>
+                </g>
               </svg>
-              <input class="subscribe__input" id="email" name="email" type="text" dir="ltr" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="EMAIL" aria-describedby="subscribe-description subscribe-status" required />
+              <input class="subscribe__input" id="email" name="email" type="text" dir="ltr" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="EMAIL" aria-describedby="subscribe-description" required />
               <svg class="subscribe__outline" viewBox="0 0 330 42" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-field-shape>
                 <path class="subscribe__shape-outline" data-field-outline />
                 <path class="subscribe__button-fill" data-button-fill />
                 <path class="subscribe__button-outline" data-button-outline />
               </svg>
-              <span class="subscribe__caret" aria-hidden="true" hidden></span>
+              <span class="subscribe__caret is-hidden" aria-hidden="true"></span>
               <button class="subscribe__submit" type="submit" aria-label="Подписаться" data-submit>
-                <img class="subscribe__arrow" src="img/ui/submit-arrow.svg" width="7" height="11" alt="" />
+                <svg class="subscribe__arrow" width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true" focusable="false">
+                  <path class="subscribe__arrow-base" d="M1.00082 1.57895L5.42188 6L1.00082 10.42105" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path class="subscribe__arrow-gradient" d="M1.00082 1.57895L5.42188 6L1.00082 10.42105" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
               </button>
             </div>
             <p class="subscribe__description" id="subscribe-description">
-              <span class="desktop-copy" data-copy="subscribeDesktop">Подписаться на обновления и стать участником бета-релиза приложения</span>
-              <span class="mobile-copy" data-copy="subscribeMobile">Подписаться на обновления и принять участие в бета-релизе приложения</span>
+              <span class="subscribe__prompt">
+                <span class="desktop-copy" data-copy="subscribeDesktop">Подписаться на обновления и стать участником бета-релиза приложения</span>
+                <span class="mobile-copy" data-copy="subscribeMobile">Подписаться на обновления и принять&#10;участие в бета-релизе приложения</span>
+              </span>
+              <span class="subscribe__success" data-copy="success" aria-hidden="true">Спасибо за подписку! Будем держать вас в курсе обновлений.</span>
+              <span class="subscribe__duplicate" data-copy="alreadySubscribed" aria-hidden="true">Этот email уже ожидает приглашения.</span>
+              <span class="subscribe__error" aria-hidden="true"></span>
             </p>
-            <p class="subscribe__status" id="subscribe-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <p class="subscribe__status visually-hidden" id="subscribe-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </div>
       </main>
@@ -71,12 +112,20 @@
         </nav>
         <div class="socials" aria-label="Социальные сети">
           <span class="socials__item socials__item--threads" role="img" aria-label="Threads" data-pending-link="threads">
-            <img class="socials__icon" src="img/socials/threads-icon.svg" width="27" height="30" alt="" />
+            <svg class="socials__icon" width="27" height="30" viewBox="-5.4 -6 37.8 42" aria-hidden="true" focusable="false"><path d="M21.3013 13.8708C21.2639 9.51389 18.9094 6.88833 14.9326 6.88833C12.2782 6.88833 10.0458 8.09278 8.87325 10.0125L11.4432 11.81C12.1091 10.7561 13.0283 9.88083 14.7167 9.88083C16.6207 9.88083 17.6056 10.9442 17.8869 12.9203C16.9676 12.7792 16.0484 12.7039 15.1012 12.7039C9.96108 12.7039 7.54121 15.0378 7.54121 18.1242C7.54121 21.2106 9.96108 23.1117 13.5256 23.1117C17.4369 23.1117 19.7724 20.4675 20.7292 17.1925C21.7235 17.6442 22.4082 18.6981 22.4082 20.2792C22.4082 24.5139 17.5402 26.8194 13.4131 26.8194C7.3258 26.8194 3.34879 22.8106 3.34879 16.2894C3.34879 8.3 8.61077 3.18083 15.683 3.18083C20.4291 3.18083 22.774 5.27 24.3685 8.07417L26.9949 6.22972C25.2595 2.59722 21.3857 0 15.5703 0C6.30303 0 0 6.59667 0 16.1669C0 24.9186 6.17179 30 13.5256 30C19.6035 30 25.7473 26.4431 25.7473 20.3544C25.7473 17.1739 23.9277 15.0658 21.3013 13.8708ZM13.4129 19.9403C12.0717 19.9403 10.8897 19.3003 10.8897 18.1242C10.8897 16.2703 13.1595 15.7058 15.3825 15.7058C16.2267 15.7058 17.0521 15.7622 17.7836 15.9222C17.2584 18.3311 15.7015 19.9403 13.4129 19.9403Z"/></svg>
           </span>
-          <a class="socials__item" href="https://www.facebook.com/buncherapp/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="socials__icon" src="img/socials/facebook-icon.svg" width="30" height="30" alt="" /></a>
-          <span class="socials__item" role="img" aria-label="X" data-pending-link="x"><img class="socials__icon" src="img/socials/x-icon.svg" width="30" height="28" alt="" /></span>
-          <a class="socials__item" href="https://www.linkedin.com/showcase/buncher-app-ru" target="_blank" rel="noopener noreferrer" aria-label="Банчер в LinkedIn" data-linkedin><img class="socials__icon" src="img/socials/linkedIn-icon.svg" width="30" height="30" alt="" /></a>
-          <a class="socials__item" href="https://vk.com/buncher_app" target="_blank" rel="noopener noreferrer" aria-label="Банчер во ВКонтакте"><img class="socials__icon" src="img/socials/vk-icon.svg" width="30" height="30" alt="" /></a>
+          <a class="socials__item socials__item--facebook" href="https://www.facebook.com/buncherapp/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg class="socials__icon" width="30" height="30" viewBox="-6 -6 42 42" aria-hidden="true" focusable="false"><path d="M30 15C30 6.71572 23.2843 0 15 0C6.71572 0 0 6.71572 0 15C0 22.4868 5.48525 28.6925 12.6562 29.8178V19.3359H8.84765V15H12.6562V11.6953C12.6562 7.93594 14.8957 5.85938 18.322 5.85938C19.9626 5.85938 21.6797 6.15234 21.6797 6.15234V9.84375H19.7883C17.925 9.84375 17.3437 11.0001 17.3437 12.1875V15H21.5039L20.8389 19.3359H17.3437V29.8178C24.5147 28.6925 30 22.4868 30 15Z"/></svg>
+          </a>
+          <span class="socials__item" role="img" aria-label="X" data-pending-link="x">
+            <svg class="socials__icon" width="30" height="28" viewBox="-6 -5.6 42 39.2" aria-hidden="true" focusable="false"><path d="M0.0707501 0L11.2745 15.4338L0 27.9821H2.53743L12.4082 16.9959L20.3835 27.9821H29.0185L17.1844 11.6802L27.6786 0H25.1412L16.0507 10.1181L8.70573 0H0.0707501ZM3.80223 1.92564H7.76916L25.2865 26.0562H21.3195L3.80223 1.92564Z"/></svg>
+          </span>
+          <a class="socials__item socials__item--linkedin" href="https://www.linkedin.com/showcase/buncher-app-ru" target="_blank" rel="noopener noreferrer" aria-label="Банчер в LinkedIn" data-linkedin>
+            <svg class="socials__icon" width="30" height="30" viewBox="-6 -6 42 42" aria-hidden="true" focusable="false"><path d="M27.7793 0H2.21484C0.990234 0 0 0.966797 0 2.16211V27.832C0 29.0273 0.990234 30 2.21484 30H27.7793C29.0039 30 30 29.0273 30 27.8379V2.16211C30 0.966797 29.0039 0 27.7793 0ZM8.90039 25.5645H4.44727V11.2441H8.90039V25.5645ZM6.67383 9.29297C5.24414 9.29297 4.08984 8.13867 4.08984 6.71484C4.08984 5.29102 5.24414 4.13672 6.67383 4.13672C8.09766 4.13672 9.25195 5.29102 9.25195 6.71484C9.25195 8.13281 8.09766 9.29297 6.67383 9.29297ZM25.5644 25.5645H21.1172V18.6035C21.1172 16.9453 21.0879 14.8066 18.8027 14.8066C16.4883 14.8066 16.1367 16.6172 16.1367 18.4863V25.5645H11.6953V11.2441H15.9609V13.2012H16.0195C16.6113 12.0762 18.0645 10.8867 20.2266 10.8867C24.7324 10.8867 25.5644 13.8516 25.5644 17.707V25.5645V25.5645Z"/></svg>
+          </a>
+          <a class="socials__item socials__item--vk" href="https://vk.com/buncher_app" target="_blank" rel="noopener noreferrer" aria-label="Банчер во ВКонтакте">
+            <svg class="socials__icon" width="30" height="30" viewBox="-6 -6 42 42" aria-hidden="true" focusable="false"><path d="M2.10883 2.10883C0 4.21766 0 7.61175 0 14.4V15.6C0 22.3883 0 25.7823 2.10883 27.8912C4.21766 30 7.61175 30 14.4 30H15.6C22.3882 30 25.7823 30 27.8912 27.8912C30 25.7823 30 22.3883 30 15.6V14.4C30 7.61175 30 4.21766 27.8912 2.10883C25.7823 0 22.3882 0 15.6 0H14.4C7.61175 0 4.21766 0 2.10883 2.10883ZM5.06257 9.12506C5.22507 16.9251 9.12506 21.6126 15.9626 21.6126H16.3501V17.1501C18.8626 17.4001 20.7625 19.2376 21.525 21.6126H25.0751C24.1001 18.0626 21.5374 16.1001 19.9374 15.3501C21.5374 14.4251 23.7874 12.1751 24.3249 9.12506H21.0999C20.3999 11.6001 18.3251 13.8501 16.3501 14.0626V9.12506H13.125V17.7751C11.125 17.2751 8.60006 14.8501 8.48756 9.12506H5.06257Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+          </a>
         </div>
       </footer>
     </div>
@@ -85,8 +134,19 @@
 
     <dialog class="legal-dialog" aria-labelledby="legal-title" data-legal-dialog>
       <div class="legal-dialog__header">
-        <h2 id="legal-title"></h2>
-        <button class="legal-dialog__close" type="button" aria-label="Закрыть" data-close-legal>×</button>
+        <h2 class="visually-hidden" id="legal-title"></h2>
+        <button class="legal-dialog__close" type="button" aria-label="Закрыть" data-close-legal>
+          <svg class="legal-dialog__close-shape" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="legal-close-stroke" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="34">
+                <path d="M34 17C34 28.05 28.05 34 17 34C5.95 34 0 28.05 0 17C0 5.95 5.95 0 17 0C28.05 0 34 5.95 34 17Z" fill="white" />
+              </mask>
+            </defs>
+            <path d="M34 17C34 28.05 28.05 34 17 34C5.95 34 0 28.05 0 17C0 5.95 5.95 0 17 0C28.05 0 34 5.95 34 17Z" fill="var(--legal-surface-muted)" stroke="var(--color-background)" stroke-width="10" vector-effect="non-scaling-stroke" paint-order="stroke" />
+            <path d="M34 17C34 28.05 28.05 34 17 34C5.95 34 0 28.05 0 17C0 5.95 5.95 0 17 0C28.05 0 34 5.95 34 17Z" stroke="var(--color-background)" stroke-width="2" vector-effect="non-scaling-stroke" mask="url(#legal-close-stroke)" />
+          </svg>
+          <svg class="legal-dialog__close-icon" width="28" height="28" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/></svg>
+        </button>
       </div>
       <div class="legal-dialog__content" data-legal-content></div>
     </dialog>

@@ -6,6 +6,11 @@ export function initSubscribe(getCopy) {
   const input = form.elements.email;
   const button = form.querySelector("[data-submit]");
   const status = document.getElementById("subscribe-status");
+  const description = document.getElementById("subscribe-description");
+  const prompt = description.querySelector(".subscribe__prompt");
+  const success = description.querySelector(".subscribe__success");
+  const duplicate = description.querySelector(".subscribe__duplicate");
+  const errorMessage = description.querySelector(".subscribe__error");
   // Selection APIs require type="text", so email validation uses a separate input.
   const emailValidator = document.createElement("input");
   emailValidator.type = "email";
@@ -14,13 +19,25 @@ export function initSubscribe(getCopy) {
   let isSending = false;
 
   const renderStatus = () => {
+    const isSuccess = state === "success";
+    const isDuplicate = state === "alreadySubscribed";
+    const isError = ["invalidEmail", "failure"].includes(state);
+    if (isError) errorMessage.textContent = getCopy()[state];
+    description.classList.toggle("is-success", isSuccess);
+    description.classList.toggle("is-duplicate", isDuplicate);
+    description.classList.toggle("is-error", isError);
+    prompt.setAttribute(
+      "aria-hidden",
+      String(isSuccess || isError || isDuplicate),
+    );
+    success.setAttribute("aria-hidden", String(!isSuccess));
+    duplicate.setAttribute("aria-hidden", String(!isDuplicate));
+    errorMessage.setAttribute("aria-hidden", String(!isError));
     status.textContent = state ? getCopy()[state] : "";
-    status.dataset.state = ["invalidEmail", "failure"].includes(state)
-      ? "error"
-      : state;
+    status.dataset.state = isError ? "error" : state;
   };
 
-  document.addEventListener("landing:language", renderStatus);
+  document.addEventListener("landing:language", () => renderStatus());
   input.addEventListener("input", () => {
     input.removeAttribute("aria-invalid");
     if (!isSending) {
@@ -50,7 +67,7 @@ export function initSubscribe(getCopy) {
     input.removeAttribute("aria-invalid");
     isSending = true;
     button.disabled = true;
-    input.readOnly = true;
+    input.disabled = true;
     button.setAttribute("aria-busy", "true");
     state = "sending";
     renderStatus();
@@ -66,15 +83,20 @@ export function initSubscribe(getCopy) {
       });
       if (!response.ok)
         throw new Error(`Lead request failed: ${response.status}`);
-      form.reset();
-      state = "success";
+      const result = await response.json();
+      if (result.alreadyExists === true) {
+        state = "alreadySubscribed";
+      } else {
+        form.reset();
+        state = "success";
+      }
     } catch {
       state = "failure";
     } finally {
       window.clearTimeout(timeout);
       isSending = false;
       button.disabled = false;
-      input.readOnly = false;
+      input.disabled = false;
       button.removeAttribute("aria-busy");
       renderStatus();
     }

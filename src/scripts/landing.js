@@ -5,13 +5,10 @@ import { initVectorField } from './vectorField';
 import { initInputCaret } from './inputCaret';
 import { initViewportSizing } from './viewport';
 import { initRotatingHeading } from './rotatingHeading';
+import { initIconHover } from './iconHover';
 
 export function initLanding() {
-  let locale = navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
-  try {
-    const savedLocale = localStorage.getItem('buncher:language');
-    if (savedLocale === 'ru' || savedLocale === 'en') locale = savedLocale;
-  } catch { /* Storage may be disabled. */ }
+  let locale = document.documentElement.lang;
   const getCopy = () => copy[locale];
   const languageToggle = document.querySelector('[data-language-toggle]');
   const languageOptions = document.getElementById('language-options');
@@ -19,7 +16,7 @@ export function initLanding() {
   let openDocument = null;
   const rotatingHeading = initRotatingHeading(
     () => getCopy().headings,
-    () => dialog.open || Boolean(document.activeElement?.closest('.subscribe__form')),
+    () => dialog.open,
   );
 
   const renderLegal = () => {
@@ -56,6 +53,9 @@ export function initLanding() {
     renderLegal();
     document.dispatchEvent(new CustomEvent('landing:language'));
   };
+
+  setLocale(locale);
+  document.documentElement.classList.remove('is-localizing');
 
   languageToggle.addEventListener('click', () => {
     const shouldOpen = languageOptions.hidden;
@@ -104,6 +104,7 @@ export function initLanding() {
       openDocument = button.dataset.openLegal;
       renderLegal();
       dialog.showModal();
+      dialog.scrollTop = 0;
     });
   });
   document.querySelector('[data-close-legal]').addEventListener('click', () => dialog.close());
@@ -118,5 +119,5 @@ export function initLanding() {
   initVectorField();
   initInputCaret();
   initViewportSizing();
-  setLocale(locale);
+  initIconHover();
 }
