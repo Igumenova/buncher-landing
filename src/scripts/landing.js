@@ -19,7 +19,7 @@ export function initLanding() {
   let openDocument = null;
   const rotatingHeading = initRotatingHeading(
     () => getCopy().headings,
-    () => dialog.open || Boolean(document.activeElement?.closest('.subscribe__form')),
+    () => dialog.open,
   );
 
   const renderLegal = () => {
