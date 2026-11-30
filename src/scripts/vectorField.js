@@ -6,10 +6,8 @@ export function initVectorField() {
   const outerOutline = field.querySelector('[data-field-outline]');
   const buttonFill = field.querySelector('[data-button-fill]');
   const buttonOutline = field.querySelector('[data-button-outline]');
-  const gradientFill = field.querySelector('[data-field-gradient-fill]');
-  const mask = field.querySelector('[data-field-mask]');
   const placeholder = field.querySelector('[data-field-placeholder]');
-  const placeholderInkLeft = placeholder.querySelector('path').getBBox().x;
+  const textMeasure = document.createElement('canvas').getContext('2d');
   const number = value => Number(value.toFixed(5));
 
   const shape = (x, y, width, height, button = false) => {
@@ -35,16 +33,13 @@ export function initVectorField() {
     if (width <= 1 || height <= 1) return;
     layers.forEach(svg => svg.setAttribute('viewBox', `0 0 ${number(width)} ${number(height)}`));
     fills.forEach(path => path.setAttribute('d', shape(0, 0, width, height)));
-    [gradientFill, mask].forEach(element => {
-      element.setAttribute('width', number(width + 2));
-      element.setAttribute('height', number(height + 2));
-    });
     const style = getComputedStyle(field);
-    const emailSize = parseFloat(style.getPropertyValue('--email-size'));
     const emailInset = parseFloat(style.getPropertyValue('--email-left-inset'));
-    // Align the visible letter edge, accounting for the outline's side bearing.
-    const placeholderLeft = emailInset - placeholderInkLeft * emailSize;
-    placeholder.setAttribute('transform', `translate(${number(placeholderLeft)} ${number(height / 2)}) scale(${emailSize})`);
+    const textStyle = getComputedStyle(placeholder);
+    textMeasure.font = `${textStyle.fontWeight} ${textStyle.fontSize} ${textStyle.fontFamily}`;
+    // Text has a side bearing before the visible edge of the E.
+    const placeholderLeft = emailInset + textMeasure.measureText(placeholder.textContent).actualBoundingBoxLeft;
+    placeholder.setAttribute('x', number(placeholderLeft));
     outerOutline.setAttribute('d', shape(0.5, 0.5, width - 1, height - 1));
     const inset = parseFloat(style.getPropertyValue('--submit-inset'));
     const size = height - 2 * inset;
@@ -59,4 +54,9 @@ export function initVectorField() {
   }).observe(field);
   const { width, height } = field.getBoundingClientRect();
   resize(width, height);
+  document.fonts.ready.then(() => {
+    const bounds = field.getBoundingClientRect();
+    resize(bounds.width, bounds.height);
+    placeholder.classList.add('is-ready');
+  });
 }

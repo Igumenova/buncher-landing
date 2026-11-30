@@ -54,16 +54,12 @@
                     <stop class="subscribe__gradient-stop--3" offset="66.83%" stop-color="#38179c" />
                     <stop class="subscribe__gradient-stop--4" offset="91.35%" stop-color="#13aa87" />
                   </linearGradient>
-                  <mask id="email-field-mask" maskUnits="userSpaceOnUse" x="-1" y="-1" width="332" height="44" mask-type="luminance" data-field-mask>
-                    <path data-field-path fill="#fff" d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" />
-                    <!-- EMAIL outlines from the bundled Montserrat at weight 600, in em units. -->
-                    <g class="subscribe__placeholder" transform="translate(12.95584 21) scale(64)" data-field-placeholder>
-                      <path d="M0.09444 0.3585V-0.3415H0.6051V-0.23228H0.2237V0.24928H0.61897V0.3585ZM0.21379 0.05628V-0.05016H0.56236V0.05628ZM0.76444 0.3585V-0.3415H0.87137L1.17749 0.16948H1.12077L1.42237 -0.3415H1.5293L1.53043 0.3585H1.40685L1.40572 -0.1481H1.43189L1.17623 0.27896H1.11751L0.85821 -0.1481H0.88802V0.3585ZM1.61993 0.3585 1.93464 -0.3415H2.06303L2.3786 0.3585H2.24257L1.97216 -0.27216H2.02411L1.75371 0.3585ZM1.76536 0.19645 1.80011 0.09436H2.17784L2.21346 0.19645ZM2.46844 0.3585V-0.3415H2.59822V0.3585ZM2.78744 0.3585V-0.3415H2.91722V0.24864H3.28284V0.3585Z" />
-                    </g>
-                  </mask>
                 </defs>
                 <path class="subscribe__shape-fill" data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" />
-                <rect class="subscribe__gradient" x="-1" y="-1" width="332" height="44" fill="url(#email-field-gradient)" mask="url(#email-field-mask)" data-field-gradient-fill />
+                <g class="subscribe__gradient">
+                  <path fill="url(#email-field-gradient)" data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" />
+                  <text class="subscribe__placeholder" x="12.95584" y="50%" dominant-baseline="central" clip-path="url(#email-field-clip)" data-field-placeholder>EMAIL</text>
+                </g>
               </svg>
               <input class="subscribe__input" id="email" name="email" type="text" dir="ltr" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="EMAIL" aria-describedby="subscribe-description" required />
               <svg class="subscribe__outline" viewBox="0 0 330 42" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-field-shape>

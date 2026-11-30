@@ -460,7 +460,16 @@ button {
   transition: stroke var(--field-color-duration) ease;
 }
 .subscribe__placeholder {
-  fill: #000;
+  fill: var(--field-fill);
+  font-family: var(--font-family);
+  font-size: var(--email-size);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  visibility: hidden;
+  &.is-ready {
+    visibility: visible;
+  }
 }
 .subscribe__gradient {
   transition: opacity var(--field-color-duration) ease;
