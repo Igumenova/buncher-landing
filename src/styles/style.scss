@@ -565,6 +565,7 @@ button {
   gap: var(--social-gap);
 }
 .socials__item {
+  --social-brand-color: #000;
   position: relative;
   display: grid;
   place-items: center;
@@ -573,19 +574,46 @@ button {
   height: var(--social-size);
   color: var(--color-text);
   text-decoration: none;
+  transition: color 180ms ease;
   &--threads {
     width: calc(var(--social-size) * 0.9);
   }
-  &[href]::before {
+  &--facebook {
+    --social-brand-color: #0866ff;
+  }
+  &--linkedin {
+    --social-brand-color: #0a66c2;
+  }
+  &--vk {
+    --social-brand-color: #0077ff;
+  }
+  &::before {
     content: "";
     position: absolute;
     inset: -7px;
   }
+  &:focus-visible {
+    color: var(--social-brand-color);
+  }
+  @media (hover: hover) {
+    &:hover {
+      color: var(--social-brand-color);
+    }
+  }
 }
 .socials__icon {
+  // The fixed viewport and viewBox have 20% padding on every side.
+  // Only the SVG coordinates animate; layout and raster layers never scale.
+  position: absolute;
+  inset: -20%;
   display: block;
-  width: 100%;
-  height: auto;
+  width: 140%;
+  height: 140%;
+  max-width: none;
+  overflow: visible;
+  fill: currentColor;
+  shape-rendering: geometricPrecision;
+  pointer-events: none;
 }
 
 .legal-dialog {
