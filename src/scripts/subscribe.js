@@ -9,6 +9,7 @@ export function initSubscribe(getCopy) {
   const description = document.getElementById("subscribe-description");
   const prompt = description.querySelector(".subscribe__prompt");
   const success = description.querySelector(".subscribe__success");
+  const errorMessage = description.querySelector(".subscribe__error");
   // Selection APIs require type="text", so email validation uses a separate input.
   const emailValidator = document.createElement("input");
   emailValidator.type = "email";
@@ -18,17 +19,15 @@ export function initSubscribe(getCopy) {
 
   const renderStatus = () => {
     const isSuccess = state === "success";
+    const isError = ["invalidEmail", "failure"].includes(state);
+    if (isError) errorMessage.textContent = getCopy()[state];
     description.classList.toggle("is-success", isSuccess);
-    prompt.setAttribute("aria-hidden", String(isSuccess));
+    description.classList.toggle("is-error", isError);
+    prompt.setAttribute("aria-hidden", String(isSuccess || isError));
     success.setAttribute("aria-hidden", String(!isSuccess));
-    status.classList.toggle(
-      "visually-hidden",
-      isSuccess || state === "sending",
-    );
+    errorMessage.setAttribute("aria-hidden", String(!isError));
     status.textContent = state ? getCopy()[state] : "";
-    status.dataset.state = ["invalidEmail", "failure"].includes(state)
-      ? "error"
-      : state;
+    status.dataset.state = isError ? "error" : state;
   };
 
   document.addEventListener("landing:language", () => renderStatus());

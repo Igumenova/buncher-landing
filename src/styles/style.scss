@@ -297,6 +297,7 @@ button {
   margin: 0;
 }
 .subscribe__field {
+  --field-color-duration: 200ms;
   --field-fill: var(--color-muted);
   --field-stroke: transparent;
   --field-accent: var(--color-muted);
@@ -318,17 +319,11 @@ button {
   &:has(.subscribe__input[aria-invalid="true"]) {
     --field-fill: #fff;
     --field-stroke: var(--color-input-outline);
-    .subscribe__shape-outline {
-      display: block;
-    }
     .subscribe__placeholder {
       opacity: 0;
     }
     .subscribe__button-outline {
       stroke: var(--field-stroke);
-    }
-    .subscribe__input {
-      box-shadow: 0 0 0 1000px #fff inset;
     }
   }
   &:has(.subscribe__input[aria-invalid="true"]) {
@@ -350,13 +345,14 @@ button {
 }
 .subscribe__shape-fill {
   fill: var(--field-fill);
+  transition: fill var(--field-color-duration) ease;
 }
 .subscribe__shape-outline {
-  display: none;
   fill: none;
   stroke: var(--field-stroke);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
+  transition: stroke var(--field-color-duration) ease;
 }
 .subscribe__placeholder {
   fill: #fff;
@@ -365,6 +361,7 @@ button {
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0;
+  transition: opacity var(--field-color-duration) ease;
 }
 .subscribe__input {
   --input-ink: var(--color-input-inactive);
@@ -384,6 +381,10 @@ button {
   font-size: 18px;
   font-weight: 400;
   line-height: var(--field-height);
+  transition:
+    color var(--field-color-duration) ease,
+    -webkit-text-fill-color var(--field-color-duration) ease,
+    caret-color var(--field-color-duration) ease;
   &::placeholder {
     opacity: 0;
   }
@@ -410,6 +411,11 @@ button {
   background: var(--field-accent);
   pointer-events: none;
   animation: input-caret-blink 1.05s step-end infinite;
+  transition: background-color var(--field-color-duration) ease;
+  &.is-hidden {
+    visibility: hidden;
+    animation: none;
+  }
 }
 .subscribe__measure {
   position: fixed;
@@ -443,6 +449,7 @@ button {
   border: 0;
   background: transparent;
   color: var(--field-accent);
+  transition: color var(--field-color-duration) ease;
   &::before {
     content: "";
     position: absolute;
@@ -463,6 +470,7 @@ button {
   stroke: transparent;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
+  transition: stroke var(--field-color-duration) ease;
 }
 .subscribe__arrow {
   position: relative;
@@ -479,13 +487,15 @@ button {
   font-weight: 500;
   line-height: 16px;
 
-  &.is-success .subscribe__prompt {
+  &.is-success .subscribe__prompt,
+  &.is-error .subscribe__prompt {
     opacity: 0;
     transform: translateY(-3px);
     visibility: hidden;
     transition-delay: 0s, 0s, 120ms;
   }
-  &.is-success .subscribe__success {
+  &.is-success .subscribe__success,
+  &.is-error .subscribe__error {
     opacity: 1;
     transform: translateY(0);
     visibility: visible;
@@ -493,7 +503,8 @@ button {
   }
 }
 .subscribe__prompt,
-.subscribe__success {
+.subscribe__success,
+.subscribe__error {
   grid-area: 1 / 1;
   transition:
     opacity 120ms ease,
@@ -503,23 +514,16 @@ button {
 .subscribe__prompt {
   transition-delay: 100ms, 100ms, 0s;
 }
-.subscribe__success {
+.subscribe__success,
+.subscribe__error {
   opacity: 0;
   transform: translateY(3px);
   visibility: hidden;
   transition-duration: 200ms, 240ms, 0s;
   transition-delay: 0s, 0s, 200ms;
 }
-.subscribe__status {
-  position: absolute;
-  inset: calc(100% + 12px) 0 auto;
-  margin: 0;
-  color: var(--color-text);
-  font-size: 14px;
-  line-height: 18px;
-  &[data-state="error"] {
-    color: var(--color-error);
-  }
+.subscribe__error {
+  color: var(--color-error);
 }
 .mobile-copy {
   display: none;
