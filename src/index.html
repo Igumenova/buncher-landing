@@ -73,8 +73,8 @@
                 </defs>
                 <path class="subscribe__shape-fill" data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" />
                 <g class="subscribe__gradient">
-                  <path fill="url(#email-field-gradient)" data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" />
-                  <text class="subscribe__placeholder" x="12.95584" y="50%" dominant-baseline="central" clip-path="url(#email-field-clip)" data-field-placeholder>EMAIL</text>
+                  <rect x="-1" y="-1" width="332" height="44" fill="url(#email-field-gradient)" clip-path="url(#email-field-clip)" data-field-gradient-fill />
+                  <text class="subscribe__placeholder" x="12.95584" y="50%" dominant-baseline="central" data-field-placeholder>EMAIL</text>
                 </g>
               </svg>
               <input class="subscribe__input" id="email" name="email" type="text" dir="ltr" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="EMAIL" aria-describedby="subscribe-description" required />
@@ -94,7 +94,7 @@
             <p class="subscribe__description" id="subscribe-description">
               <span class="subscribe__prompt">
                 <span class="desktop-copy" data-copy="subscribeDesktop">Подписаться на обновления и стать участником бета-релиза приложения</span>
-                <span class="mobile-copy" data-copy="subscribeMobile">Подписаться на обновления и принять участие в бета-релизе приложения</span>
+                <span class="mobile-copy" data-copy="subscribeMobile">Подписаться на обновления и принять&#10;участие в бета-релизе приложения</span>
               </span>
               <span class="subscribe__success" data-copy="success" aria-hidden="true">Спасибо за подписку! Будем держать вас в курсе обновлений.</span>
               <span class="subscribe__duplicate" data-copy="alreadySubscribed" aria-hidden="true">Этот email уже ожидает приглашения.</span>
@@ -136,6 +136,15 @@
       <div class="legal-dialog__header">
         <h2 class="visually-hidden" id="legal-title"></h2>
         <button class="legal-dialog__close" type="button" aria-label="Закрыть" data-close-legal>
+          <svg class="legal-dialog__close-shape" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="legal-close-stroke" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="34">
+                <path d="M34 17C34 28.05 28.05 34 17 34C5.95 34 0 28.05 0 17C0 5.95 5.95 0 17 0C28.05 0 34 5.95 34 17Z" fill="white" />
+              </mask>
+            </defs>
+            <path d="M34 17C34 28.05 28.05 34 17 34C5.95 34 0 28.05 0 17C0 5.95 5.95 0 17 0C28.05 0 34 5.95 34 17Z" fill="var(--legal-surface-muted)" stroke="var(--color-background)" stroke-width="10" vector-effect="non-scaling-stroke" paint-order="stroke" />
+            <path d="M34 17C34 28.05 28.05 34 17 34C5.95 34 0 28.05 0 17C0 5.95 5.95 0 17 0C28.05 0 34 5.95 34 17Z" stroke="var(--color-background)" stroke-width="2" vector-effect="non-scaling-stroke" mask="url(#legal-close-stroke)" />
+          </svg>
           <svg class="legal-dialog__close-icon" width="28" height="28" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/></svg>
         </button>
       </div>
