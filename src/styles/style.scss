@@ -371,7 +371,7 @@ button {
   clip-path: url(#email-field-clip);
   color: var(--input-ink);
   -webkit-text-fill-color: var(--input-ink);
-  caret-color: var(--color-input-active);
+  caret-color: var(--color-muted);
   font-size: 18px;
   font-weight: 400;
   line-height: var(--field-height);
@@ -395,7 +395,7 @@ button {
   top: 50%;
   width: 3px;
   transform: translateY(-50%);
-  background: var(--color-input-active);
+  background: var(--color-muted);
   pointer-events: none;
   animation: input-caret-blink 1.05s step-end infinite;
 }
