@@ -8,7 +8,6 @@ export function initIconHover() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hover = window.matchMedia('(hover: hover)');
 
-  // Temporary preview: include the social placeholders without links.
   document.querySelectorAll('.socials__item, .legal-dialog__close, .language__toggle').forEach(item => {
     const icon = item.querySelector('.socials__icon, .legal-dialog__close-icon, .language__icon');
     if (!icon) return;
