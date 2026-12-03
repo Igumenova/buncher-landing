@@ -180,7 +180,7 @@ button {
   display: inline-flex;
   align-items: flex-end;
   height: var(--brand-height);
-  gap: 15px;
+  gap: calc(var(--brand-height) * 15 / 52);
   color: inherit;
   text-decoration: none;
 }
@@ -193,7 +193,7 @@ button {
   background: var(--brand-symbol-image) center / 100% 100% no-repeat;
 }
 .brand__wordmark {
-  --wordmark-width: 143px;
+  --wordmark-width: calc(var(--brand-height) * 143 / 52);
   --wordmark-height: calc(var(--wordmark-width) * 37 / 143);
   --wordmark-mask: url("../img/brand-wordmark-ru.svg");
   position: relative;
