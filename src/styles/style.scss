@@ -5,11 +5,13 @@
 $brand-symbol-ratio: 0.95;
 $brand-gradient-angle: 105deg;
 // Project the symbol's right-center onto the gradient at 200% background width.
-$brand-edge-weight: math.div(
-  2 * $brand-symbol-ratio * math.sin($brand-gradient-angle),
-  2 * $brand-symbol-ratio * math.sin($brand-gradient-angle) +
-    math.abs(math.cos($brand-gradient-angle))
-);
+@function brand-edge-weight($ratio) {
+  @return math.div(
+    2 * $ratio * math.sin($brand-gradient-angle),
+    2 * $ratio * math.sin($brand-gradient-angle) +
+      math.abs(math.cos($brand-gradient-angle))
+  );
+}
 
 @property --brand-gradient-progress {
   syntax: "<percentage>";
@@ -174,6 +176,7 @@ button {
 }
 
 .brand {
+  --brand-edge-weight: #{brand-edge-weight($brand-symbol-ratio)};
   display: inline-flex;
   align-items: flex-end;
   height: var(--brand-height);
@@ -182,18 +185,21 @@ button {
   text-decoration: none;
 }
 .brand__symbol {
+  --brand-symbol-image: url("../img/brand-symbol.svg");
   display: block;
   width: calc(var(--brand-height) * #{$brand-symbol-ratio});
   height: var(--brand-height);
   flex-shrink: 0;
-  background: url("../img/brand-symbol.svg") center / 100% 100% no-repeat;
+  background: var(--brand-symbol-image) center / 100% 100% no-repeat;
 }
 .brand__wordmark {
   --wordmark-width: 143px;
+  --wordmark-height: calc(var(--wordmark-width) * 37 / 143);
+  --wordmark-mask: url("../img/brand-wordmark-ru.svg");
   position: relative;
   flex-shrink: 0;
   width: calc(var(--wordmark-width) * 159 / 143);
-  height: calc(var(--wordmark-width) * 37 / 143);
+  height: var(--wordmark-height);
   &:lang(en) .brand__wordmark-image--ru {
     visibility: hidden;
   }
@@ -227,12 +233,12 @@ button {
       left: 0;
       width: var(--wordmark-width);
       height: 100%;
-      mask: url("../img/brand-wordmark-ru.svg") center / 100% 100% no-repeat;
+      mask: var(--wordmark-mask) center / 100% 100% no-repeat;
       background-color: color-mix(
         in srgb,
         var(--color-text),
         var(--color-muted)
-          calc(var(--brand-gradient-progress) * #{$brand-edge-weight})
+          calc(var(--brand-gradient-progress) * var(--brand-edge-weight))
       );
     }
     .brand__wordmark:lang(en)::after {
@@ -246,7 +252,7 @@ button {
           infinite alternate;
       }
       .brand__symbol {
-        mask: url("../img/brand-symbol.svg") center / 100% 100% no-repeat;
+        mask: var(--brand-symbol-image) center / 100% 100% no-repeat;
         background-image: linear-gradient(
           $brand-gradient-angle,
           var(--color-muted),
@@ -923,10 +929,17 @@ button {
     );
   }
   .brand {
+    --brand-edge-weight: #{brand-edge-weight(math.div(35, 36))};
     gap: 10px;
   }
+  .brand__symbol {
+    --brand-symbol-image: url("../img/brand-symbol-mobile.svg");
+    width: calc(var(--brand-height) * 35 / 36);
+  }
   .brand__wordmark {
-    --wordmark-width: 114px;
+    --wordmark-width: 94px;
+    --wordmark-height: calc(var(--wordmark-width) * 24 / 94);
+    --wordmark-mask: url("../img/brand-wordmark-ru-mobile.svg");
   }
   .language {
     // Align the 24px icon independently of its 44px hit target.

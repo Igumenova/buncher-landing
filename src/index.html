@@ -35,7 +35,10 @@
         <a class="brand" href="./" aria-label="Банчер — главная">
           <span class="brand__symbol" aria-hidden="true"></span>
           <span class="brand__wordmark" aria-hidden="true">
-            <img class="brand__wordmark-image brand__wordmark-image--ru" src="img/brand-wordmark-ru.svg" alt="" width="143" height="37" />
+            <picture>
+              <source media="(max-width: 767px)" srcset="img/brand-wordmark-ru-mobile.svg" />
+              <img class="brand__wordmark-image brand__wordmark-image--ru" src="img/brand-wordmark-ru.svg" alt="" width="143" height="37" />
+            </picture>
             <img class="brand__wordmark-image brand__wordmark-image--en" src="img/brand-wordmark-en.svg" alt="" width="159" height="29" />
           </span>
         </a>
