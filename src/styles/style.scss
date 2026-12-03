@@ -81,6 +81,12 @@ button {
   height: 100vh;
   height: var(--viewport-height, 100dvh);
   overflow: hidden;
+  // One timeline keeps the field and page rails in sync, including during focus.
+  animation: field-gradient-flow var(--field-gradient-duration) linear infinite;
+
+  &:has(.subscribe__input:focus) .page-rail::before {
+    opacity: 1;
+  }
 }
 
 .page-rail {
@@ -90,6 +96,21 @@ button {
   overflow: hidden;
   background: var(--rail-background);
   pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--field-gradient-color-1) 12.02%,
+      var(--field-gradient-color-2) 38.94%,
+      var(--field-gradient-color-3) 66.83%,
+      var(--field-gradient-color-4) 91.35%
+    );
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
 
   &--top {
     background: var(--rail-top-background, var(--rail-background));
@@ -379,7 +400,6 @@ button {
   max-width: min(100%, var(--form-max-width));
   aspect-ratio: var(--field-aspect-ratio);
   margin-inline: auto;
-  animation: field-gradient-flow var(--field-gradient-duration) linear infinite;
   transition: opacity 180ms ease;
 
   &:has(.subscribe__input:disabled) {
@@ -393,7 +413,6 @@ button {
   &:has(.subscribe__input[aria-invalid="true"]) {
     --field-fill: #fff;
     --field-stroke: var(--color-input-outline);
-    animation-play-state: paused;
     .subscribe__gradient,
     .subscribe__arrow-gradient {
       opacity: 0;
