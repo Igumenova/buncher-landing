@@ -50,6 +50,11 @@ export function initSubscribe(getCopy) {
     event.preventDefault();
     if (isSending) return;
 
+    const shouldDismissKeyboard = window.matchMedia(
+      "(max-width: 767px), (pointer: coarse)",
+    ).matches;
+    if (shouldDismissKeyboard) input.blur();
+
     const email = input.value.trim();
     input.value = email;
     emailValidator.value = email;
@@ -60,7 +65,7 @@ export function initSubscribe(getCopy) {
       state = "invalidEmail";
       input.setAttribute("aria-invalid", "true");
       renderStatus();
-      input.focus();
+      if (!shouldDismissKeyboard) input.focus();
       return;
     }
 

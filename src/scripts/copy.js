@@ -2,7 +2,7 @@ export const copy = {
   ru: {
     title: 'Банчер',
     home: 'Банчер — главная',
-    headings: ['Профессиональный матчмейкер', 'Рабочее пространство', 'Независимый мессенджер'],
+    headings: ['Мессенджер', 'Воркспейс', 'Матчмейкер'],
     emailLabel: 'Электронная почта',
     subscribe: 'Подписаться',
     subscribeDesktop: 'Подписаться на обновления и стать участником бета-релиза приложения',
@@ -21,7 +21,7 @@ export const copy = {
   en: {
     title: 'Buncher',
     home: 'Buncher — home',
-    headings: ['Professional matchmaker', 'Team workspace', 'Independent messenger'],
+    headings: ['Messenger', 'Workspace', 'Matchmaker'],
     emailLabel: 'Email address',
     subscribe: 'Subscribe',
     subscribeDesktop: 'Subscribe for updates and join the app’s beta release',
