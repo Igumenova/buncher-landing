@@ -955,6 +955,16 @@ button {
   .hero__word {
     display: block;
   }
+  .subscribe,
+  .subscribe__form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .subscribe__field {
+    flex-shrink: 0;
+  }
   .subscribe__input {
     font-size: max(16px, calc(16px * var(--field-scale)));
   }
@@ -962,10 +972,10 @@ button {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     margin-inline: calc(-1 * var(--hero-inline-padding));
-    margin-top: 19px;
+    margin-block: auto;
+    padding-block: 19px;
     font-size: 14px;
     line-height: 16px;
-
   }
   .subscribe__prompt {
     width: max-content;
