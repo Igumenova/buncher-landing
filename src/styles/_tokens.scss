@@ -25,21 +25,8 @@
   );
   --hero-gap: min(5.833333vw, 12.5dvh);
   --hero-inline-padding: 0px;
-  --heading-max-size: 98px;
-  --heading-width-ratio: 17.5;
-  --heading-size: min(
-    var(--heading-max-size),
-    calc(
-      (
-          100vw - max(var(--page-inline), env(safe-area-inset-left)) - max(
-              var(--page-inline),
-              env(safe-area-inset-right)
-            ) -
-            2 * var(--hero-inline-padding)
-        ) /
-        var(--heading-width-ratio)
-    )
-  );
+  // Desktop reference: 98px at 1920px, bounded by the mobile heading size.
+  --heading-size: clamp(42px, calc(100vw * 98 / 1920), 98px);
   --heading-line-height: 1;
   --form-max-width: 330px;
   --form-width: var(--form-max-width);
@@ -61,11 +48,11 @@
     --page-bottom: max(22px, env(safe-area-inset-bottom));
     --brand-height: 40px;
     --hero-offset: 51px;
-    --hero-gap: 27px;
+    --hero-gap: 44px;
     --hero-inline-padding: 12px;
-    --heading-max-size: 40px;
-    --heading-width-ratio: 10.65;
-    --heading-line-height: 1.1;
+    // Mobile reference: 42px / 44px at 375px.
+    --heading-size: min(42px, calc(100vw * 42 / 375));
+    --heading-line-height: calc(var(--heading-size) * 44 / 42);
     --form-width: 100%;
     --field-aspect-ratio: 7.5;
     --field-height: 38px;
