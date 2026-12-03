@@ -373,7 +373,7 @@ button {
   --field-color-duration: 200ms;
   --field-fill: #fff;
   --field-stroke: transparent;
-  --field-accent: var(--color-muted);
+  --field-accent: var(--field-stroke);
   position: relative;
   width: var(--form-width);
   max-width: min(100%, var(--form-max-width));
@@ -407,7 +407,6 @@ button {
   }
   &:has(.subscribe__input[aria-invalid="true"]) {
     --field-stroke: var(--color-error);
-    --field-accent: var(--color-error);
   }
 }
 @keyframes field-gradient-flow {
