@@ -363,12 +363,13 @@ button {
   white-space: nowrap;
   opacity: 1;
   transform: translateY(0);
-  transition:
-    opacity 250ms ease,
-    transform 250ms ease;
+  transition: opacity 250ms ease;
   &.is-changing {
     opacity: 0;
     transform: translateY(-6px);
+    transition:
+      opacity 250ms ease,
+      transform 250ms ease;
   }
 }
 .hero__word {
