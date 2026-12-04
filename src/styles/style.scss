@@ -915,10 +915,9 @@ button {
   }
 }
 @media (max-width: 767px) {
-  .landing::after {
-    display: none;
-  }
   .landing {
+    // Paint the shadow with the panel to keep their edges together when zoomed.
+    box-shadow: var(--rail-shadow-top);
     padding-top: max(
       0px,
       calc(var(--page-top) - var(--rail-top-size, var(--rail-height)))
@@ -927,6 +926,11 @@ button {
       0px,
       calc(var(--page-bottom) - var(--rail-bottom-size, var(--rail-height)))
     );
+
+    &::before,
+    &::after {
+      display: none;
+    }
   }
   .brand {
     --brand-edge-weight: #{brand-edge-weight(math.div(35, 36))};

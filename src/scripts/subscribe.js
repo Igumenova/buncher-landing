@@ -1,3 +1,5 @@
+import { waitForKeyboardDismissal } from "./viewport";
+
 const leadsEndpoint = "https://85-209-150-81.sslip.io/landing/leads";
 // const leadsEndpoint = "http://localhost:4001/leads";
 
@@ -11,17 +13,25 @@ export function initSubscribe(getCopy) {
   const success = description.querySelector(".subscribe__success");
   const duplicate = description.querySelector(".subscribe__duplicate");
   const errorMessage = description.querySelector(".subscribe__error");
+  const coarsePointer = window.matchMedia("(pointer: coarse)");
   // Selection APIs require type="text", so email validation uses a separate input.
   const emailValidator = document.createElement("input");
   emailValidator.type = "email";
   emailValidator.required = true;
   let state = "";
   let isSending = false;
+  let keyboardDismissal;
 
-  const renderStatus = () => {
+  const renderStatus = ({ announce = true } = {}) => {
     const isSuccess = state === "success";
     const isDuplicate = state === "alreadySubscribed";
     const isError = ["invalidEmail", "failure"].includes(state);
+    if (announce) {
+      status.textContent = state ? getCopy()[state] : "";
+      status.dataset.state = isError ? "error" : state;
+    }
+    if (keyboardDismissal) return;
+
     if (isError) errorMessage.textContent = getCopy()[state];
     description.classList.toggle("is-success", isSuccess);
     description.classList.toggle("is-duplicate", isDuplicate);
@@ -33,14 +43,24 @@ export function initSubscribe(getCopy) {
     success.setAttribute("aria-hidden", String(!isSuccess));
     duplicate.setAttribute("aria-hidden", String(!isDuplicate));
     errorMessage.setAttribute("aria-hidden", String(!isError));
-    status.textContent = state ? getCopy()[state] : "";
-    status.dataset.state = isError ? "error" : state;
   };
 
   document.addEventListener("landing:language", () => renderStatus());
+  button.addEventListener("pointerdown", (event) => {
+    // Keep the email focused while a desktop mouse press activates submit.
+    if (
+      !coarsePointer.matches &&
+      event.pointerType === "mouse" &&
+      event.button === 0 &&
+      document.activeElement === input
+    ) {
+      event.preventDefault();
+    }
+  });
   input.addEventListener("input", () => {
     input.removeAttribute("aria-invalid");
     if (!isSending) {
+      keyboardDismissal = undefined;
       state = "";
       renderStatus();
     }
@@ -50,10 +70,19 @@ export function initSubscribe(getCopy) {
     event.preventDefault();
     if (isSending) return;
 
-    const shouldDismissKeyboard = window.matchMedia(
-      "(max-width: 767px), (pointer: coarse)",
-    ).matches;
-    if (shouldDismissKeyboard) input.blur();
+    const isTouchDevice = coarsePointer.matches;
+    if (isTouchDevice) {
+      const dismissal = waitForKeyboardDismissal();
+      if (dismissal) {
+        keyboardDismissal = dismissal;
+        dismissal.then(() => {
+          if (keyboardDismissal !== dismissal) return;
+          keyboardDismissal = undefined;
+          renderStatus({ announce: false });
+        });
+      }
+      input.blur();
+    }
 
     const email = input.value.trim();
     input.value = email;
@@ -65,7 +94,7 @@ export function initSubscribe(getCopy) {
       state = "invalidEmail";
       input.setAttribute("aria-invalid", "true");
       renderStatus();
-      if (!shouldDismissKeyboard) input.focus();
+      if (!isTouchDevice) input.focus();
       return;
     }
 
