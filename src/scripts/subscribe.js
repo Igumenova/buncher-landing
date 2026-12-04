@@ -1,3 +1,5 @@
+import { waitForKeyboardDismissal } from "./viewport";
+
 const leadsEndpoint = "https://85-209-150-81.sslip.io/landing/leads";
 // const leadsEndpoint = "http://localhost:4001/leads";
 
@@ -17,11 +19,18 @@ export function initSubscribe(getCopy) {
   emailValidator.required = true;
   let state = "";
   let isSending = false;
+  let keyboardDismissal;
 
-  const renderStatus = () => {
+  const renderStatus = ({ announce = true } = {}) => {
     const isSuccess = state === "success";
     const isDuplicate = state === "alreadySubscribed";
     const isError = ["invalidEmail", "failure"].includes(state);
+    if (announce) {
+      status.textContent = state ? getCopy()[state] : "";
+      status.dataset.state = isError ? "error" : state;
+    }
+    if (keyboardDismissal) return;
+
     if (isError) errorMessage.textContent = getCopy()[state];
     description.classList.toggle("is-success", isSuccess);
     description.classList.toggle("is-duplicate", isDuplicate);
@@ -33,14 +42,13 @@ export function initSubscribe(getCopy) {
     success.setAttribute("aria-hidden", String(!isSuccess));
     duplicate.setAttribute("aria-hidden", String(!isDuplicate));
     errorMessage.setAttribute("aria-hidden", String(!isError));
-    status.textContent = state ? getCopy()[state] : "";
-    status.dataset.state = isError ? "error" : state;
   };
 
   document.addEventListener("landing:language", () => renderStatus());
   input.addEventListener("input", () => {
     input.removeAttribute("aria-invalid");
     if (!isSending) {
+      keyboardDismissal = undefined;
       state = "";
       renderStatus();
     }
@@ -50,10 +58,21 @@ export function initSubscribe(getCopy) {
     event.preventDefault();
     if (isSending) return;
 
-    const shouldDismissKeyboard = window.matchMedia(
-      "(max-width: 767px), (pointer: coarse)",
-    ).matches;
-    if (shouldDismissKeyboard) input.blur();
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+    const shouldDismissKeyboard =
+      isTouchDevice || window.matchMedia("(max-width: 767px)").matches;
+    if (shouldDismissKeyboard) {
+      const dismissal = isTouchDevice ? waitForKeyboardDismissal() : undefined;
+      if (dismissal) {
+        keyboardDismissal = dismissal;
+        dismissal.then(() => {
+          if (keyboardDismissal !== dismissal) return;
+          keyboardDismissal = undefined;
+          renderStatus({ announce: false });
+        });
+      }
+      input.blur();
+    }
 
     const email = input.value.trim();
     input.value = email;
