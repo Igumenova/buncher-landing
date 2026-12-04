@@ -13,6 +13,7 @@ export function initSubscribe(getCopy) {
   const success = description.querySelector(".subscribe__success");
   const duplicate = description.querySelector(".subscribe__duplicate");
   const errorMessage = description.querySelector(".subscribe__error");
+  const coarsePointer = window.matchMedia("(pointer: coarse)");
   // Selection APIs require type="text", so email validation uses a separate input.
   const emailValidator = document.createElement("input");
   emailValidator.type = "email";
@@ -45,6 +46,17 @@ export function initSubscribe(getCopy) {
   };
 
   document.addEventListener("landing:language", () => renderStatus());
+  button.addEventListener("pointerdown", (event) => {
+    // Keep the email focused while a desktop mouse press activates submit.
+    if (
+      !coarsePointer.matches &&
+      event.pointerType === "mouse" &&
+      event.button === 0 &&
+      document.activeElement === input
+    ) {
+      event.preventDefault();
+    }
+  });
   input.addEventListener("input", () => {
     input.removeAttribute("aria-invalid");
     if (!isSending) {
@@ -58,11 +70,9 @@ export function initSubscribe(getCopy) {
     event.preventDefault();
     if (isSending) return;
 
-    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-    const shouldDismissKeyboard =
-      isTouchDevice || window.matchMedia("(max-width: 767px)").matches;
-    if (shouldDismissKeyboard) {
-      const dismissal = isTouchDevice ? waitForKeyboardDismissal() : undefined;
+    const isTouchDevice = coarsePointer.matches;
+    if (isTouchDevice) {
+      const dismissal = waitForKeyboardDismissal();
       if (dismissal) {
         keyboardDismissal = dismissal;
         dismissal.then(() => {
@@ -84,7 +94,7 @@ export function initSubscribe(getCopy) {
       state = "invalidEmail";
       input.setAttribute("aria-invalid", "true");
       renderStatus();
-      if (!shouldDismissKeyboard) input.focus();
+      if (!isTouchDevice) input.focus();
       return;
     }
 
