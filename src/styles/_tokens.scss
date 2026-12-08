@@ -1,7 +1,7 @@
 :root {
   --font-family: "Montserrat", Arial, sans-serif;
   --color-text: #0075c9;
-  --color-muted: #90bad8;
+  --color-muted: #b5c8d7;
   --color-control: #384d60;
   --color-input-outline: #b5c8d7;
   --color-input-text: #7e8994;
@@ -14,17 +14,19 @@
   --rail-shadow-bottom: 0 1px 0px rgb(222, 226, 229);
   --page-inline: clamp(48px, 6.25vw, 120px);
   --page-bottom: 16px;
-  --header-top: clamp(27px, 2.1875vw, 42px);
+  // At 1920px, the language icon starts 50px from the top.
+  --header-top: clamp(27px, 2.54vw, 48.625px);
+  --brand-line-height: 40px;
   --language-icon-size: 36px;
-  --hero-offset: 43px;
-  --hero-logo-width: 77px;
-  --hero-logo-height: 80px;
-  --hero-logo-gap: 45px;
+  --hero-offset: 48px;
+  --hero-logo-width: 68.625px;
+  --hero-logo-height: 72px;
+  --hero-logo-gap: 47px;
   --hero-gap: 77px;
   --hero-inline-padding: 0px;
-  // Desktop reference: 98px at 1920px, bounded by the mobile heading size.
-  --heading-size: clamp(42px, calc(100vw * 98 / 1920), 98px);
-  --heading-line-height: 1;
+  // Interpolate between the 1535px and 1920px desktop widths.
+  --heading-size: clamp(78px, calc(78px + (100vw - 1535px) * 20 / 385), 98px);
+  --heading-line-height: 98px;
   --field-gradient-duration: 8s;
   --social-size: 30px;
   --social-gap: 28px;
@@ -36,15 +38,16 @@
     --page-inline: 26px;
     --page-bottom: max(22px, env(safe-area-inset-bottom));
     --header-top: max(22px, env(safe-area-inset-top));
+    --brand-line-height: 31px;
     --language-icon-size: 25px;
-    --hero-offset: 7px;
-    --hero-logo-width: 57.19px;
-    --hero-logo-height: 60px;
-    --hero-logo-gap: 6px;
-    --hero-gap: 51px;
+    --hero-offset: 20px;
+    --hero-logo-width: 43.84375px;
+    --hero-logo-height: 46px;
+    --hero-logo-gap: 11px;
+    --hero-gap: 40px;
     --hero-inline-padding: 12px;
-    // Mobile reference: 43px / 64px at 375px.
-    --heading-size: min(43px, calc(100vw * 43 / 375));
-    --heading-line-height: calc(var(--heading-size) * 64 / 43);
+    // Leave room for the longest heading on very narrow screens.
+    --heading-size: min(43px, calc(100vw * 43 / 345));
+    --heading-line-height: 64px;
   }
 }
