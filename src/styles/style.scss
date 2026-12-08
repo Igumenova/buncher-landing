@@ -311,7 +311,7 @@ button {
   --field-outline-image: url("../img/ui/email-outline-desktop.svg");
   --field-color-duration: 200ms;
   --field-accent: var(--color-input-outline);
-  --input-inset: 5.8%;
+  --input-inset: 18px;
   --input-size: 14px;
   // Coordinates from the SVG viewBox keep the submit control aligned at any width.
   --submit-center-x: calc(100% * 309.6 / var(--field-width));
@@ -389,7 +389,7 @@ button {
   }
 }
 .subscribe__input {
-  --input-ink: var(--color-input-inactive);
+  --input-ink: var(--color-input-text);
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -409,15 +409,12 @@ button {
   font-size: var(--input-size);
   font-weight: 400;
   line-height: normal;
+  text-transform: uppercase;
   transition:
     color var(--field-color-duration) ease,
-    -webkit-text-fill-color var(--field-color-duration) ease,
-    caret-color var(--field-color-duration) ease;
+    -webkit-text-fill-color var(--field-color-duration) ease;
   &::placeholder {
     opacity: 0;
-  }
-  &:focus {
-    --input-ink: var(--color-input-active);
   }
   &[aria-invalid="true"] {
     --input-ink: var(--color-error);
@@ -434,7 +431,8 @@ button {
   position: absolute;
   z-index: 3;
   top: var(--submit-center-y);
-  width: 3px;
+  width: 1.5px;
+  height: 20px;
   transform: translateY(-50%);
   background: var(--field-accent);
   pointer-events: none;
@@ -819,15 +817,12 @@ button {
     --field-height: 40;
     --field-idle-image: url("../img/ui/email-idle-mobile.svg");
     --field-outline-image: url("../img/ui/email-outline-mobile.svg");
-    --input-inset: 6.2%;
+    --input-inset: 16px;
     --input-size: 16px;
     --submit-center-x: calc(100% * 280.6 / var(--field-width));
     --submit-center-y: calc(100% * 19.6 / var(--field-height));
     --submit-size: 34;
     flex-shrink: 0;
-  }
-  .subscribe__caret {
-    width: 1.78px;
   }
   .subscribe__button-shape {
     // The mobile SVGs draw the field and button outlines together.
