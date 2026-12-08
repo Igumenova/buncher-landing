@@ -1,7 +1,6 @@
 export const copy = {
   ru: {
     title: 'Банчер',
-    home: 'Банчер — главная',
     headings: ['Мессенджер', 'Воркспейс', 'Матчмейкер'],
     emailLabel: 'Электронная почта',
     subscribe: 'Подписаться',
@@ -20,7 +19,6 @@ export const copy = {
   },
   en: {
     title: 'Buncher',
-    home: 'Buncher — home',
     headings: ['Messenger', 'Workspace', 'Matchmaker'],
     emailLabel: 'Email address',
     subscribe: 'Subscribe',
