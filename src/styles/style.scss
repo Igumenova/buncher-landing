@@ -59,12 +59,12 @@ button {
 .page-shell {
   display: grid;
   grid-template-rows:
-    var(--rail-top-size, var(--rail-height)) minmax(0, 1fr)
+    var(--rail-top-size, var(--rail-height)) 1fr
     var(--rail-bottom-size, var(--rail-height));
   width: 100%;
   height: 100vh;
   height: var(--viewport-height, 100dvh);
-  overflow: hidden;
+  overflow: hidden auto;
   // Both rails share a timeline.
   animation: field-gradient-flow var(--field-gradient-duration) linear infinite;
 
@@ -108,10 +108,8 @@ button {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
   width: 100%;
-  height: 100%;
-  min-height: 0;
   // Offset the header from the viewport edge, accounting for the top rail.
   padding: max(0px, calc(var(--header-top) - var(--rail-top-size, var(--rail-height))))
     max(var(--page-inline), env(safe-area-inset-right)) var(--page-bottom)
@@ -245,7 +243,6 @@ button {
 .hero {
   display: flex;
   min-width: 0;
-  min-height: 0;
   flex-direction: column;
   align-items: center;
   padding-top: var(--hero-offset);
@@ -503,10 +500,11 @@ button {
 .subscribe__description {
   display: grid;
   margin: 28px 0 0;
-  color: var(--color-muted);
+  color: var(--color-text);
   font-size: 16px;
   font-weight: 500;
-  line-height: 18px;
+  line-height: 1;
+  letter-spacing: 0;
 
   &.is-success .subscribe__prompt,
   &.is-duplicate .subscribe__prompt,
@@ -805,13 +803,6 @@ button {
     align-items: center;
     white-space: normal;
   }
-  .subscribe,
-  .subscribe__form {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-  }
   .subscribe__field {
     --field-width: 301;
     --field-height: 40;
@@ -822,7 +813,6 @@ button {
     --submit-center-x: calc(100% * 280.6 / var(--field-width));
     --submit-center-y: calc(100% * 19.6 / var(--field-height));
     --submit-size: 34;
-    flex-shrink: 0;
   }
   .subscribe__button-shape {
     // The mobile SVGs draw the field and button outlines together.
@@ -831,10 +821,9 @@ button {
   .subscribe__description {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    margin-inline: calc(-1 * var(--hero-inline-padding));
-    margin-block: auto;
-    padding-block: 19px;
+    margin: 22px calc(-1 * var(--hero-inline-padding)) 0;
     font-size: 14px;
+    line-height: 22px;
   }
   .subscribe__prompt {
     width: max-content;
@@ -873,10 +862,6 @@ button {
     --header-top: 20px;
     --hero-offset: 24px;
     --hero-logo-gap: 24px;
-    --hero-gap: 24px;
-  }
-  .subscribe__description {
-    margin-top: 16px;
   }
 }
 @media (max-height: 460px) {
@@ -894,10 +879,6 @@ button {
     --hero-logo-width: auto;
     --hero-logo-height: 56px;
     --hero-logo-gap: 12px;
-    --hero-gap: 16px;
-  }
-  .subscribe__description {
-    margin-top: 12px;
   }
 }
 @media (max-width: 767px) and (max-height: 360px) {
