@@ -20,6 +20,7 @@ export function initInputCaret() {
     const style = getComputedStyle(input);
     measure.style.font = style.font;
     measure.style.letterSpacing = style.letterSpacing;
+    measure.style.textTransform = style.textTransform;
     measure.textContent = input.value.slice(0, input.selectionEnd ?? input.value.length);
     const start = parseFloat(style.paddingLeft);
     const end = input.getBoundingClientRect().width - parseFloat(style.paddingRight);
@@ -27,7 +28,6 @@ export function initInputCaret() {
     const caretWidth = parseFloat(getComputedStyle(caret).width);
     caret.classList.toggle('is-hidden', left < start - 1 || left > end + 1);
     caret.style.left = `${Math.min(end - caretWidth, Math.max(start, left))}px`;
-    caret.style.height = `${parseFloat(style.fontSize) * 1.1}px`;
   };
   const schedule = () => {
     cancelAnimationFrame(frame);

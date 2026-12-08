@@ -32,16 +32,7 @@
       <div class="page-rail page-rail--top" aria-hidden="true"></div>
     <div class="landing" id="app">
       <header class="site-header">
-        <a class="brand" href="./" aria-label="Банчер — главная">
-          <span class="brand__symbol" aria-hidden="true"></span>
-          <span class="brand__wordmark" aria-hidden="true">
-            <picture>
-              <source media="(max-width: 767px)" srcset="img/brand-wordmark-ru-mobile.svg" />
-              <img class="brand__wordmark-image brand__wordmark-image--ru" src="img/brand-wordmark-ru.svg" alt="" width="143" height="37" />
-            </picture>
-            <img class="brand__wordmark-image brand__wordmark-image--en" src="img/brand-wordmark-en.svg" alt="" width="159" height="29" />
-          </span>
-        </a>
+        <span class="brand" lang="en">buncher</span>
         <div class="language">
           <button class="language__toggle" type="button" aria-label="Выбрать язык" aria-haspopup="menu" aria-expanded="false" aria-controls="language-options" data-language-toggle>
             <svg class="language__icon" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
@@ -57,6 +48,7 @@
       </header>
 
       <main class="hero">
+        <img class="hero__logo" src="img/hero-logo.svg" alt="" width="77" height="80" fetchpriority="high" />
         <h1 class="hero__title" aria-label="Мессенджер. Воркспейс. Матчмейкер." data-heading>
           <span class="hero__phrase" aria-hidden="true" data-rotating-title>Мессенджер</span>
         </h1>
@@ -64,40 +56,25 @@
           <form class="subscribe__form" id="subscribe-form" novalidate>
             <label class="visually-hidden" for="email" data-copy="emailLabel">Электронная почта</label>
             <div class="subscribe__field">
-              <svg class="subscribe__shape" viewBox="0 0 330 42" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-field-shape>
-                <defs>
-                  <clipPath id="email-field-clip" clipPathUnits="userSpaceOnUse"><path data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" /></clipPath>
-                  <linearGradient id="email-field-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100%" y2="0" color-interpolation="sRGB">
-                    <stop class="subscribe__gradient-stop--1" offset="12.02%" stop-color="#b58723" />
-                    <stop class="subscribe__gradient-stop--2" offset="38.94%" stop-color="#c45120" />
-                    <stop class="subscribe__gradient-stop--3" offset="66.83%" stop-color="#38179c" />
-                    <stop class="subscribe__gradient-stop--4" offset="91.35%" stop-color="#13aa87" />
-                  </linearGradient>
-                </defs>
-                <path class="subscribe__shape-fill" data-field-path d="M0 21C0 34.65 7.33947 42 20.9699 42H309.03C322.661 42 330 34.65 330 21C330 7.35 322.661 0 309.03 0H20.9699C7.33947 0 0 7.35 0 21Z" />
-                <g class="subscribe__gradient">
-                  <rect x="-1" y="-1" width="332" height="44" fill="url(#email-field-gradient)" clip-path="url(#email-field-clip)" data-field-gradient-fill />
-                  <text class="subscribe__placeholder" x="16.95584" y="50%" dominant-baseline="central" data-field-placeholder>EMAIL</text>
-                </g>
-              </svg>
               <input class="subscribe__input" id="email" name="email" type="text" dir="ltr" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="EMAIL" aria-describedby="subscribe-description" required />
-              <svg class="subscribe__outline" viewBox="0 0 330 42" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-field-shape>
-                <path class="subscribe__shape-outline" data-field-outline />
-                <path class="subscribe__button-fill" data-button-fill />
-                <path class="subscribe__button-outline" data-button-outline />
-              </svg>
               <span class="subscribe__caret is-hidden" aria-hidden="true"></span>
               <button class="subscribe__submit" type="submit" aria-label="Подписаться" data-submit>
-                <svg class="subscribe__arrow" width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true" focusable="false">
-                  <path class="subscribe__arrow-base" d="M1.00082 1.57895L5.42188 6L1.00082 10.42105" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  <path class="subscribe__arrow-gradient" d="M1.00082 1.57895L5.42188 6L1.00082 10.42105" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <svg class="subscribe__button-shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+                  <defs>
+                    <path id="email-button-shape" d="M36 18C36 29.7 29.7 36 18 36C6.3 36 0 29.7 0 18C0 6.3 6.3 0 18 0C29.7 0 36 6.3 36 18Z" />
+                    <clipPath id="email-button-clip"><use href="#email-button-shape" /></clipPath>
+                  </defs>
+                  <use href="#email-button-shape" fill="white" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" clip-path="url(#email-button-clip)" />
+                </svg>
+                <svg class="subscribe__arrow" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M3 2L7 6L3 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </button>
             </div>
             <p class="subscribe__description" id="subscribe-description">
               <span class="subscribe__prompt">
                 <span class="desktop-copy" data-copy="subscribeDesktop">Подписаться на обновления и стать участником бета-релиза приложения</span>
-                <span class="mobile-copy" data-copy="subscribeMobile">Подписаться на обновления и принять&#10;участие в бета-релизе приложения</span>
+                <span class="mobile-copy" data-copy="subscribeMobile">Подписаться на обновления и принять участие в бета-релизе приложения</span>
               </span>
               <span class="subscribe__success" data-copy="success" aria-hidden="true">Спасибо за подписку! Будем держать вас в курсе обновлений.</span>
               <span class="subscribe__duplicate" data-copy="alreadySubscribed" aria-hidden="true">Этот email уже ожидает приглашения.</span>

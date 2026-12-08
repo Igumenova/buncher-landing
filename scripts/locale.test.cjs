@@ -62,7 +62,6 @@ function start({ saved, language = 'ru-RU', storageBlocked = false }) {
     CustomEvent: class {},
     initRotatingHeading: getHeadings => ({ reset() { headings = getHeadings(); } }),
     initSubscribe() {},
-    initVectorField() {},
     initInputCaret() {},
     initViewportSizing() {},
     initIconHover() {},

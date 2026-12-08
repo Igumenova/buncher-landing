@@ -1,43 +1,30 @@
-@use "sass:math";
 @use "./tokens";
 @use "./reset";
-
-$brand-symbol-ratio: 0.95;
-$brand-gradient-angle: 105deg;
-// Project the symbol's right-center onto the gradient at 200% background width.
-@function brand-edge-weight($ratio) {
-  @return math.div(
-    2 * $ratio * math.sin($brand-gradient-angle),
-    2 * $ratio * math.sin($brand-gradient-angle) +
-      math.abs(math.cos($brand-gradient-angle))
-  );
-}
-
-@property --brand-gradient-progress {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 0%;
-}
 
 @property --field-gradient-color-1 {
   syntax: "<color>";
   inherits: true;
-  initial-value: #b58723;
+  initial-value: #384d60;
 }
 @property --field-gradient-color-2 {
   syntax: "<color>";
   inherits: true;
-  initial-value: #c45120;
+  initial-value: #0075c9;
 }
 @property --field-gradient-color-3 {
   syntax: "<color>";
   inherits: true;
-  initial-value: #38179c;
+  initial-value: #5abf36;
 }
 @property --field-gradient-color-4 {
   syntax: "<color>";
   inherits: true;
-  initial-value: #13aa87;
+  initial-value: #e1c858;
+}
+@property --field-gradient-color-5 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ec5f33;
 }
 
 @font-face {
@@ -77,17 +64,30 @@ button {
 .page-shell {
   display: grid;
   grid-template-rows:
-    var(--rail-top-size, var(--rail-height)) minmax(0, 1fr)
+    var(--rail-top-size, var(--rail-height)) 1fr
     var(--rail-bottom-size, var(--rail-height));
   width: 100%;
   height: 100vh;
   height: var(--viewport-height, 100dvh);
-  overflow: hidden;
-  // One timeline keeps the field and page rails in sync, including during focus.
+  overflow: hidden auto;
+  // Both rails share a timeline.
   animation: field-gradient-flow var(--field-gradient-duration) linear infinite;
 
-  &:has(.subscribe__input:focus) .page-rail::before {
-    opacity: 1;
+  &:has(.subscribe__input:focus, .subscribe__submit[aria-busy="true"]) .page-rail {
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &:has(.subscribe__submit[aria-busy="true"]) {
+    .page-rail::before {
+      animation: rail-submit-sweep 900ms ease-in-out infinite;
+    }
+
+    .page-rail--bottom::before {
+      animation-direction: reverse;
+    }
   }
 }
 
@@ -99,26 +99,58 @@ button {
   background: var(--rail-background);
   pointer-events: none;
 
-  &::before {
+  &::before,
+  &::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      90deg,
-      var(--field-gradient-color-1) 12.02%,
-      var(--field-gradient-color-2) 38.94%,
-      var(--field-gradient-color-3) 66.83%,
-      var(--field-gradient-color-4) 91.35%
-    );
     opacity: 0;
     transition: opacity 200ms ease;
   }
 
+  &::before {
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 43%,
+        rgb(255 255 255 / 14%) 47%,
+        rgb(255 255 255 / 55%) 50%,
+        rgb(255 255 255 / 14%) 53%,
+        transparent 57%
+      ),
+      linear-gradient(
+        90deg,
+        var(--field-gradient-color-1) 12.02%,
+        var(--field-gradient-color-2) 31.73%,
+        var(--field-gradient-color-3) 51.92%,
+        var(--field-gradient-color-4) 72.12%,
+        var(--field-gradient-color-5) 91.35%
+      );
+    // Both ends of the sweep travel beyond the visible rail.
+    background-size: 300% 100%, 100% 100%;
+    background-position: 100% center, center;
+    background-repeat: no-repeat;
+  }
+
   &--top {
     background: var(--rail-top-background, var(--rail-background));
+    box-shadow: inset 0 -1px var(--rail-shadow-color);
+    &::after {
+      background: linear-gradient(to top, var(--rail-shadow-color), transparent 2px);
+    }
   }
   &--bottom {
     background: var(--rail-bottom-background, var(--rail-background));
+    box-shadow: inset 0 1px var(--rail-shadow-color);
+    &::after {
+      background: linear-gradient(to bottom, var(--rail-shadow-color), transparent 2px);
+    }
+  }
+}
+
+@keyframes rail-submit-sweep {
+  to {
+    background-position: 0% center, center;
   }
 }
 
@@ -126,32 +158,13 @@ button {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
   width: 100%;
-  height: 100%;
-  min-height: 0;
-  padding: var(--page-top) max(var(--page-inline), env(safe-area-inset-right))
-    var(--page-bottom) max(var(--page-inline), env(safe-area-inset-left));
+  // Offset the header from the viewport edge, accounting for the top rail.
+  padding: max(0px, calc(var(--header-top) - var(--rail-top-size, var(--rail-height))))
+    max(var(--page-inline), env(safe-area-inset-right)) var(--page-bottom)
+    max(var(--page-inline), env(safe-area-inset-left));
   background: var(--color-background);
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  &::before {
-    box-shadow: var(--rail-shadow-top);
-    clip-path: inset(
-      calc(-1 * var(--rail-top-size, var(--rail-height))) 0 100%
-    );
-  }
-  &::after {
-    box-shadow: var(--rail-shadow-bottom);
-    clip-path: inset(
-      100% 0 calc(-1 * var(--rail-bottom-size, var(--rail-height)))
-    );
-  }
 }
 
 .site-header,
@@ -168,129 +181,55 @@ button {
 .site-header {
   z-index: 3;
   align-items: flex-start;
-  height: var(--brand-height);
+  height: max(var(--brand-line-height), var(--language-icon-size));
+  padding-inline: 1px;
+  color: #b5c8d7;
 }
 .site-footer {
   align-items: flex-end;
-  padding-inline: 1px;
+  column-gap: 24px;
+  padding-inline: 1px
+    max(1px, calc(121px - max(var(--page-inline), env(safe-area-inset-right))));
 }
 
 .brand {
-  --brand-edge-weight: #{brand-edge-weight($brand-symbol-ratio)};
-  display: inline-flex;
-  align-items: flex-end;
-  height: var(--brand-height);
-  gap: calc(var(--brand-height) * 15 / 52);
-  color: inherit;
-  text-decoration: none;
-}
-.brand__symbol {
-  --brand-symbol-image: url("../img/brand-symbol.svg");
-  display: block;
-  width: calc(var(--brand-height) * #{$brand-symbol-ratio});
-  height: var(--brand-height);
-  flex-shrink: 0;
-  background: var(--brand-symbol-image) center / 100% 100% no-repeat;
-}
-.brand__wordmark {
-  --wordmark-width: calc(var(--brand-height) * 143 / 52);
-  --wordmark-height: calc(var(--wordmark-width) * 37 / 143);
-  --wordmark-mask: url("../img/brand-wordmark-ru.svg");
-  position: relative;
-  flex-shrink: 0;
-  width: calc(var(--wordmark-width) * 159 / 143);
-  height: var(--wordmark-height);
-  &:lang(en) .brand__wordmark-image--ru {
-    visibility: hidden;
-  }
-  &:lang(en) .brand__wordmark-image--en {
-    visibility: visible;
-  }
-}
-.brand__wordmark-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--wordmark-width);
-  height: 100%;
-  &--en {
-    width: 100%;
-    height: calc(var(--wordmark-width) * 29 / 143);
-    visibility: hidden;
-  }
-}
+  font-family: var(--font-family);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: var(--brand-line-height);
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: lowercase;
 
-@supports (mask-image: url("")) and
-  (background: color-mix(in srgb, #000, #fff)) {
-  @media (forced-colors: none) {
-    .brand__wordmark-image {
-      opacity: 0;
-    }
-    .brand__wordmark::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: var(--wordmark-width);
-      height: 100%;
-      mask: var(--wordmark-mask) center / 100% 100% no-repeat;
-      background-color: color-mix(
-        in srgb,
-        var(--color-text),
-        var(--color-muted)
-          calc(var(--brand-gradient-progress) * var(--brand-edge-weight))
-      );
-    }
-    .brand__wordmark:lang(en)::after {
-      width: 100%;
-      height: calc(var(--wordmark-width) * 29 / 143);
-      mask-image: url("../img/brand-wordmark-en.svg");
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .brand {
-        animation: brand-gradient-flow var(--brand-gradient-duration) ease-in-out
-          infinite alternate;
-      }
-      .brand__symbol {
-        mask: var(--brand-symbol-image) center / 100% 100% no-repeat;
-        background-image: linear-gradient(
-          $brand-gradient-angle,
-          var(--color-muted),
-          var(--color-text),
-          var(--color-muted)
-        );
-        background-size: 200% 100%;
-        background-position: var(--brand-gradient-progress) 50%;
-      }
-    }
-  }
-}
-@keyframes brand-gradient-flow {
-  from {
-    --brand-gradient-progress: 0%;
-  }
-  to {
-    --brand-gradient-progress: 100%;
+  @media (min-width: 768px) {
+    padding-inline-start: 4px;
   }
 }
 
 .language {
   position: relative;
+
+  @media (min-width: 768px) {
+    // Align the bottom edges of the visible wordmark and SVG artwork.
+    margin-top: -2px;
+  }
 }
 .language__toggle {
+  --language-hit-size: 44px;
+  --language-toggle-margin: calc(
+    (var(--language-icon-size) - var(--language-hit-size)) / 2
+  );
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: -4px -4px 0 0;
-  padding: 4px;
+  width: var(--language-hit-size);
+  height: var(--language-hit-size);
+  margin: var(--language-toggle-margin) var(--language-toggle-margin) 0 0;
+  padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-control);
 }
 .language__icon {
-  width: 36px;
-  height: 36px;
+  width: var(--language-icon-size);
   overflow: visible;
   fill: currentColor;
   shape-rendering: geometricPrecision;
@@ -346,26 +285,36 @@ button {
 .hero {
   display: flex;
   min-width: 0;
-  min-height: 0;
   flex-direction: column;
   align-items: center;
-  gap: var(--hero-gap);
   padding-top: var(--hero-offset);
 }
+.hero__logo {
+  flex: none;
+  width: var(--hero-logo-width);
+  height: var(--hero-logo-height);
+  margin-inline: auto;
+  margin-bottom: var(--hero-logo-gap);
+}
 .hero__title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   width: 100%;
   min-width: 0;
   min-height: 1em;
   margin: 0;
   font-size: var(--heading-size);
-  font-weight: 400;
+  font-weight: 500;
   font-style: normal;
   line-height: var(--heading-line-height);
   letter-spacing: 0;
   text-align: center;
+  text-transform: uppercase;
 }
 .hero__phrase {
   display: block;
+  width: max-content;
   white-space: nowrap;
   opacity: 1;
   transform: translateY(0);
@@ -391,6 +340,7 @@ button {
 }
 .subscribe {
   width: min(100%, 820px);
+  margin-top: var(--hero-gap);
   text-align: center;
 }
 .subscribe__form {
@@ -398,18 +348,46 @@ button {
   margin: 0;
 }
 .subscribe__field {
-  --field-scale: 1;
+  --field-width: 332;
+  --field-height: 44;
+  --field-idle-image: url("../img/ui/email-idle-desktop.svg");
+  --field-outline-image: url("../img/ui/email-outline-desktop.svg");
   --field-color-duration: 200ms;
-  --field-fill: #fff;
-  --field-stroke: transparent;
-  --field-accent: var(--field-stroke);
+  --field-accent: var(--color-input-outline);
+  --input-inset: 18px;
+  --input-size: 14px;
+  // Coordinates from the SVG viewBox keep the submit control aligned at any width.
+  --submit-center-x: calc(100% * 309.6 / var(--field-width));
+  --submit-center-y: calc(100% * 21.6 / var(--field-height));
+  --submit-size: 36;
+  --submit-width: calc(100% * var(--submit-size) / var(--field-width));
   position: relative;
-  width: var(--form-width);
-  max-width: min(100%, var(--form-max-width));
-  aspect-ratio: var(--field-aspect-ratio);
+  width: min(100%, calc(var(--field-width) * 1px));
+  aspect-ratio: var(--field-width) / var(--field-height);
   margin-inline: auto;
   transition: opacity 180ms ease;
 
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    // Both SVGs include a one-unit gutter around the artwork.
+    inset: calc(-100% / var(--field-height)) calc(-100% / var(--field-width));
+    pointer-events: none;
+    transition: opacity var(--field-color-duration) ease;
+  }
+  &::before {
+    background: var(--field-idle-image) center / 100% 100% no-repeat;
+  }
+  &::after {
+    z-index: 2;
+    background-color: var(--field-accent);
+    mask: var(--field-outline-image) center / 100% 100% no-repeat;
+    opacity: 0;
+    transition:
+      opacity var(--field-color-duration) ease,
+      background-color var(--field-color-duration) ease;
+  }
   &:has(.subscribe__input:disabled) {
     opacity: 0.55;
     cursor: wait;
@@ -419,130 +397,78 @@ button {
   &:has(.subscribe__input:not(:placeholder-shown)),
   &:has(.subscribe__input:is(:autofill, :-webkit-autofill)),
   &:has(.subscribe__input[aria-invalid="true"]) {
-    --field-fill: #fff;
-    --field-stroke: var(--color-input-outline);
-    .subscribe__gradient,
-    .subscribe__arrow-gradient {
-      opacity: 0;
-    }
-    .subscribe__arrow-base {
-      opacity: 1;
-    }
-    .subscribe__button-outline {
-      stroke: var(--field-stroke);
-    }
+    &::before { opacity: 0; }
+    &::after { opacity: 1; }
   }
   &:has(.subscribe__input[aria-invalid="true"]) {
-    --field-stroke: var(--color-error);
+    --field-accent: var(--color-error);
   }
 }
 @keyframes field-gradient-flow {
   0%,
   100% {
-    --field-gradient-color-1: #b58723;
-    --field-gradient-color-2: #c45120;
-    --field-gradient-color-3: #38179c;
-    --field-gradient-color-4: #13aa87;
+    --field-gradient-color-1: #384d60;
+    --field-gradient-color-2: #0075c9;
+    --field-gradient-color-3: #5abf36;
+    --field-gradient-color-4: #e1c858;
+    --field-gradient-color-5: #ec5f33;
   }
-  25% {
-    --field-gradient-color-1: #c45120;
-    --field-gradient-color-2: #38179c;
-    --field-gradient-color-3: #13aa87;
-    --field-gradient-color-4: #b58723;
+  20% {
+    --field-gradient-color-1: #0075c9;
+    --field-gradient-color-2: #5abf36;
+    --field-gradient-color-3: #e1c858;
+    --field-gradient-color-4: #ec5f33;
+    --field-gradient-color-5: #384d60;
   }
-  50% {
-    --field-gradient-color-1: #38179c;
-    --field-gradient-color-2: #13aa87;
-    --field-gradient-color-3: #b58723;
-    --field-gradient-color-4: #c45120;
+  40% {
+    --field-gradient-color-1: #5abf36;
+    --field-gradient-color-2: #e1c858;
+    --field-gradient-color-3: #ec5f33;
+    --field-gradient-color-4: #384d60;
+    --field-gradient-color-5: #0075c9;
   }
-  75% {
-    --field-gradient-color-1: #13aa87;
-    --field-gradient-color-2: #b58723;
-    --field-gradient-color-3: #c45120;
-    --field-gradient-color-4: #38179c;
+  60% {
+    --field-gradient-color-1: #e1c858;
+    --field-gradient-color-2: #ec5f33;
+    --field-gradient-color-3: #384d60;
+    --field-gradient-color-4: #0075c9;
+    --field-gradient-color-5: #5abf36;
   }
-}
-.subscribe__shape,
-.subscribe__outline {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.subscribe__outline {
-  z-index: 2;
-}
-.subscribe__shape-fill {
-  fill: var(--field-fill);
-  transition: fill var(--field-color-duration) ease;
-}
-.subscribe__shape-outline {
-  fill: none;
-  stroke: var(--field-stroke);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  transition: stroke var(--field-color-duration) ease;
-}
-.subscribe__placeholder {
-  fill: var(--field-fill);
-  font-family: var(--font-family);
-  font-size: calc(var(--email-size) * var(--field-scale));
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-  visibility: hidden;
-  &.is-ready {
-    visibility: visible;
+  80% {
+    --field-gradient-color-1: #ec5f33;
+    --field-gradient-color-2: #384d60;
+    --field-gradient-color-3: #0075c9;
+    --field-gradient-color-4: #5abf36;
+    --field-gradient-color-5: #e1c858;
   }
-}
-.subscribe__gradient {
-  transition: opacity var(--field-color-duration) ease;
-}
-.subscribe__gradient-stop--1 {
-  stop-color: var(--field-gradient-color-1);
-}
-.subscribe__gradient-stop--2 {
-  stop-color: var(--field-gradient-color-2);
-}
-.subscribe__gradient-stop--3 {
-  stop-color: var(--field-gradient-color-3);
-}
-.subscribe__gradient-stop--4 {
-  stop-color: var(--field-gradient-color-4);
 }
 .subscribe__input {
-  --input-ink: var(--color-input-inactive);
+  --input-ink: var(--color-input-text);
   position: absolute;
+  z-index: 1;
   inset: 0;
   display: block;
   width: 100%;
   min-width: 0;
   height: 100%;
-  padding: 0
-    calc(var(--field-rendered-height, var(--field-height)) + 8px * var(--field-scale))
-    0 calc(14px * var(--field-scale));
+  padding: 0 calc(100% - var(--submit-center-x) + var(--submit-width) / 2 + 8px)
+    0 var(--input-inset);
   border: 0;
+  border-radius: 999px;
   outline: 0;
   background: transparent;
-  clip-path: url(#email-field-clip);
   color: var(--input-ink);
   -webkit-text-fill-color: var(--input-ink);
   caret-color: var(--field-accent);
-  font-size: max(16px, calc(18px * var(--field-scale)));
+  font-size: var(--input-size);
   font-weight: 400;
-  line-height: var(--field-rendered-height, var(--field-height));
+  line-height: normal;
+  text-transform: uppercase;
   transition:
     color var(--field-color-duration) ease,
-    -webkit-text-fill-color var(--field-color-duration) ease,
-    caret-color var(--field-color-duration) ease;
+    -webkit-text-fill-color var(--field-color-duration) ease;
   &::placeholder {
     opacity: 0;
-  }
-  &:focus {
-    --input-ink: var(--color-input-active);
   }
   &[aria-invalid="true"] {
     --input-ink: var(--color-error);
@@ -558,8 +484,9 @@ button {
 .subscribe__caret {
   position: absolute;
   z-index: 3;
-  top: 50%;
-  width: 3px;
+  top: var(--submit-center-y);
+  width: 1.5px;
+  height: 20px;
   transform: translateY(-50%);
   background: var(--field-accent);
   pointer-events: none;
@@ -593,14 +520,11 @@ button {
   z-index: 4;
   display: grid;
   place-items: center;
-  top: calc(var(--submit-inset) * var(--field-scale));
-  bottom: calc(var(--submit-inset) * var(--field-scale));
-  right: calc(var(--submit-inset) * var(--field-scale));
-  width: calc(
-    var(--field-rendered-height, var(--field-height)) -
-      2 * var(--submit-inset) * var(--field-scale)
-  );
-  height: auto;
+  top: var(--submit-center-y);
+  left: var(--submit-center-x);
+  width: var(--submit-width);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
   padding: 0;
   border: 0;
   background: transparent;
@@ -612,45 +536,32 @@ button {
     inset: -5px;
   }
   &:hover .subscribe__arrow {
-    transform: translateX(calc(1px * var(--field-scale)));
+    transform: translateX(1px);
   }
   &:disabled {
     cursor: wait;
   }
 }
-.subscribe__button-fill {
-  fill: #fff;
-}
-.subscribe__button-outline {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  transition: stroke var(--field-color-duration) ease;
+.subscribe__button-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
 }
 .subscribe__arrow {
   position: relative;
-  left: calc(2px * var(--field-scale));
-  width: calc(7px * var(--field-scale));
-  height: calc(12px * var(--field-scale));
+  width: calc(100% * 8 / var(--submit-size));
+  pointer-events: none;
   transition: transform 150ms ease;
-}
-.subscribe__arrow-base {
-  color: inherit;
-  opacity: 0;
-  transition: opacity var(--field-color-duration) ease;
-}
-.subscribe__arrow-gradient {
-  color: var(--field-gradient-color-4);
-  transition: opacity var(--field-color-duration) ease;
 }
 .subscribe__description {
   display: grid;
   margin: 28px 0 0;
-  color: var(--color-muted);
+  color: var(--color-text);
   font-size: 16px;
   font-weight: 500;
-  line-height: 18px;
+  line-height: 1;
+  letter-spacing: 0;
 
   &.is-success .subscribe__prompt,
   &.is-duplicate .subscribe__prompt,
@@ -700,8 +611,9 @@ button {
 
 .legal-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 36px;
+  gap: 8px 36px;
   button {
     position: relative;
     padding: 0;
@@ -711,6 +623,7 @@ button {
     font-size: 16px;
     font-weight: 400;
     line-height: 28px;
+    letter-spacing: 0;
     &::before {
       content: "";
       position: absolute;
@@ -723,6 +636,7 @@ button {
 }
 .socials {
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--social-gap);
 }
@@ -734,7 +648,7 @@ button {
   flex: 0 0 auto;
   width: var(--social-size);
   height: var(--social-size);
-  color: var(--color-text);
+  color: var(--color-muted);
   text-decoration: none;
   transition: color 180ms ease;
   &--threads {
@@ -908,103 +822,72 @@ button {
 
 @media (max-width: 1100px) and (min-width: 768px) {
   .legal-links {
-    gap: 24px;
-  }
-  .socials {
-    --social-gap: 20px;
+    column-gap: 24px;
   }
 }
 @media (max-width: 767px) {
   .landing {
-    // Paint the shadow with the panel to keep their edges together when zoomed.
-    box-shadow: var(--rail-shadow-top);
-    padding-top: max(
-      0px,
-      calc(var(--page-top) - var(--rail-top-size, var(--rail-height)))
-    );
     padding-bottom: max(
       0px,
       calc(var(--page-bottom) - var(--rail-bottom-size, var(--rail-height)))
     );
-
-    &::before,
-    &::after {
-      display: none;
-    }
+  }
+  .site-header {
+    margin-inline:
+      calc(max(23px, env(safe-area-inset-left)) - max(var(--page-inline), env(safe-area-inset-left)))
+      calc(max(21px, env(safe-area-inset-right)) - max(var(--page-inline), env(safe-area-inset-right)));
+    padding-inline: 0;
   }
   .brand {
-    --brand-edge-weight: #{brand-edge-weight(math.div(35, 36))};
-    gap: 10px;
-  }
-  .brand__symbol {
-    --brand-symbol-image: url("../img/brand-symbol-mobile.svg");
-    width: calc(var(--brand-height) * 35 / 36);
-  }
-  .brand__wordmark {
-    --wordmark-width: 94px;
-    --wordmark-height: calc(var(--wordmark-width) * 24 / 94);
-    --wordmark-mask: url("../img/brand-wordmark-ru-mobile.svg");
-  }
-  .language {
-    // Align the 24px icon independently of its 44px hit target.
-    margin-right: calc(
-      max(21px, env(safe-area-inset-right)) -
-        max(var(--page-inline), env(safe-area-inset-right)) - (44px - 24px) / 2
-    );
-  }
-  .language__toggle {
-    margin-right: 0;
-  }
-  .language__icon {
-    width: 24px;
-    height: 24px;
+    font-size: 20px;
   }
   .hero {
     width: 100%;
     padding-inline: var(--hero-inline-padding);
     align-items: stretch;
   }
+  .hero__title:lang(ru) {
+    letter-spacing: -0.5px;
+  }
   .hero__phrase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     white-space: normal;
   }
-  .hero__word {
-    display: block;
-  }
-  .subscribe,
-  .subscribe__form {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-  }
   .subscribe__field {
-    flex-shrink: 0;
+    --field-width: 301;
+    --field-height: 40;
+    --field-idle-image: url("../img/ui/email-idle-mobile.svg");
+    --field-outline-image: url("../img/ui/email-outline-mobile.svg");
+    --input-inset: 16px;
+    --input-size: 16px;
+    --submit-center-x: calc(100% * 280.6 / var(--field-width));
+    --submit-center-y: calc(100% * 19.6 / var(--field-height));
+    --submit-size: 34;
   }
-  .subscribe__input {
-    font-size: max(16px, calc(16px * var(--field-scale)));
+  .subscribe__button-shape {
+    // The mobile SVGs draw the field and button outlines together.
+    display: none;
   }
   .subscribe__description {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    margin-inline: calc(-1 * var(--hero-inline-padding));
-    margin-block: auto;
-    padding-block: 19px;
+    margin: 21px calc(-1 * var(--hero-inline-padding)) 0;
     font-size: 14px;
-  }
-  .subscribe__prompt {
-    width: max-content;
+    line-height: 22px;
   }
   .desktop-copy {
     display: none;
   }
   .mobile-copy {
     display: block;
-    white-space: pre;
+    text-wrap: pretty;
   }
   .site-footer {
     flex-direction: column;
     align-items: center;
-    gap: 25px;
+    gap: 30px;
     padding-inline: 0;
   }
   .socials {
@@ -1018,45 +901,29 @@ button {
     font-size: 14px;
     font-weight: 500;
     line-height: 14px;
+    text-align: center;
   }
   .legal-links__privacy {
     order: -1;
   }
 }
-@media (max-height: 600px) {
-  :root {
-    --page-top: 16px;
-  }
-}
 @media (min-width: 768px) and (max-height: 600px) {
   :root {
-    --page-bottom: 16px;
-    --hero-offset: 24px;
-    --hero-gap: 24px;
-  }
-  .subscribe__description {
-    margin-top: 16px;
+    --header-top: 20px;
+    --hero-logo-gap: 24px;
   }
 }
 @media (max-height: 460px) {
-  .brand__wordmark {
-    --wordmark-width: 86px;
-  }
   .hero__title {
     min-height: 0;
   }
   .site-footer {
     --social-size: 24px;
-    --social-gap: 20px;
   }
 }
 @media (min-width: 768px) and (max-height: 460px) {
   :root {
-    --hero-offset: 12px;
-    --hero-gap: 16px;
-  }
-  .subscribe__description {
-    margin-top: 12px;
+    --hero-logo-gap: 12px;
   }
 }
 @media (max-width: 767px) and (max-height: 360px) {

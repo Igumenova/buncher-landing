@@ -1,7 +1,6 @@
 import { copy } from './copy';
 import { initSubscribe } from './subscribe';
 import legalDocuments from '@/content/legal.json';
-import { initVectorField } from './vectorField';
 import { initInputCaret } from './inputCaret';
 import { initViewportSizing } from './viewport';
 import { initRotatingHeading } from './rotatingHeading';
@@ -34,7 +33,6 @@ export function initLanding() {
     locale = nextLocale;
     document.documentElement.lang = locale;
     document.title = getCopy().title;
-    document.querySelector('.brand').setAttribute('aria-label', getCopy().home);
     languageToggle.setAttribute('aria-label', getCopy().chooseLanguage);
     document.querySelector('[data-submit]').setAttribute('aria-label', getCopy().subscribe);
     document.querySelector('[data-close-legal]').setAttribute('aria-label', getCopy().close);
@@ -116,7 +114,6 @@ export function initLanding() {
   dialog.addEventListener('close', () => { openDocument = null; });
 
   initSubscribe(getCopy);
-  initVectorField();
   initInputCaret();
   initViewportSizing();
   initIconHover();
