@@ -7,12 +7,12 @@
   --color-input-text: #7e8994;
   --color-error: #ec5f33;
   --color-background: #fff;
-  --rail-height: 4px;
-  --rail-bottom-size: 5px;
+  --rail-height: 3px;
+  --rail-bottom-size: 4px;
   --rail-background: #fff;
   --rail-shadow-color: rgb(56 77 96 / 16.5%);
   --page-inline: clamp(48px, 6.25vw, 120px);
-  --page-bottom: 16px;
+  --page-bottom: calc(21px - var(--rail-bottom-size));
   // At 1920px, the language icon starts 50px from the top.
   --header-top: clamp(27px, 2.54vw, 48.625px);
   --brand-line-height: 40px;
@@ -33,6 +33,7 @@
 
 @media (max-width: 767px) {
   :root {
+    --rail-top-size: 2px;
     --rail-bottom-size: 0px;
     --page-inline: 26px;
     --page-bottom: max(22px, env(safe-area-inset-bottom));
