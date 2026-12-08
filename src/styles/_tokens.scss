@@ -14,14 +14,13 @@
   --rail-shadow-top: 0 -1px 0px rgb(222, 226, 229);
   --rail-shadow-bottom: 0 1px 0px rgb(222, 226, 229);
   --page-inline: clamp(48px, 6.25vw, 120px);
-  --page-top: clamp(23px, 2.447917vw, 47px);
   --page-bottom: 16px;
-  --header-height: clamp(44px, calc(28px + 1.25vw), 52px);
-  --title-top: clamp(120px, 11.25vw, 216px);
-  --hero-offset: max(
-    24px,
-    calc(var(--title-top) - var(--page-top) - var(--header-height))
-  );
+  --header-top: clamp(27px, 2.1875vw, 42px);
+  --language-icon-size: 36px;
+  --hero-offset: 43px;
+  --hero-logo-width: 77px;
+  --hero-logo-height: 80px;
+  --hero-logo-gap: 45px;
   --hero-gap: min(5.833333vw, 12.5dvh);
   --hero-inline-padding: 0px;
   // Desktop reference: 98px at 1920px, bounded by the mobile heading size.
@@ -43,15 +42,18 @@
   :root {
     --rail-bottom-size: 0px;
     --page-inline: 26px;
-    --page-top: max(23px, env(safe-area-inset-top));
     --page-bottom: max(22px, env(safe-area-inset-bottom));
-    --header-height: 36px;
-    --hero-offset: 65px;
+    --header-top: max(22px, env(safe-area-inset-top));
+    --language-icon-size: 25px;
+    --hero-offset: 7px;
+    --hero-logo-width: 57.19px;
+    --hero-logo-height: 60px;
+    --hero-logo-gap: 6px;
     --hero-gap: 44px;
     --hero-inline-padding: 12px;
-    // Mobile reference: 42px / 44px at 375px.
-    --heading-size: min(42px, calc(100vw * 42 / 375));
-    --heading-line-height: calc(var(--heading-size) * 44 / 42);
+    // Mobile reference: 43px / 64px at 375px.
+    --heading-size: min(43px, calc(100vw * 43 / 375));
+    --heading-line-height: calc(var(--heading-size) * 64 / 43);
     --form-width: 100%;
     --field-aspect-ratio: 7.5;
     --field-height: 38px;
