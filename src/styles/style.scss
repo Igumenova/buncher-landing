@@ -65,7 +65,7 @@ button {
   height: 100vh;
   height: var(--viewport-height, 100dvh);
   overflow: hidden;
-  // One timeline keeps the field and page rails in sync, including during focus.
+  // Both rails share a timeline.
   animation: field-gradient-flow var(--field-gradient-duration) linear infinite;
 
   &:has(.subscribe__input:focus) .page-rail::before {
@@ -305,18 +305,46 @@ button {
   margin: 0;
 }
 .subscribe__field {
-  --field-scale: 1;
+  --field-width: 332;
+  --field-height: 44;
+  --field-idle-image: url("../img/ui/email-idle-desktop.svg");
+  --field-outline-image: url("../img/ui/email-outline-desktop.svg");
   --field-color-duration: 200ms;
-  --field-fill: #fff;
-  --field-stroke: transparent;
-  --field-accent: var(--field-stroke);
+  --field-accent: var(--color-input-outline);
+  --input-inset: 5.8%;
+  --input-size: 14px;
+  // Coordinates from the SVG viewBox keep the submit control aligned at any width.
+  --submit-center-x: calc(100% * 309.6 / var(--field-width));
+  --submit-center-y: calc(100% * 21.6 / var(--field-height));
+  --submit-size: 36;
+  --submit-width: calc(100% * var(--submit-size) / var(--field-width));
   position: relative;
-  width: var(--form-width);
-  max-width: min(100%, var(--form-max-width));
-  aspect-ratio: var(--field-aspect-ratio);
+  width: min(100%, calc(var(--field-width) * 1px));
+  aspect-ratio: var(--field-width) / var(--field-height);
   margin-inline: auto;
   transition: opacity 180ms ease;
 
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    // Both SVGs include a one-unit gutter around the artwork.
+    inset: calc(-100% / var(--field-height)) calc(-100% / var(--field-width));
+    pointer-events: none;
+    transition: opacity var(--field-color-duration) ease;
+  }
+  &::before {
+    background: var(--field-idle-image) center / 100% 100% no-repeat;
+  }
+  &::after {
+    z-index: 2;
+    background-color: var(--field-accent);
+    mask: var(--field-outline-image) center / 100% 100% no-repeat;
+    opacity: 0;
+    transition:
+      opacity var(--field-color-duration) ease,
+      background-color var(--field-color-duration) ease;
+  }
   &:has(.subscribe__input:disabled) {
     opacity: 0.55;
     cursor: wait;
@@ -326,21 +354,11 @@ button {
   &:has(.subscribe__input:not(:placeholder-shown)),
   &:has(.subscribe__input:is(:autofill, :-webkit-autofill)),
   &:has(.subscribe__input[aria-invalid="true"]) {
-    --field-fill: #fff;
-    --field-stroke: var(--color-input-outline);
-    .subscribe__gradient,
-    .subscribe__arrow-gradient {
-      opacity: 0;
-    }
-    .subscribe__arrow-base {
-      opacity: 1;
-    }
-    .subscribe__button-outline {
-      stroke: var(--field-stroke);
-    }
+    &::before { opacity: 0; }
+    &::after { opacity: 1; }
   }
   &:has(.subscribe__input[aria-invalid="true"]) {
-    --field-stroke: var(--color-error);
+    --field-accent: var(--color-error);
   }
 }
 @keyframes field-gradient-flow {
@@ -370,77 +388,27 @@ button {
     --field-gradient-color-4: #38179c;
   }
 }
-.subscribe__shape,
-.subscribe__outline {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.subscribe__outline {
-  z-index: 2;
-}
-.subscribe__shape-fill {
-  fill: var(--field-fill);
-  transition: fill var(--field-color-duration) ease;
-}
-.subscribe__shape-outline {
-  fill: none;
-  stroke: var(--field-stroke);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  transition: stroke var(--field-color-duration) ease;
-}
-.subscribe__placeholder {
-  fill: var(--field-fill);
-  font-family: var(--font-family);
-  font-size: calc(var(--email-size) * var(--field-scale));
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-  visibility: hidden;
-  &.is-ready {
-    visibility: visible;
-  }
-}
-.subscribe__gradient {
-  transition: opacity var(--field-color-duration) ease;
-}
-.subscribe__gradient-stop--1 {
-  stop-color: var(--field-gradient-color-1);
-}
-.subscribe__gradient-stop--2 {
-  stop-color: var(--field-gradient-color-2);
-}
-.subscribe__gradient-stop--3 {
-  stop-color: var(--field-gradient-color-3);
-}
-.subscribe__gradient-stop--4 {
-  stop-color: var(--field-gradient-color-4);
-}
 .subscribe__input {
   --input-ink: var(--color-input-inactive);
   position: absolute;
+  z-index: 1;
   inset: 0;
   display: block;
   width: 100%;
   min-width: 0;
   height: 100%;
-  padding: 0
-    calc(var(--field-rendered-height, var(--field-height)) + 8px * var(--field-scale))
-    0 calc(14px * var(--field-scale));
+  padding: 0 calc(100% - var(--submit-center-x) + var(--submit-width) / 2 + 8px)
+    0 var(--input-inset);
   border: 0;
+  border-radius: 999px;
   outline: 0;
   background: transparent;
-  clip-path: url(#email-field-clip);
   color: var(--input-ink);
   -webkit-text-fill-color: var(--input-ink);
   caret-color: var(--field-accent);
-  font-size: max(16px, calc(18px * var(--field-scale)));
+  font-size: var(--input-size);
   font-weight: 400;
-  line-height: var(--field-rendered-height, var(--field-height));
+  line-height: normal;
   transition:
     color var(--field-color-duration) ease,
     -webkit-text-fill-color var(--field-color-duration) ease,
@@ -465,7 +433,7 @@ button {
 .subscribe__caret {
   position: absolute;
   z-index: 3;
-  top: 50%;
+  top: var(--submit-center-y);
   width: 3px;
   transform: translateY(-50%);
   background: var(--field-accent);
@@ -500,14 +468,11 @@ button {
   z-index: 4;
   display: grid;
   place-items: center;
-  top: calc(var(--submit-inset) * var(--field-scale));
-  bottom: calc(var(--submit-inset) * var(--field-scale));
-  right: calc(var(--submit-inset) * var(--field-scale));
-  width: calc(
-    var(--field-rendered-height, var(--field-height)) -
-      2 * var(--submit-inset) * var(--field-scale)
-  );
-  height: auto;
+  top: var(--submit-center-y);
+  left: var(--submit-center-x);
+  width: var(--submit-width);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
   padding: 0;
   border: 0;
   background: transparent;
@@ -519,37 +484,23 @@ button {
     inset: -5px;
   }
   &:hover .subscribe__arrow {
-    transform: translateX(calc(1px * var(--field-scale)));
+    transform: translateX(1px);
   }
   &:disabled {
     cursor: wait;
   }
 }
-.subscribe__button-fill {
-  fill: #fff;
-}
-.subscribe__button-outline {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  transition: stroke var(--field-color-duration) ease;
+.subscribe__button-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
 }
 .subscribe__arrow {
   position: relative;
-  left: calc(2px * var(--field-scale));
-  width: calc(7px * var(--field-scale));
-  height: calc(12px * var(--field-scale));
+  width: calc(100% * 8 / var(--submit-size));
+  pointer-events: none;
   transition: transform 150ms ease;
-}
-.subscribe__arrow-base {
-  color: inherit;
-  opacity: 0;
-  transition: opacity var(--field-color-duration) ease;
-}
-.subscribe__arrow-gradient {
-  color: var(--field-gradient-color-4);
-  transition: opacity var(--field-color-duration) ease;
 }
 .subscribe__description {
   display: grid;
@@ -864,10 +815,23 @@ button {
     min-height: 0;
   }
   .subscribe__field {
+    --field-width: 301;
+    --field-height: 40;
+    --field-idle-image: url("../img/ui/email-idle-mobile.svg");
+    --field-outline-image: url("../img/ui/email-outline-mobile.svg");
+    --input-inset: 6.2%;
+    --input-size: 16px;
+    --submit-center-x: calc(100% * 280.6 / var(--field-width));
+    --submit-center-y: calc(100% * 19.6 / var(--field-height));
+    --submit-size: 34;
     flex-shrink: 0;
   }
-  .subscribe__input {
-    font-size: max(16px, calc(16px * var(--field-scale)));
+  .subscribe__caret {
+    width: 1.78px;
+  }
+  .subscribe__button-shape {
+    // The mobile SVGs draw the field and button outlines together.
+    display: none;
   }
   .subscribe__description {
     grid-template-columns: minmax(0, 1fr);

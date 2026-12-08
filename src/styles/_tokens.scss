@@ -3,7 +3,7 @@
   --color-text: #0075c9;
   --color-muted: #90bad8;
   --color-control: #384d60;
-  --color-input-outline: #bac0c8;
+  --color-input-outline: #b5c8d7;
   --color-input-active: #384d60;
   --color-input-inactive: #7e8994;
   --color-error: #ec5f33;
@@ -26,14 +26,7 @@
   // Desktop reference: 98px at 1920px, bounded by the mobile heading size.
   --heading-size: clamp(42px, calc(100vw * 98 / 1920), 98px);
   --heading-line-height: 1;
-  --form-max-width: 330px;
-  --form-width: var(--form-max-width);
-  --field-aspect-ratio: 330 / 42;
-  --field-height: 42px;
   --field-gradient-duration: 8s;
-  --submit-inset: 3px;
-  --email-size: 64px;
-  --email-left-inset: 23px;
   --social-size: 30px;
   --social-gap: 28px;
 }
@@ -54,9 +47,5 @@
     // Mobile reference: 43px / 64px at 375px.
     --heading-size: min(43px, calc(100vw * 43 / 375));
     --heading-line-height: calc(var(--heading-size) * 64 / 43);
-    --form-width: 100%;
-    --field-aspect-ratio: 7.5;
-    --field-height: 38px;
-    --submit-inset: 2px;
   }
 }
