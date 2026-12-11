@@ -183,7 +183,7 @@ button {
   align-items: flex-start;
   height: max(var(--brand-line-height), var(--language-icon-size));
   padding-inline: 1px;
-  color: #b5c8d7;
+  color: var(--color-muted);
 }
 .site-footer {
   align-items: flex-end;
@@ -194,7 +194,7 @@ button {
 
 .brand {
   font-family: var(--font-family);
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 500;
   line-height: var(--brand-line-height);
   letter-spacing: 0;
@@ -557,10 +557,10 @@ button {
 .subscribe__description {
   display: grid;
   margin: 28px 0 0;
-  color: var(--color-text);
+  color: var(--color-muted);
   font-size: 16px;
-  font-weight: 500;
-  line-height: 1;
+  font-weight: 400;
+  line-height: 20px;
   letter-spacing: 0;
 
   &.is-success .subscribe__prompt,
@@ -839,7 +839,7 @@ button {
     padding-inline: 0;
   }
   .brand {
-    font-size: 20px;
+    font-size: 18px;
   }
   .hero {
     width: 100%;
@@ -875,7 +875,6 @@ button {
     justify-items: center;
     margin: 21px calc(-1 * var(--hero-inline-padding)) 0;
     font-size: 14px;
-    line-height: 22px;
   }
   .desktop-copy {
     display: none;
@@ -899,8 +898,7 @@ button {
   }
   .legal-links button {
     font-size: 14px;
-    font-weight: 500;
-    line-height: 14px;
+    line-height: 20px;
     text-align: center;
   }
   .legal-links__privacy {

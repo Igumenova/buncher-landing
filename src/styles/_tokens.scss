@@ -1,7 +1,7 @@
 :root {
   --font-family: "Montserrat", Arial, sans-serif;
   --color-text: #0075c9;
-  --color-muted: #b5c8d7;
+  --color-muted: #92adc2;
   --color-control: #384d60;
   --color-input-outline: #b5c8d7;
   --color-input-text: #7e8994;
@@ -15,11 +15,11 @@
   --page-bottom: calc(21px - var(--rail-bottom-size));
   // At 1920px, the language icon starts 50px from the top.
   --header-top: clamp(27px, 2.54vw, 48.625px);
-  --brand-line-height: 40px;
+  --brand-line-height: 44px;
   --language-icon-size: 36px;
   --hero-offset: 48px;
-  --hero-logo-width: 68.625px;
-  --hero-logo-height: 72px;
+  --hero-logo-width: 64.81px;
+  --hero-logo-height: 68px;
   --hero-logo-gap: 47px;
   --hero-gap: 77px;
   --hero-inline-padding: 0px;
@@ -38,11 +38,11 @@
     --page-inline: 26px;
     --page-bottom: max(22px, env(safe-area-inset-bottom));
     --header-top: max(22px, env(safe-area-inset-top));
-    --brand-line-height: 31px;
+    --brand-line-height: 32px;
     --language-icon-size: 25px;
     --hero-offset: 20px;
-    --hero-logo-width: 43.84375px;
-    --hero-logo-height: 46px;
+    --hero-logo-width: 48px;
+    --hero-logo-height: 50px;
     --hero-logo-gap: 11px;
     --hero-gap: 40px;
     --hero-inline-padding: 12px;
