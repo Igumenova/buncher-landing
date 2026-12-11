@@ -7,5 +7,4 @@
   </defs>
   <path stroke="white" stroke-width="0.6" d="M18.2841 36.2998C6.59493 36.2998 0.300781 29.9998 0.300781 18.2998C0.300781 6.5998 6.59493 0.299805 18.2841 0.299805H265.318C277.007 0.299805 283.301 6.5998 283.301 18.2998C283.301 29.9998 277.007 36.2998 265.318 36.2998H18.2841Z"/>
   <use href="#email-submit-shape" stroke="white" stroke-width="1.6" mask="url(#email-submit-stroke)"/>
-  <path d="M264.301 14.2998L268.301 18.2998L264.301 22.2998" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

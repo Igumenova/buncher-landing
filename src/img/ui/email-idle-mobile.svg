@@ -4,7 +4,6 @@
     <use xlink:href="#stroke0_0_1"/>
   </mask>
   <path d="M281.301 18.2998C281.301 28.6998 275.701 34.2998 265.301 34.2998C254.901 34.2998 249.301 28.6998 249.301 18.2998C249.301 7.89981 254.901 2.2998 265.301 2.2998C275.701 2.2998 281.301 7.89981 281.301 18.2998Z" stroke-width="1.6" stroke="#92ADC2" mask="url(#stroke1_0_1)"/>
-  <path d="M264.301 14.2998L268.301 18.2998L264.301 22.2998" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#92ADC2"/>
   <defs>
     <linearGradient id="paint0_linear_0_1" x1="0.300781" y1="18.2998" x2="283.301" y2="18.2998" gradientUnits="userSpaceOnUse">
       <stop offset="0.120192" stop-color="#384D60"/>

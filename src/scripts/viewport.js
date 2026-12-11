@@ -1,11 +1,28 @@
-export function initViewportSizing() {
+export function initResponsiveLayout() {
+  const footer = document.querySelector('.site-footer');
+  const socials = footer.querySelector('.socials');
+  const legalLinks = footer.querySelector('.legal-links');
+  const terms = legalLinks.querySelector('.legal-links__terms');
+  const privacy = legalLinks.querySelector('.legal-links__privacy');
   let frame;
   const update = () => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       // The keyboard shrinks the visual viewport; keep the footer in the layout viewport.
       const height = document.documentElement.getBoundingClientRect().height || window.innerHeight;
+      const focused = document.activeElement;
+      // Match the visual flex order so Tab and screen readers follow the layout.
+      const firstGroup = Number(getComputedStyle(socials).order) < Number(getComputedStyle(legalLinks).order)
+        ? socials : legalLinks;
+      const firstLink = Number(getComputedStyle(privacy).order) < Number(getComputedStyle(terms).order)
+        ? privacy : terms;
+
       document.documentElement.style.setProperty('--viewport-height', `${height}px`);
+      if (footer.firstElementChild !== firstGroup) footer.prepend(firstGroup);
+      if (legalLinks.firstElementChild !== firstLink) legalLinks.prepend(firstLink);
+      if (footer.contains(focused) && document.activeElement !== focused) {
+        focused.focus({ preventScroll: true });
+      }
     });
   };
   window.addEventListener('resize', update);

@@ -63,7 +63,7 @@ function start({ saved, language = 'ru-RU', storageBlocked = false }) {
     initRotatingHeading: getHeadings => ({ reset() { headings = getHeadings(); } }),
     initSubscribe() {},
     initInputCaret() {},
-    initViewportSizing() {},
+    initResponsiveLayout() {},
     initIconHover() {},
     legalDocuments: {},
   });

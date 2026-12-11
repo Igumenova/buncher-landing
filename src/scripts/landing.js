@@ -2,7 +2,7 @@ import { copy } from './copy';
 import { initSubscribe } from './subscribe';
 import legalDocuments from '@/content/legal.json';
 import { initInputCaret } from './inputCaret';
-import { initViewportSizing } from './viewport';
+import { initResponsiveLayout } from './viewport';
 import { initRotatingHeading } from './rotatingHeading';
 import { initIconHover } from './iconHover';
 
@@ -114,6 +114,6 @@ export function initLanding() {
 
   initSubscribe(getCopy);
   initInputCaret();
-  initViewportSizing();
+  initResponsiveLayout();
   initIconHover();
 }
