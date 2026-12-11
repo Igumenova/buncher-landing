@@ -32,7 +32,6 @@ export function initLanding() {
   const setLocale = nextLocale => {
     locale = nextLocale;
     document.documentElement.lang = locale;
-    document.title = getCopy().title;
     languageToggle.setAttribute('aria-label', getCopy().chooseLanguage);
     document.querySelector('[data-submit]').setAttribute('aria-label', getCopy().subscribe);
     document.querySelector('[data-close-legal]').setAttribute('aria-label', getCopy().close);

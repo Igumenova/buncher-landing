@@ -1,6 +1,5 @@
 export const copy = {
   ru: {
-    title: "Банчер",
     headings: ["Мессенджер", "Матчмейкер", "Воркспейс"],
     emailLabel: "Электронная почта",
     subscribe: "Подписаться",
@@ -20,7 +19,6 @@ export const copy = {
     failure: "Не удалось отправить. Попробуйте ещё раз.",
   },
   en: {
-    title: "Buncher",
     headings: ["Messenger", "Matchmaker", "Workspace"],
     emailLabel: "Email address",
     subscribe: "Subscribe",

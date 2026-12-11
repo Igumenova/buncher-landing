@@ -43,7 +43,13 @@ module.exports = (_env, argv = {}) => {
       }),
       new CopyWebpackPlugin({
         patterns: [
-          { from: path.join(sourcePath, 'img'), to: 'img', noErrorOnMissing: true },
+          {
+            from: path.join(sourcePath, 'img'),
+            to: 'img',
+            noErrorOnMissing: true,
+            globOptions: { ignore: ['**/favicons/favicon.svg'] },
+          },
+          { from: path.join(sourcePath, 'favicon.ico'), to: 'favicon.ico' },
           { from: path.join(sourcePath, 'fonts/OFL.txt'), to: 'fonts/OFL.txt' },
         ],
       }),
