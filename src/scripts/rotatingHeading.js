@@ -5,7 +5,7 @@ const getLetterDelay = () =>
     MIN_LETTER_DELAY + Math.random() * (MAX_LETTER_DELAY - MIN_LETTER_DELAY),
   );
 const LETTER_FADE_DURATION = 120;
-const HOLD_DELAY = 1000;
+const HOLD_DELAY = 1300;
 const CHANGE_DURATION = 250;
 
 export function initRotatingHeading(getHeadings, isInteractionPaused) {
