@@ -11,9 +11,8 @@ const CHANGE_DURATION = 250;
 export function initRotatingHeading(getHeadings, isInteractionPaused) {
   const heading = document.querySelector("[data-heading]");
   const phrase = document.querySelector("[data-rotating-title]");
-  const mobile = window.matchMedia("(max-width: 767px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let phraseIndex = mobile.matches ? 1 : 0;
+  let phraseIndex = 0;
   let typingTimeout;
   let transitionTimeout;
   let nextPhraseTimeout;
@@ -99,10 +98,6 @@ export function initRotatingHeading(getHeadings, isInteractionPaused) {
     typingTimeout = window.setTimeout(typeNextLetter, getLetterDelay());
   };
 
-  mobile.addEventListener("change", () => {
-    phraseIndex = mobile.matches ? 1 : 0;
-    render();
-  });
   reducedMotion.addEventListener("change", () => render(false));
   document.addEventListener("visibilitychange", () => {
     render(false);

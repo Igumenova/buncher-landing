@@ -1,7 +1,7 @@
 export const copy = {
   ru: {
     title: "Банчер",
-    headings: ["Мессенджер", "Воркспейс", "Матчмейкер"],
+    headings: ["Мессенджер", "Матчмейкер", "Воркспейс"],
     emailLabel: "Электронная почта",
     subscribe: "Подписаться",
     subscribeDesktop:
@@ -21,7 +21,7 @@ export const copy = {
   },
   en: {
     title: "Buncher",
-    headings: ["Messenger", "Workspace", "Matchmaker"],
+    headings: ["Messenger", "Matchmaker", "Workspace"],
     emailLabel: "Email address",
     subscribe: "Subscribe",
     subscribeDesktop: "Subscribe for updates and join the app’s beta release",
