@@ -11,17 +11,17 @@
   --rail-bottom-size: 4px;
   --rail-background: #fff;
   --rail-shadow-color: rgb(56 77 96 / 16.5%);
-  --page-inline: clamp(48px, 6.25vw, 120px);
-  --page-bottom: calc(21px - var(--rail-bottom-size));
-  // At 1920px, the language icon starts 50px from the top.
-  --header-top: clamp(27px, 2.54vw, 48.625px);
+  --page-inline: 121px;
+  --page-bottom: 20px;
+  // At 1920px, the language icon starts 52px from the top.
+  --header-top: calc(clamp(27px, 2.54vw, 48.625px) + 2px);
   --brand-line-height: 44px;
   --language-icon-size: 36px;
-  --hero-offset: 48px;
+  --hero-offset: 60px;
   --hero-logo-width: 64.81px;
   --hero-logo-height: 68px;
-  --hero-logo-gap: 47px;
-  --hero-gap: 77px;
+  --hero-logo-gap: 30px;
+  --hero-gap: 68px;
   --hero-inline-padding: 0px;
   // Interpolate between the 1535px and 1920px desktop widths.
   --heading-size: clamp(78px, calc(78px + (100vw - 1535px) * 20 / 385), 98px);
