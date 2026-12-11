@@ -37,14 +37,14 @@
     --rail-bottom-size: 0px;
     --page-inline: 26px;
     --page-bottom: max(22px, env(safe-area-inset-bottom));
-    --header-top: max(22px, env(safe-area-inset-top));
+    --header-top: max(20px, env(safe-area-inset-top));
     --brand-line-height: 32px;
     --language-icon-size: 25px;
-    --hero-offset: 20px;
+    --hero-offset: 16px;
     --hero-logo-width: 48px;
     --hero-logo-height: 50px;
-    --hero-logo-gap: 11px;
-    --hero-gap: 40px;
+    --hero-logo-gap: 15px;
+    --hero-gap: 45px;
     --hero-inline-padding: 12px;
     // Leave room for the longest heading on very narrow screens.
     --heading-size: min(43px, calc(100vw * 43 / 345));
