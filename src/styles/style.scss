@@ -357,8 +357,8 @@ button {
   --input-inset: 18px;
   --input-size: 14px;
   // Coordinates from the SVG viewBox keep the submit control aligned at any width.
-  --submit-center-x: calc(100% * 309.6 / var(--field-width));
-  --submit-center-y: calc(100% * 21.6 / var(--field-height));
+  --submit-center-x: calc(100% * 309.801 / var(--field-width));
+  --submit-center-y: calc(100% * 21.7998 / var(--field-height));
   --submit-size: 36;
   --submit-width: calc(100% * var(--submit-size) / var(--field-width));
   position: relative;
@@ -371,8 +371,7 @@ button {
   &::after {
     content: "";
     position: absolute;
-    // Both SVGs include a one-unit gutter around the artwork.
-    inset: calc(-100% / var(--field-height)) calc(-100% / var(--field-width));
+    inset: 0;
     pointer-events: none;
     transition: opacity var(--field-color-duration) ease;
   }
@@ -518,13 +517,11 @@ button {
 .subscribe__submit {
   position: absolute;
   z-index: 4;
-  display: grid;
-  place-items: center;
-  top: var(--submit-center-y);
-  left: var(--submit-center-x);
+  // The field SVGs paint the button, and this control supplies its hit area.
+  top: calc(var(--submit-center-y) - 50% * var(--submit-size) / var(--field-height));
+  left: calc(var(--submit-center-x) - var(--submit-width) / 2);
   width: var(--submit-width);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
   padding: 0;
   border: 0;
   background: transparent;
@@ -535,24 +532,28 @@ button {
     position: absolute;
     inset: -5px;
   }
-  &:hover .subscribe__arrow {
-    transform: translateX(1px);
-  }
   &:disabled {
     cursor: wait;
   }
 }
-.subscribe__button-shape {
+.subscribe__arrow {
   position: absolute;
+  z-index: 3;
   inset: 0;
   width: 100%;
+  height: 100%;
+  color: var(--field-accent);
   pointer-events: none;
+  transition: color var(--field-color-duration) ease;
+
+  path {
+    transition: transform 150ms ease;
+  }
 }
-.subscribe__arrow {
-  position: relative;
-  width: calc(100% * 8 / var(--submit-size));
-  pointer-events: none;
-  transition: transform 150ms ease;
+@media (min-width: 768px) and (hover: hover) {
+  .subscribe__submit:hover + .subscribe__arrow path {
+    transform: translateX(1px);
+  }
 }
 .subscribe__description {
   display: grid;
@@ -856,18 +857,20 @@ button {
     white-space: normal;
   }
   .subscribe__field {
-    --field-width: 301;
-    --field-height: 40;
+    --field-width: 284;
+    --field-height: 37;
     --field-idle-image: url("../img/ui/email-idle-mobile.svg");
     --field-outline-image: url("../img/ui/email-outline-mobile.svg");
     --input-inset: 16px;
     --input-size: 16px;
-    --submit-center-x: calc(100% * 280.6 / var(--field-width));
-    --submit-center-y: calc(100% * 19.6 / var(--field-height));
-    --submit-size: 34;
+    --submit-center-x: calc(100% * 265.301 / var(--field-width));
+    --submit-center-y: calc(100% * 18.2998 / var(--field-height));
+    --submit-size: 32;
   }
-  .subscribe__button-shape {
-    // The mobile SVGs draw the field and button outlines together.
+  .subscribe__submit::before {
+    inset: -6px;
+  }
+  .subscribe__arrow {
     display: none;
   }
   .subscribe__description {

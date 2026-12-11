@@ -1,3 +1,10 @@
-<svg width="334" height="46" viewBox="-1 -1 334 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path stroke="white" stroke-width="0.8" d="M21.5695 42.6001C7.93907 42.6001 0.599609 35.2501 0.599609 21.6001C0.599609 7.9501 7.93907 0.600098 21.5695 0.600098H309.63C323.26 0.600098 330.6 7.9501 330.6 21.6001C330.6 35.2501 323.26 42.6001 309.63 42.6001H21.5695Z"/>
+<svg width="332" height="44" viewBox="0 0 332 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="email-submit-shape" d="M327.801 21.7998C327.801 33.4998 321.501 39.7998 309.801 39.7998C298.101 39.7998 291.801 33.4998 291.801 21.7998C291.801 10.0998 298.101 3.7998 309.801 3.7998C321.501 3.7998 327.801 10.0998 327.801 21.7998Z"/>
+    <mask id="email-submit-stroke" fill="white">
+      <use href="#email-submit-shape"/>
+    </mask>
+  </defs>
+  <path transform="translate(0.201172 0.199707)" stroke="white" stroke-width="0.8" d="M21.5695 42.6001C7.93907 42.6001 0.599609 35.2501 0.599609 21.6001C0.599609 7.9501 7.93907 0.600098 21.5695 0.600098H309.63C323.26 0.600098 330.6 7.9501 330.6 21.6001C330.6 35.2501 323.26 42.6001 309.63 42.6001H21.5695Z"/>
+  <use href="#email-submit-shape" stroke="white" stroke-width="1.6" mask="url(#email-submit-stroke)"/>
 </svg>
