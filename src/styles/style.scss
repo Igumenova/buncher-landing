@@ -232,6 +232,25 @@ button {
   shape-rendering: geometricPrecision;
   pointer-events: none;
 }
+.language__links {
+  display: flex;
+  align-items: center;
+  height: var(--brand-line-height);
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a[aria-current="page"] {
+    color: var(--color-text);
+  }
+}
 .language__options {
   position: absolute;
   z-index: 15;
@@ -244,7 +263,7 @@ button {
   box-shadow: 0 3px 14px rgb(56 77 96 / 12%);
   animation: language-in 200ms ease-out;
 
-  button {
+  a {
     display: block;
     width: 100%;
     min-height: 40px;
@@ -256,15 +275,16 @@ button {
     font-weight: 600;
     line-height: 24px;
     text-align: center;
+    text-decoration: none;
   }
-  button:hover {
+  a:hover {
     background: #f0f5f8;
   }
-  button[aria-checked="true"] {
+  a[aria-checked="true"] {
     color: #fff;
     background: var(--color-text);
   }
-  button:focus-visible {
+  a:focus-visible {
     outline-offset: -3px;
   }
 }
