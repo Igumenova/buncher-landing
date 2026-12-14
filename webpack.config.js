@@ -7,6 +7,14 @@ const TerserWebpackPlugin = require('terser-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
 
 const sourcePath = path.resolve(__dirname, 'src');
+const localePaths = { ru: 'ru/', en: 'en/' };
+const siteUrl = 'https://www.buncher.app/';
+const alternateUrls = {
+  'x-default': siteUrl,
+  ru: `${siteUrl}${localePaths.ru}`,
+  en: `${siteUrl}${localePaths.en}`,
+};
+const languagePages = [['en', ''], ...Object.entries(localePaths)];
 
 module.exports = (_env, argv = {}) => {
   const isProduction = argv.mode === 'production';
@@ -37,13 +45,29 @@ module.exports = (_env, argv = {}) => {
       compress: true,
     },
     plugins: [
-      new HTMLWebpackPlugin({
+      ...languagePages.map(([locale, route]) => new HTMLWebpackPlugin({
         template: './index.html',
+        filename: `${route}index.html`,
+        publicPath: '',
+        inject: Boolean(route),
+        templateParameters: {
+          locale,
+          localePaths,
+          baseHref: route ? '../' : './',
+          isLanguageEntry: !route,
+          alternateUrls,
+        },
         minify: isProduction,
-      }),
+      })),
       new CopyWebpackPlugin({
         patterns: [
-          { from: path.join(sourcePath, 'img'), to: 'img', noErrorOnMissing: true },
+          {
+            from: path.join(sourcePath, 'img'),
+            to: 'img',
+            noErrorOnMissing: true,
+            globOptions: { ignore: ['**/favicons/favicon.svg'] },
+          },
+          { from: path.join(sourcePath, 'favicon.ico'), to: 'favicon.ico' },
           { from: path.join(sourcePath, 'fonts/OFL.txt'), to: 'fonts/OFL.txt' },
         ],
       }),

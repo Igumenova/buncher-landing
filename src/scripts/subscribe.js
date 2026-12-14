@@ -7,6 +7,7 @@ export function initSubscribe(getCopy) {
   const form = document.getElementById("subscribe-form");
   const input = form.elements.email;
   const button = form.querySelector("[data-submit]");
+  const mobileArrow = form.querySelector(".subscribe__arrow--mobile path");
   const status = document.getElementById("subscribe-status");
   const description = document.getElementById("subscribe-description");
   const prompt = description.querySelector(".subscribe__prompt");
@@ -14,6 +15,8 @@ export function initSubscribe(getCopy) {
   const duplicate = description.querySelector(".subscribe__duplicate");
   const errorMessage = description.querySelector(".subscribe__error");
   const coarsePointer = window.matchMedia("(pointer: coarse)");
+  const mobileLayout = window.matchMedia("(max-width: 767px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Selection APIs require type="text", so email validation uses a separate input.
   const emailValidator = document.createElement("input");
   emailValidator.type = "email";
@@ -21,6 +24,7 @@ export function initSubscribe(getCopy) {
   let state = "";
   let isSending = false;
   let keyboardDismissal;
+  let arrowAnimation;
 
   const renderStatus = ({ announce = true } = {}) => {
     const isSuccess = state === "success";
@@ -46,6 +50,18 @@ export function initSubscribe(getCopy) {
   };
 
   document.addEventListener("landing:language", () => renderStatus());
+  button.addEventListener("click", () => {
+    if (!mobileLayout.matches || reducedMotion.matches) return;
+    arrowAnimation?.cancel();
+    arrowAnimation = mobileArrow.animate(
+      [
+        { transform: "translateX(0)" },
+        { transform: "translateX(2px)", offset: 0.4 },
+        { transform: "translateX(0)" },
+      ],
+      { duration: 260, easing: "ease-in-out" },
+    );
+  });
   button.addEventListener("pointerdown", (event) => {
     // Keep the email focused while a desktop mouse press activates submit.
     if (

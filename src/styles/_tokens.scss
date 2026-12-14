@@ -1,9 +1,9 @@
 :root {
   --font-family: "Montserrat", Arial, sans-serif;
   --color-text: #0075c9;
-  --color-muted: #b5c8d7;
+  --color-muted: #92adc2;
   --color-control: #384d60;
-  --color-input-outline: #b5c8d7;
+  --color-input-outline: #92adc2;
   --color-input-text: #7e8994;
   --color-error: #ec5f33;
   --color-background: #fff;
@@ -11,17 +11,17 @@
   --rail-bottom-size: 4px;
   --rail-background: #fff;
   --rail-shadow-color: rgb(56 77 96 / 16.5%);
-  --page-inline: clamp(48px, 6.25vw, 120px);
-  --page-bottom: calc(21px - var(--rail-bottom-size));
-  // At 1920px, the language icon starts 50px from the top.
-  --header-top: clamp(27px, 2.54vw, 48.625px);
-  --brand-line-height: 40px;
+  --page-inline: 121px;
+  --page-bottom: 20px;
+  // At 1920px, the language icon starts 52px from the top.
+  --header-top: calc(clamp(27px, 2.54vw, 48.625px) + 2px);
+  --brand-line-height: 44px;
   --language-icon-size: 36px;
-  --hero-offset: 48px;
-  --hero-logo-width: 68.625px;
-  --hero-logo-height: 72px;
-  --hero-logo-gap: 47px;
-  --hero-gap: 77px;
+  --hero-offset: 60px;
+  --hero-logo-width: 64.81px;
+  --hero-logo-height: 68px;
+  --hero-logo-gap: 30px;
+  --hero-gap: 68px;
   --hero-inline-padding: 0px;
   // Interpolate between the 1535px and 1920px desktop widths.
   --heading-size: clamp(78px, calc(78px + (100vw - 1535px) * 20 / 385), 98px);
@@ -37,14 +37,14 @@
     --rail-bottom-size: 0px;
     --page-inline: 26px;
     --page-bottom: max(22px, env(safe-area-inset-bottom));
-    --header-top: max(22px, env(safe-area-inset-top));
-    --brand-line-height: 31px;
+    --header-top: max(20px, env(safe-area-inset-top));
+    --brand-line-height: 32px;
     --language-icon-size: 25px;
-    --hero-offset: 20px;
-    --hero-logo-width: 43.84375px;
-    --hero-logo-height: 46px;
-    --hero-logo-gap: 11px;
-    --hero-gap: 40px;
+    --hero-offset: 16px;
+    --hero-logo-width: 48px;
+    --hero-logo-height: 50px;
+    --hero-logo-gap: 15px;
+    --hero-gap: 45px;
     --hero-inline-padding: 12px;
     // Leave room for the longest heading on very narrow screens.
     --heading-size: min(43px, calc(100vw * 43 / 345));

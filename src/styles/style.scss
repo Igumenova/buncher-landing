@@ -182,19 +182,16 @@ button {
   z-index: 3;
   align-items: flex-start;
   height: max(var(--brand-line-height), var(--language-icon-size));
-  padding-inline: 1px;
-  color: #b5c8d7;
+  color: var(--color-muted);
 }
 .site-footer {
   align-items: flex-end;
   column-gap: 24px;
-  padding-inline: 1px
-    max(1px, calc(121px - max(var(--page-inline), env(safe-area-inset-right))));
 }
 
 .brand {
   font-family: var(--font-family);
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 500;
   line-height: var(--brand-line-height);
   letter-spacing: 0;
@@ -202,7 +199,7 @@ button {
   text-transform: lowercase;
 
   @media (min-width: 768px) {
-    padding-inline-start: 4px;
+    transform: translateX(2px);
   }
 }
 
@@ -235,6 +232,25 @@ button {
   shape-rendering: geometricPrecision;
   pointer-events: none;
 }
+.language__links {
+  display: flex;
+  align-items: center;
+  height: var(--brand-line-height);
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a[aria-current="page"] {
+    color: var(--color-text);
+  }
+}
 .language__options {
   position: absolute;
   z-index: 15;
@@ -247,7 +263,7 @@ button {
   box-shadow: 0 3px 14px rgb(56 77 96 / 12%);
   animation: language-in 200ms ease-out;
 
-  button {
+  a {
     display: block;
     width: 100%;
     min-height: 40px;
@@ -259,15 +275,16 @@ button {
     font-weight: 600;
     line-height: 24px;
     text-align: center;
+    text-decoration: none;
   }
-  button:hover {
+  a:hover {
     background: #f0f5f8;
   }
-  button[aria-checked="true"] {
+  a[aria-checked="true"] {
     color: #fff;
     background: var(--color-text);
   }
-  button:focus-visible {
+  a:focus-visible {
     outline-offset: -3px;
   }
 }
@@ -357,8 +374,8 @@ button {
   --input-inset: 18px;
   --input-size: 14px;
   // Coordinates from the SVG viewBox keep the submit control aligned at any width.
-  --submit-center-x: calc(100% * 309.6 / var(--field-width));
-  --submit-center-y: calc(100% * 21.6 / var(--field-height));
+  --submit-center-x: calc(100% * 309.801 / var(--field-width));
+  --submit-center-y: calc(100% * 21.7998 / var(--field-height));
   --submit-size: 36;
   --submit-width: calc(100% * var(--submit-size) / var(--field-width));
   position: relative;
@@ -371,8 +388,7 @@ button {
   &::after {
     content: "";
     position: absolute;
-    // Both SVGs include a one-unit gutter around the artwork.
-    inset: calc(-100% / var(--field-height)) calc(-100% / var(--field-width));
+    inset: 0;
     pointer-events: none;
     transition: opacity var(--field-color-duration) ease;
   }
@@ -518,13 +534,11 @@ button {
 .subscribe__submit {
   position: absolute;
   z-index: 4;
-  display: grid;
-  place-items: center;
-  top: var(--submit-center-y);
-  left: var(--submit-center-x);
+  // The field SVGs paint the button, and this control supplies its hit area.
+  top: calc(var(--submit-center-y) - 50% * var(--submit-size) / var(--field-height));
+  left: calc(var(--submit-center-x) - var(--submit-width) / 2);
   width: var(--submit-width);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
   padding: 0;
   border: 0;
   background: transparent;
@@ -535,32 +549,39 @@ button {
     position: absolute;
     inset: -5px;
   }
-  &:hover .subscribe__arrow {
-    transform: translateX(1px);
-  }
   &:disabled {
     cursor: wait;
   }
 }
-.subscribe__button-shape {
+.subscribe__arrow {
   position: absolute;
+  z-index: 3;
   inset: 0;
   width: 100%;
+  height: 100%;
+  color: var(--field-accent);
   pointer-events: none;
+  transition: color var(--field-color-duration) ease;
+
+  path {
+    transition: transform 150ms ease;
+  }
 }
-.subscribe__arrow {
-  position: relative;
-  width: calc(100% * 8 / var(--submit-size));
-  pointer-events: none;
-  transition: transform 150ms ease;
+.subscribe__arrow--mobile {
+  display: none;
+}
+@media (min-width: 768px) and (hover: hover) {
+  .subscribe__submit:hover + .subscribe__arrow--desktop path {
+    transform: translateX(1px);
+  }
 }
 .subscribe__description {
   display: grid;
-  margin: 28px 0 0;
-  color: var(--color-text);
+  margin: 38px 0 0;
+  color: var(--color-muted);
   font-size: 16px;
-  font-weight: 500;
-  line-height: 1;
+  font-weight: 400;
+  line-height: 20px;
   letter-spacing: 0;
 
   &.is-success .subscribe__prompt,
@@ -639,6 +660,10 @@ button {
   flex: none;
   align-items: center;
   gap: var(--social-gap);
+
+  @media (min-width: 768px) {
+    transform: translateY(-3px);
+  }
 }
 .socials__item {
   --social-brand-color: #000;
@@ -836,18 +861,23 @@ button {
     margin-inline:
       calc(max(23px, env(safe-area-inset-left)) - max(var(--page-inline), env(safe-area-inset-left)))
       calc(max(21px, env(safe-area-inset-right)) - max(var(--page-inline), env(safe-area-inset-right)));
-    padding-inline: 0;
   }
   .brand {
-    font-size: 20px;
+    font-size: 18px;
+  }
+  .language__icon {
+    transform: translateY(1px);
   }
   .hero {
     width: 100%;
     padding-inline: var(--hero-inline-padding);
     align-items: stretch;
   }
+  .hero__title {
+    transform: translateX(-1.5px);
+  }
   .hero__title:lang(ru) {
-    letter-spacing: -0.5px;
+    letter-spacing: -0.75px;
   }
   .hero__phrase {
     display: flex;
@@ -856,26 +886,30 @@ button {
     white-space: normal;
   }
   .subscribe__field {
-    --field-width: 301;
-    --field-height: 40;
+    --field-width: 284;
+    --field-height: 37;
     --field-idle-image: url("../img/ui/email-idle-mobile.svg");
     --field-outline-image: url("../img/ui/email-outline-mobile.svg");
     --input-inset: 16px;
     --input-size: 16px;
-    --submit-center-x: calc(100% * 280.6 / var(--field-width));
-    --submit-center-y: calc(100% * 19.6 / var(--field-height));
-    --submit-size: 34;
+    --submit-center-x: calc(100% * 265.301 / var(--field-width));
+    --submit-center-y: calc(100% * 18.2998 / var(--field-height));
+    --submit-size: 32;
   }
-  .subscribe__button-shape {
-    // The mobile SVGs draw the field and button outlines together.
+  .subscribe__submit::before {
+    inset: -6px;
+  }
+  .subscribe__arrow--desktop {
     display: none;
+  }
+  .subscribe__arrow--mobile {
+    display: block;
   }
   .subscribe__description {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    margin: 21px calc(-1 * var(--hero-inline-padding)) 0;
+    margin: 37px calc(-1 * var(--hero-inline-padding)) 0;
     font-size: 14px;
-    line-height: 22px;
   }
   .desktop-copy {
     display: none;
@@ -888,19 +922,17 @@ button {
     flex-direction: column;
     align-items: center;
     gap: 30px;
-    padding-inline: 0;
   }
   .socials {
     order: -1;
   }
   .legal-links {
     flex-direction: column;
-    gap: 22px;
+    gap: 18px;
   }
   .legal-links button {
     font-size: 14px;
-    font-weight: 500;
-    line-height: 14px;
+    line-height: 20px;
     text-align: center;
   }
   .legal-links__privacy {
@@ -909,8 +941,7 @@ button {
 }
 @media (min-width: 768px) and (max-height: 600px) {
   :root {
-    --header-top: 20px;
-    --hero-logo-gap: 24px;
+    --header-top: 22px;
   }
 }
 @media (max-height: 460px) {
@@ -921,12 +952,39 @@ button {
     --social-size: 24px;
   }
 }
-@media (min-width: 768px) and (max-height: 460px) {
+@media (max-width: 767px) and (max-height: 460px) and (orientation: landscape) {
   :root {
-    --hero-logo-gap: 12px;
+    --header-top: max(12px, env(safe-area-inset-top));
+    --page-bottom: max(10px, env(safe-area-inset-bottom));
+    --hero-offset: 8px;
+    --hero-logo-gap: 6px;
+    --hero-gap: 12px;
+    --heading-line-height: 50px;
+    --social-gap: 16px;
+  }
+  .subscribe__description {
+    margin-top: 10px;
+  }
+  .site-footer {
+    margin-top: 16px;
+    gap: 14px 24px;
+  }
+  .legal-links {
+    gap: 16px;
+  }
+  @media (min-width: 520px) {
+    .site-footer {
+      flex-direction: row;
+    }
+    .legal-links {
+      align-items: flex-start;
+    }
+    .socials {
+      order: 0;
+    }
   }
 }
-@media (max-width: 767px) and (max-height: 360px) {
+@media (max-width: 767px) and (max-height: 360px) and (orientation: portrait) {
   .site-footer {
     visibility: hidden;
     height: 0;
