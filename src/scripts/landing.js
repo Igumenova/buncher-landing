@@ -35,9 +35,11 @@ export function initLanding() {
     document.documentElement.lang = locale;
     const localizedCopy = getCopy();
     document.querySelector('meta[name="description"]').content = localizedCopy.description;
-    document.querySelector('link[rel="canonical"]').href = document.querySelector(
+    const pageUrl = document.querySelector(
       `link[rel="alternate"][hreflang="${locale}"]`,
     ).href;
+    document.querySelector('link[rel="canonical"]').href = pageUrl;
+    document.querySelector('meta[property="og:url"]').content = pageUrl;
     document.querySelector('[data-linkedin]').href = localizedCopy.linkedinUrl;
     document.querySelectorAll('[data-copy]').forEach(element => {
       element.textContent = localizedCopy[element.dataset.copy];

@@ -8,7 +8,7 @@ const ESLintPlugin = require('eslint-webpack-plugin');
 
 const sourcePath = path.resolve(__dirname, 'src');
 const localePaths = { ru: 'ru/', en: 'en/' };
-const siteUrl = 'https://www.buncher.app/';
+const siteUrl = 'https://buncher.app/';
 const alternateUrls = {
   'x-default': siteUrl,
   ru: `${siteUrl}${localePaths.ru}`,
@@ -69,6 +69,8 @@ module.exports = (_env, argv = {}) => {
           },
           { from: path.join(sourcePath, 'favicon.ico'), to: 'favicon.ico' },
           { from: path.join(sourcePath, 'fonts/OFL.txt'), to: 'fonts/OFL.txt' },
+          { from: path.join(sourcePath, 'robots.txt'), to: 'robots.txt' },
+          { from: path.join(sourcePath, 'sitemap.xml'), to: 'sitemap.xml' },
         ],
       }),
       new MiniCssExtractPlugin({ filename: filename('css') }),

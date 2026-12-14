@@ -8,7 +8,7 @@ const landing = readFileSync(require.resolve('../src/scripts/landing.js'), 'utf8
   .replace(/^import .*;\r?\n/gm, '').replace('export function', 'function');
 
 const paths = { ru: '/ru/', en: '/en/' };
-const canonicalUrl = locale => `https://www.buncher.app${paths[locale]}`;
+const canonicalUrl = locale => `https://buncher.app${paths[locale]}`;
 
 function start(locale, { savedLanguage = null, storageBlocked = false } = {}) {
   const nodes = new Map();
@@ -125,6 +125,7 @@ test('language changes and history traversal keep the typed email', () => {
     assert.equal(page.submit.attributes['aria-label'], copy[locale].subscribe);
     assert.equal(page.node('meta[name="description"]').content, copy[locale].description);
     assert.equal(page.node('link[rel="canonical"]').href, canonicalUrl(locale));
+    assert.equal(page.node('meta[property="og:url"]').content, canonicalUrl(locale));
     assert.equal(page.node('email'), email);
     assert.equal(email.value, 'test@example.com');
   };
