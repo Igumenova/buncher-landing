@@ -886,15 +886,16 @@ button {
     white-space: normal;
   }
   .subscribe__field {
-    --field-width: 284;
-    --field-height: 37;
+    --field-width: 280;
+    --field-height: 36;
+    top: -5px;
     --field-idle-image: url("../img/ui/email-idle-mobile.svg");
     --field-outline-image: url("../img/ui/email-outline-mobile.svg");
     --input-inset: 16px;
     --input-size: 16px;
-    --submit-center-x: calc(100% * 265.301 / var(--field-width));
-    --submit-center-y: calc(100% * 18.2998 / var(--field-height));
-    --submit-size: 32;
+    --submit-center-x: calc(100% * 261.801 / var(--field-width));
+    --submit-center-y: calc(100% * 17.7998 / var(--field-height));
+    --submit-size: 31;
   }
   .subscribe__submit::before {
     inset: -6px;
