@@ -35,6 +35,7 @@ export function initLanding() {
     document.documentElement.lang = locale;
     const localizedCopy = getCopy();
     document.querySelector('meta[name="description"]').content = localizedCopy.description;
+    document.querySelector('meta[property="og:description"]').content = localizedCopy.description;
     const pageUrl = document.querySelector(
       `link[rel="alternate"][hreflang="${locale}"]`,
     ).href;

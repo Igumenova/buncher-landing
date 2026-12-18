@@ -124,6 +124,7 @@ test('language changes and history traversal keep the typed email', () => {
     assert.equal(page.getFormCopy().invalidEmail, copy[locale].invalidEmail);
     assert.equal(page.submit.attributes['aria-label'], copy[locale].subscribe);
     assert.equal(page.node('meta[name="description"]').content, copy[locale].description);
+    assert.equal(page.node('meta[property="og:description"]').content, copy[locale].description);
     assert.equal(page.node('link[rel="canonical"]').href, canonicalUrl(locale));
     assert.equal(page.node('meta[property="og:url"]').content, canonicalUrl(locale));
     assert.equal(page.node('email'), email);
