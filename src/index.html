@@ -93,13 +93,21 @@
           <form class="subscribe__form" id="subscribe-form" novalidate>
             <label class="visually-hidden" for="email" data-copy="emailLabel"><%- copy.emailLabel %></label>
             <div class="subscribe__field">
+              <span class="subscribe__confirmation" aria-hidden="true"></span>
               <input class="subscribe__input" id="email" name="email" type="text" dir="ltr" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="EMAIL" aria-describedby="subscribe-description" required />
               <span class="subscribe__caret is-hidden" aria-hidden="true"></span>
               <button class="subscribe__submit" type="submit" aria-label="<%- copy.subscribe %>" data-submit data-copy-label="subscribe"></button>
-              <svg class="subscribe__arrow subscribe__arrow--desktop" viewBox="0 0 332 44" fill="none" aria-hidden="true" focusable="false">
+              <svg class="subscribe__arrow subscribe__arrow--desktop" viewBox="0 0 332 44" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
                 <path d="M308.801 17.7998L312.801 21.7998L308.801 25.7998" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <svg class="subscribe__arrow subscribe__arrow--mobile" viewBox="0 0 280 36" fill="none" aria-hidden="true" focusable="false">
+              <svg class="subscribe__arrow subscribe__arrow--mobile" viewBox="246.301 2.2998 31 31" fill="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <path id="subscribe-mobile-submit-shape" d="M277.301 17.7998C277.301 27.8748 271.876 33.2998 261.801 33.2998C251.726 33.2998 246.301 27.8748 246.301 17.7998C246.301 7.72481 251.726 2.2998 261.801 2.2998C271.876 2.2998 277.301 7.72481 277.301 17.7998Z" />
+                  <clipPath id="subscribe-mobile-submit-clip">
+                    <use href="#subscribe-mobile-submit-shape" />
+                  </clipPath>
+                </defs>
+                <use href="#subscribe-mobile-submit-shape" fill="var(--color-background)" stroke="currentColor" stroke-width="1.6" clip-path="url(#subscribe-mobile-submit-clip)" />
                 <path d="M260.801 13.7998L264.801 17.7998L260.801 21.7998" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>

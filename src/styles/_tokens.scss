@@ -22,7 +22,7 @@
   --hero-logo-width: 64.81px;
   --hero-logo-height: 68px;
   --hero-logo-gap: 30px;
-  --hero-gap: 68px;
+  --hero-gap: 78px;
   --hero-inline-padding: 0px;
   // Interpolate between the 1535px and 1920px desktop widths.
   --heading-size: clamp(78px, calc(78px + (100vw - 1535px) * 20 / 385), 98px);

@@ -367,22 +367,32 @@ button {
 .subscribe__field {
   --field-width: 332;
   --field-height: 44;
+  --field-viewbox-width: 332;
+  --field-viewbox-height: 44;
   --field-idle-image: url("../img/ui/email-idle-desktop.svg");
   --field-outline-image: url("../img/ui/email-outline-desktop.svg");
+  --field-success-image: url("../img/ui/email-success-en-desktop.svg");
   --field-color-duration: 200ms;
   --field-accent: var(--color-input-outline);
   --input-inset: 18px;
   --input-size: 14px;
   // Coordinates from the SVG viewBox keep the submit control aligned at any width.
-  --submit-center-x: calc(100% * 309.801 / var(--field-width));
-  --submit-center-y: calc(100% * 21.7998 / var(--field-height));
+  --submit-center-x: calc(100% * 309.801 / var(--field-viewbox-width));
+  --submit-center-y: calc(100% * 21.7998 / var(--field-viewbox-height));
   --submit-size: 36;
-  --submit-width: calc(100% * var(--submit-size) / var(--field-width));
+  --submit-width: calc(100% * var(--submit-size) / var(--field-viewbox-width));
+  --submit-height: calc(100% * var(--submit-size) / var(--field-viewbox-height));
+  --submit-top: calc(var(--submit-center-y) - var(--submit-height) / 2);
+  --submit-left: calc(var(--submit-center-x) - var(--submit-width) / 2);
   position: relative;
   width: min(100%, calc(var(--field-width) * 1px));
   aspect-ratio: var(--field-width) / var(--field-height);
   margin-inline: auto;
   transition: opacity 180ms ease;
+
+  &:lang(ru) {
+    --field-success-image: url("../img/ui/email-success-ru-desktop.svg");
+  }
 
   &::before,
   &::after {
@@ -409,16 +419,36 @@ button {
     cursor: wait;
   }
 
-  &:focus-within,
-  &:has(.subscribe__input:not(:placeholder-shown)),
-  &:has(.subscribe__input:is(:autofill, :-webkit-autofill)),
-  &:has(.subscribe__input[aria-invalid="true"]) {
-    &::before { opacity: 0; }
-    &::after { opacity: 1; }
+  &:not(.is-success) {
+    &:focus-within,
+    &:has(.subscribe__input:not(:placeholder-shown)),
+    &:has(.subscribe__input:is(:autofill, :-webkit-autofill)),
+    &:has(.subscribe__input[aria-invalid="true"]) {
+      &::before { opacity: 0; }
+      &::after { opacity: 1; }
+    }
   }
   &:has(.subscribe__input[aria-invalid="true"]) {
     --field-accent: var(--color-error);
   }
+  &.is-success {
+    &::before,
+    .subscribe__arrow { opacity: 0; }
+    .subscribe__confirmation {
+      opacity: 1;
+      transition-delay: 100ms;
+    }
+    .subscribe__submit,
+    .subscribe__caret { visibility: hidden; }
+  }
+}
+.subscribe__confirmation {
+  position: absolute;
+  inset: 0;
+  background: var(--field-success-image) center / 100% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
 }
 @keyframes field-gradient-flow {
   0%,
@@ -534,11 +564,11 @@ button {
 .subscribe__submit {
   position: absolute;
   z-index: 4;
-  // The field SVGs paint the button, and this control supplies its hit area.
-  top: calc(var(--submit-center-y) - 50% * var(--submit-size) / var(--field-height));
-  left: calc(var(--submit-center-x) - var(--submit-width) / 2);
+  // The SVG artwork paints the button, and this control supplies its hit area.
+  top: var(--submit-top);
+  left: var(--submit-left);
   width: var(--submit-width);
-  aspect-ratio: 1;
+  height: var(--submit-height);
   padding: 0;
   border: 0;
   background: transparent;
@@ -561,7 +591,9 @@ button {
   height: 100%;
   color: var(--field-accent);
   pointer-events: none;
-  transition: color var(--field-color-duration) ease;
+  transition:
+    color var(--field-color-duration) ease,
+    opacity var(--field-color-duration) ease;
 
   path {
     transition: transform 150ms ease;
@@ -886,16 +918,24 @@ button {
     white-space: normal;
   }
   .subscribe__field {
-    --field-width: 280;
+    --field-width: 276;
     --field-height: 36;
+    --field-viewbox-height: 36;
     top: -5px;
     --field-idle-image: url("../img/ui/email-idle-mobile.svg");
     --field-outline-image: url("../img/ui/email-outline-mobile.svg");
+    --field-success-image: url("../img/ui/email-success-en-mobile.svg");
     --input-inset: 16px;
     --input-size: 16px;
-    --submit-center-x: calc(100% * 261.801 / var(--field-width));
-    --submit-center-y: calc(100% * 17.7998 / var(--field-height));
+    --submit-center-x: calc(100% * (var(--field-width) - 18.199) / var(--field-width));
+    --submit-center-y: calc(100% * 17.7998 / var(--field-viewbox-height));
     --submit-size: 31;
+    --submit-width: calc(100% * var(--submit-size) / var(--field-width));
+
+    &:lang(ru) {
+      --field-width: 273;
+      --field-success-image: url("../img/ui/email-success-ru-mobile.svg");
+    }
   }
   .subscribe__submit::before {
     inset: -6px;
@@ -905,6 +945,9 @@ button {
   }
   .subscribe__arrow--mobile {
     display: block;
+    inset: var(--submit-top) auto auto var(--submit-left);
+    width: var(--submit-width);
+    height: var(--submit-height);
   }
   .subscribe__description {
     grid-template-columns: minmax(0, 1fr);

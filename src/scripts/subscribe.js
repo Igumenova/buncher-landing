@@ -1,13 +1,13 @@
 import { waitForKeyboardDismissal } from "./viewport";
 
 const leadsEndpoint = "https://85-209-150-81.sslip.io/landing/leads";
-// const leadsEndpoint = "http://localhost:4001/leads";
 
 export function initSubscribe(getCopy) {
   const form = document.getElementById("subscribe-form");
   const input = form.elements.email;
+  const field = input.closest(".subscribe__field");
   const button = form.querySelector("[data-submit]");
-  const mobileArrow = form.querySelector(".subscribe__arrow--mobile path");
+  const mobileArrow = form.querySelector(".subscribe__arrow--mobile > path");
   const status = document.getElementById("subscribe-status");
   const description = document.getElementById("subscribe-description");
   const prompt = description.querySelector(".subscribe__prompt");
@@ -34,6 +34,7 @@ export function initSubscribe(getCopy) {
       status.textContent = state ? getCopy()[state] : "";
       status.dataset.state = isError ? "error" : state;
     }
+    field.classList.toggle("is-success", isSuccess);
     if (keyboardDismissal) return;
 
     if (isError) errorMessage.textContent = getCopy()[state];
@@ -72,6 +73,12 @@ export function initSubscribe(getCopy) {
     ) {
       event.preventDefault();
     }
+  });
+  input.addEventListener("focus", () => {
+    if (state !== "success") return;
+    keyboardDismissal = undefined;
+    state = "";
+    renderStatus();
   });
   input.addEventListener("input", () => {
     input.removeAttribute("aria-invalid");
