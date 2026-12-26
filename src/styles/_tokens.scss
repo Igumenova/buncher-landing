@@ -2,7 +2,12 @@
   @return calc(#{$design-pixels} * var(--mobile-design-pixel));
 }
 
+@function desktop-size($design-pixels) {
+  @return calc(#{$design-pixels} * var(--desktop-design-pixel));
+}
+
 :root {
+  --desktop-design-pixel: 1px;
   color-scheme: only light;
   --font-family: "Montserrat", Arial, sans-serif;
   --color-text: #0075c9;
@@ -12,28 +17,33 @@
   --color-input-text: #7e8994;
   --color-error: #ec5f33;
   --color-background: #fff;
-  --rail-height: 3px;
-  --rail-bottom-size: 4px;
+  --rail-height: #{desktop-size(3)};
+  --rail-bottom-size: #{desktop-size(4)};
   --rail-background: #fff;
   --rail-shadow-color: rgb(56 77 96 / 16.5%);
-  --page-inline: 121px;
-  --page-bottom: 20px;
+  --page-inline: #{desktop-size(121)};
+  --page-bottom: #{desktop-size(20)};
   // At 1920px, the language icon starts 52px from the top.
-  --header-top: calc(clamp(27px, 2.54vw, 48.625px) + 2px);
-  --brand-line-height: 44px;
-  --language-icon-size: 36px;
-  --hero-offset: 60px;
-  --hero-logo-width: 64.81px;
-  --hero-logo-height: 68px;
-  --hero-logo-gap: 30px;
-  --hero-gap: 78px;
+  --header-top: #{desktop-size(50.625)};
+  --brand-line-height: #{desktop-size(44)};
+  --language-icon-size: #{desktop-size(36)};
+  --hero-offset: #{desktop-size(60)};
+  --hero-logo-width: #{desktop-size(64.81)};
+  --hero-logo-height: #{desktop-size(68)};
+  --hero-logo-gap: #{desktop-size(30)};
+  --hero-gap: #{desktop-size(78)};
   --hero-inline-padding: 0px;
-  // Interpolate between the 1535px and 1920px desktop widths.
-  --heading-size: clamp(78px, calc(78px + (100vw - 1535px) * 20 / 385), 98px);
-  --heading-line-height: 98px;
+  --heading-size: #{desktop-size(98)};
+  --heading-line-height: #{desktop-size(98)};
   --field-gradient-duration: 8s;
-  --social-size: 30px;
-  --social-gap: 28px;
+  --social-size: #{desktop-size(30)};
+  --social-gap: #{desktop-size(28)};
+}
+
+@media (min-width: 768px) {
+  :root {
+    --desktop-design-pixel: calc(min(100vw, 1920px) / 1920);
+  }
 }
 
 @media (max-width: 767px) {
@@ -46,11 +56,11 @@
     --header-top: max(#{mobile-size(20)}, env(safe-area-inset-top));
     --brand-line-height: #{mobile-size(32)};
     --language-icon-size: #{mobile-size(25)};
-    --hero-offset: #{mobile-size(16)};
+    --hero-offset: #{mobile-size(20)};
     --hero-logo-width: #{mobile-size(48)};
     --hero-logo-height: #{mobile-size(50)};
-    --hero-logo-gap: #{mobile-size(15)};
-    --hero-gap: #{mobile-size(45)};
+    --hero-logo-gap: #{mobile-size(13)};
+    --hero-gap: #{mobile-size(44)};
     --hero-inline-padding: #{mobile-size(12)};
     --social-size: #{mobile-size(30)};
     --social-gap: #{mobile-size(28)};

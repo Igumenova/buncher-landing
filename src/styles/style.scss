@@ -134,16 +134,16 @@ button {
 
   &--top {
     background: var(--rail-top-background, var(--rail-background));
-    box-shadow: inset 0 -1px var(--rail-shadow-color);
+    box-shadow: inset 0 tokens.desktop-size(-1) var(--rail-shadow-color);
     &::after {
-      background: linear-gradient(to top, var(--rail-shadow-color), transparent 2px);
+      background: linear-gradient(to top, var(--rail-shadow-color), transparent tokens.desktop-size(2));
     }
   }
   &--bottom {
     background: var(--rail-bottom-background, var(--rail-background));
-    box-shadow: inset 0 1px var(--rail-shadow-color);
+    box-shadow: inset 0 tokens.desktop-size(1) var(--rail-shadow-color);
     &::after {
-      background: linear-gradient(to bottom, var(--rail-shadow-color), transparent 2px);
+      background: linear-gradient(to bottom, var(--rail-shadow-color), transparent tokens.desktop-size(2));
     }
   }
 }
@@ -186,12 +186,12 @@ button {
 }
 .site-footer {
   align-items: flex-end;
-  column-gap: 24px;
+  column-gap: tokens.desktop-size(24);
 }
 
 .brand {
   font-family: var(--font-family);
-  font-size: 24px;
+  font-size: max(12px, tokens.desktop-size(24));
   font-weight: 500;
   line-height: var(--brand-line-height);
   letter-spacing: 0;
@@ -199,7 +199,7 @@ button {
   text-transform: lowercase;
 
   @media (min-width: 768px) {
-    transform: translateX(2px);
+    transform: translateX(tokens.desktop-size(2));
   }
 }
 
@@ -208,7 +208,7 @@ button {
 
   @media (min-width: 768px) {
     // Align the bottom edges of the visible wordmark and SVG artwork.
-    margin-top: -2px;
+    margin-top: tokens.desktop-size(-2);
   }
 }
 .language__toggle {
@@ -243,7 +243,7 @@ button {
     min-width: 44px;
     min-height: 44px;
     color: var(--color-muted);
-    font-size: 14px;
+    font-size: max(12px, tokens.desktop-size(14));
     font-weight: 600;
     text-decoration: none;
   }
@@ -254,26 +254,26 @@ button {
 .language__options {
   position: absolute;
   z-index: 15;
-  top: calc(100% + 4px);
-  right: -4px;
-  width: 64px;
+  top: calc(100% + tokens.desktop-size(4));
+  right: tokens.desktop-size(-4);
+  width: tokens.desktop-size(64);
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: tokens.desktop-size(5);
   background: #fff;
-  box-shadow: 0 3px 14px rgb(56 77 96 / 12%);
+  box-shadow: 0 tokens.desktop-size(3) tokens.desktop-size(14) rgb(56 77 96 / 12%);
   animation: language-in 200ms ease-out;
 
   a {
     display: block;
     width: 100%;
     min-height: 40px;
-    padding: 8px;
+    padding: tokens.desktop-size(8);
     border: 0;
     background: transparent;
     color: var(--color-text);
-    font-size: 16px;
+    font-size: max(12px, tokens.desktop-size(16));
     font-weight: 600;
-    line-height: 24px;
+    line-height: max(16px, tokens.desktop-size(24));
     text-align: center;
     text-decoration: none;
   }
@@ -291,7 +291,7 @@ button {
 @keyframes language-in {
   from {
     opacity: 0;
-    transform: translateY(-3px);
+    transform: translateY(tokens.desktop-size(-3));
   }
   to {
     opacity: 1;
@@ -338,7 +338,7 @@ button {
   transition: opacity 250ms ease;
   &.is-changing {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(tokens.desktop-size(-6));
     transition:
       opacity 250ms ease,
       transform 250ms ease;
@@ -356,7 +356,7 @@ button {
   }
 }
 .subscribe {
-  width: min(100%, 820px);
+  width: min(100%, tokens.desktop-size(820));
   margin-top: var(--hero-gap);
   text-align: center;
 }
@@ -374,9 +374,9 @@ button {
   --field-success-image: url("../img/ui/email-success-en-desktop.svg");
   --field-color-duration: 200ms;
   --field-accent: var(--color-input-outline);
-  --input-inset: 18px;
-  --input-end-gap: 8px;
-  --input-size: 14px;
+  --input-inset: #{tokens.desktop-size(18)};
+  --input-end-gap: #{tokens.desktop-size(8)};
+  --input-size: max(12px, #{tokens.desktop-size(14)});
   // Coordinates from the SVG viewBox keep the submit control aligned at any width.
   --submit-center-x: calc(100% * 309.801 / var(--field-viewbox-width));
   --submit-center-y: calc(100% * 21.7998 / var(--field-viewbox-height));
@@ -386,7 +386,7 @@ button {
   --submit-top: calc(var(--submit-center-y) - var(--submit-height) / 2);
   --submit-left: calc(var(--submit-center-x) - var(--submit-width) / 2);
   position: relative;
-  width: min(100%, calc(var(--field-width) * 1px));
+  width: min(100%, tokens.desktop-size(var(--field-width)));
   aspect-ratio: var(--field-width) / var(--field-height);
   margin-inline: auto;
   transition: opacity 180ms ease;
@@ -532,8 +532,8 @@ button {
   position: absolute;
   z-index: 3;
   top: var(--submit-center-y);
-  width: 1.5px;
-  height: 20px;
+  width: tokens.desktop-size(1.5);
+  height: tokens.desktop-size(20);
   transform: translateY(-50%);
   background: var(--field-accent);
   pointer-events: none;
@@ -605,23 +605,23 @@ button {
 }
 @media (min-width: 768px) and (hover: hover) {
   .subscribe__submit:hover + .subscribe__arrow--desktop path {
-    transform: translateX(1px);
+    transform: translateX(tokens.desktop-size(1));
   }
 }
 .subscribe__description {
   display: grid;
-  margin: 38px 0 0;
+  margin: tokens.desktop-size(33) 0 0;
   color: var(--color-muted);
-  font-size: 16px;
+  font-size: max(12px, tokens.desktop-size(16));
   font-weight: 400;
-  line-height: 20px;
+  line-height: max(16px, tokens.desktop-size(20));
   letter-spacing: 0;
 
   &.is-success .subscribe__prompt,
   &.is-duplicate .subscribe__prompt,
   &.is-error .subscribe__prompt {
     opacity: 0;
-    transform: translateY(-3px);
+    transform: translateY(tokens.desktop-size(-3));
     visibility: hidden;
     transition-delay: 0s, 0s, 120ms;
   }
@@ -651,7 +651,7 @@ button {
 .subscribe__duplicate,
 .subscribe__error {
   opacity: 0;
-  transform: translateY(3px);
+  transform: translateY(tokens.desktop-size(3));
   visibility: hidden;
   transition-duration: 200ms, 240ms, 0s;
   transition-delay: 0s, 0s, 200ms;
@@ -667,16 +667,16 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 36px;
+  gap: tokens.desktop-size(8) tokens.desktop-size(36);
   button {
     position: relative;
     padding: 0;
     border: 0;
     background: transparent;
     color: var(--color-muted);
-    font-size: 16px;
+    font-size: max(12px, tokens.desktop-size(16));
     font-weight: 400;
-    line-height: 28px;
+    line-height: max(16px, tokens.desktop-size(28));
     letter-spacing: 0;
     &::before {
       content: "";
@@ -695,7 +695,7 @@ button {
   gap: var(--social-gap);
 
   @media (min-width: 768px) {
-    transform: translateY(-3px);
+    transform: translateY(tokens.desktop-size(-3));
   }
 }
 .socials__item {
@@ -752,7 +752,7 @@ button {
 
 .legal-dialog {
   --legal-surface-muted: #f7f8f9;
-  --legal-inline-padding: 30px;
+  --legal-inline-padding: #{tokens.desktop-size(30)};
   position: fixed;
   inset: 0;
   width: 100%;
@@ -784,7 +784,7 @@ button {
   display: flex;
   justify-content: flex-end;
   width: 100%;
-  max-width: 1088px;
+  max-width: tokens.desktop-size(1088);
   margin-inline: auto;
   padding: max(4dvh, env(safe-area-inset-top))
     max(var(--legal-inline-padding), env(safe-area-inset-right)) 4dvh
@@ -798,7 +798,7 @@ button {
   place-items: center;
   width: 44px;
   height: 44px;
-  padding: 9px;
+  padding: tokens.desktop-size(9);
   border: 0;
   background: transparent;
   color: var(--color-control);
@@ -823,13 +823,13 @@ button {
 }
 .legal-dialog__content {
   width: 100%;
-  max-width: 816px;
+  max-width: tokens.desktop-size(816);
   margin-inline: auto;
   padding: 0 max(var(--legal-inline-padding), env(safe-area-inset-right))
     max(10dvh, env(safe-area-inset-bottom))
     max(var(--legal-inline-padding), env(safe-area-inset-left));
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-size: max(12px, tokens.desktop-size(14));
   line-height: 1.5;
   p,
   ul,
@@ -879,11 +879,6 @@ button {
   outline: none;
 }
 
-@media (max-width: 1100px) and (min-width: 768px) {
-  .legal-links {
-    column-gap: 24px;
-  }
-}
 @media (max-width: 767px) {
   .landing {
     padding-bottom: max(
@@ -952,7 +947,7 @@ button {
     width: min(100%, calc(var(--field-width) * var(--mobile-design-pixel)));
 
     &:lang(ru) {
-      --field-width: 273;
+      --field-width: 275;
       --field-success-image: url("../img/ui/email-success-ru-mobile.svg");
     }
   }
@@ -975,7 +970,7 @@ button {
   .subscribe__description {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    margin: tokens.mobile-size(37) calc(-1 * var(--hero-inline-padding)) 0;
+    margin: tokens.mobile-size(32) calc(-1 * var(--hero-inline-padding)) 0;
     font-size: tokens.mobile-size(14);
     line-height: tokens.mobile-size(20);
   }
@@ -1015,7 +1010,7 @@ button {
 }
 @media (min-width: 768px) and (max-height: 600px) {
   :root {
-    --header-top: 22px;
+    --header-top: #{tokens.desktop-size(22)};
   }
 }
 @media (max-height: 460px) {
@@ -1023,7 +1018,7 @@ button {
     min-height: 0;
   }
   .site-footer {
-    --social-size: 24px;
+    --social-size: #{tokens.desktop-size(24)};
   }
 }
 @media (max-width: 767px) and (max-height: 460px) and (orientation: landscape) {
