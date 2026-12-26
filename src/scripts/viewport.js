@@ -29,14 +29,60 @@ export function initResponsiveLayout() {
   update();
 }
 
-export function waitForKeyboardDismissal() {
+// Normalize for pinch zoom when measuring the keyboard inset.
+const isKeyboardVisible = viewport =>
+  window.innerHeight - viewport.height * viewport.scale > 80;
+
+export function initEmailKeyboard(input) {
   const viewport = window.visualViewport;
   if (!viewport) return;
 
-  // Normalize for pinch zoom when measuring the keyboard inset.
-  const isKeyboardVisible = () =>
-    window.innerHeight - viewport.height * viewport.scale > 80;
-  if (!isKeyboardVisible()) return;
+  const mobile = window.matchMedia('(max-width: 767px) and (pointer: coarse)');
+  const shell = input.closest('.page-shell');
+  const keyboardGap = 22;
+  let offset = 0;
+  let frame;
+
+  const updatePosition = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = undefined;
+      let nextOffset = 0;
+      if (mobile.matches && viewport.scale === 1 && isKeyboardVisible(viewport)) {
+        // Keep the page in place while the keyboard closes after blur.
+        nextOffset = offset;
+        if (document.activeElement === input) {
+          const bottom = input.getBoundingClientRect().bottom + offset;
+          const visibleBottom = viewport.offsetTop + viewport.height;
+          nextOffset = Math.max(0, bottom + keyboardGap - visibleBottom);
+        }
+      }
+      if (offset === nextOffset) return;
+      offset = nextOffset;
+      shell.style.setProperty('--email-keyboard-offset', `${offset}px`);
+    });
+  };
+
+  input.addEventListener('pointerdown', event => {
+    if (!mobile.matches || viewport.scale !== 1 || event.pointerType !== 'touch'
+        || !event.isPrimary || document.activeElement === input) return;
+    // Cancel the native focus so Chrome cannot center the field when the IME opens.
+    event.preventDefault();
+  });
+  input.addEventListener('click', event => {
+    if (!event.isTrusted || !mobile.matches || viewport.scale !== 1
+        || document.activeElement === input) return;
+    input.focus({ preventScroll: true });
+  });
+  input.addEventListener('focus', updatePosition);
+  viewport.addEventListener('resize', updatePosition);
+  viewport.addEventListener('scroll', updatePosition);
+  window.addEventListener('resize', updatePosition);
+}
+
+export function waitForKeyboardDismissal() {
+  const viewport = window.visualViewport;
+  if (!viewport || !isKeyboardVisible(viewport)) return;
 
   return new Promise(resolve => {
     let settleTimer;
@@ -49,7 +95,7 @@ export function waitForKeyboardDismissal() {
     };
     const onViewportChange = () => {
       window.clearTimeout(settleTimer);
-      if (!isKeyboardVisible()) settleTimer = window.setTimeout(finish, 90);
+      if (!isKeyboardVisible(viewport)) settleTimer = window.setTimeout(finish, 90);
     };
     const fallbackTimer = window.setTimeout(finish, 650);
     viewport.addEventListener('resize', onViewportChange);

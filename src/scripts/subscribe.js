@@ -1,4 +1,4 @@
-import { waitForKeyboardDismissal } from "./viewport";
+import { initEmailKeyboard, waitForKeyboardDismissal } from "./viewport";
 
 const leadsEndpoint = "https://85-209-150-81.sslip.io/landing/leads";
 
@@ -14,6 +14,7 @@ export function initSubscribe(getCopy) {
   const success = description.querySelector(".subscribe__success");
   const duplicate = description.querySelector(".subscribe__duplicate");
   const errorMessage = description.querySelector(".subscribe__error");
+  initEmailKeyboard(input);
   const coarsePointer = window.matchMedia("(pointer: coarse)");
   const mobileLayout = window.matchMedia("(max-width: 767px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

@@ -880,6 +880,10 @@ button {
 }
 
 @media (max-width: 767px) {
+  .page-shell {
+    position: relative;
+    top: calc(-1 * var(--email-keyboard-offset, 0px));
+  }
   .landing {
     padding-bottom: max(
       0px,
