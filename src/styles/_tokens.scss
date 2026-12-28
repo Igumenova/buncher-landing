@@ -70,10 +70,20 @@
   }
 }
 
-@media (max-width: 767px) and (orientation: portrait) {
-  :root {
-    // One design pixel at 375px. Stop growing at a wide phone viewport.
-    --mobile-design-pixel: calc(min(100vw, 430px) / 375);
-    --heading-size: #{mobile-size(43)};
+@mixin mobile-portrait-scale {
+  // One design pixel at 375px. Stop growing at a wide phone viewport.
+  --mobile-design-pixel: calc(min(100vw, 430px) / 375);
+  --heading-size: #{mobile-size(43)};
+}
+
+@media (max-width: 767px) {
+  :root.keyboard-portrait {
+    @include mobile-portrait-scale;
+  }
+
+  @media (orientation: portrait) {
+    :root {
+      @include mobile-portrait-scale;
+    }
   }
 }

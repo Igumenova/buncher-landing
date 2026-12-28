@@ -63,6 +63,7 @@ button {
 
 .page-shell {
   display: grid;
+  container: page-shell / size;
   grid-template-rows:
     var(--rail-top-size, var(--rail-height)) 1fr
     var(--rail-bottom-size, var(--rail-height));
@@ -1017,7 +1018,7 @@ button {
     --header-top: #{tokens.desktop-size(22)};
   }
 }
-@media (max-height: 460px) {
+@container page-shell (max-height: 460px) {
   .hero__title {
     min-height: 0;
   }
@@ -1025,8 +1026,8 @@ button {
     --social-size: #{tokens.desktop-size(24)};
   }
 }
-@media (max-width: 767px) and (max-height: 460px) and (orientation: landscape) {
-  :root {
+@container page-shell (max-width: 767px) and (max-height: 460px) and (orientation: landscape) {
+  .landing {
     --header-top: max(12px, env(safe-area-inset-top));
     --page-bottom: max(10px, env(safe-area-inset-bottom));
     --hero-offset: 8px;
@@ -1057,7 +1058,7 @@ button {
     }
   }
 }
-@media (max-width: 767px) and (max-height: 360px) and (orientation: portrait) {
+@container page-shell (max-width: 767px) and (max-height: 360px) and (orientation: portrait) {
   .site-footer {
     visibility: hidden;
     height: 0;

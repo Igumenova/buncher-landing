@@ -8,8 +8,6 @@ export function initResponsiveLayout() {
   const update = () => {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      // The keyboard shrinks the visual viewport; keep the footer in the layout viewport.
-      const height = document.documentElement.getBoundingClientRect().height || window.innerHeight;
       const focused = document.activeElement;
       // Match the visual flex order so Tab and screen readers follow the layout.
       const firstGroup = Number(getComputedStyle(socials).order) < Number(getComputedStyle(legalLinks).order)
@@ -17,7 +15,6 @@ export function initResponsiveLayout() {
       const firstLink = Number(getComputedStyle(privacy).order) < Number(getComputedStyle(terms).order)
         ? privacy : terms;
 
-      document.documentElement.style.setProperty('--viewport-height', `${height}px`);
       if (footer.firstElementChild !== firstGroup) footer.prepend(firstGroup);
       if (legalLinks.firstElementChild !== firstLink) legalLinks.prepend(firstLink);
       if (footer.contains(focused) && document.activeElement !== focused) {
@@ -29,37 +26,65 @@ export function initResponsiveLayout() {
   update();
 }
 
-// Normalize for pinch zoom when measuring the keyboard inset.
+let layoutHeight;
+
+// Compare unzoomed heights so pinch zoom doesn't count as the keyboard opening.
 const isKeyboardVisible = viewport =>
-  window.innerHeight - viewport.height * viewport.scale > 80;
+  (layoutHeight ?? window.innerHeight) - viewport.height * viewport.scale > 80;
 
 export function initEmailKeyboard(input) {
   const viewport = window.visualViewport;
   if (!viewport) return;
 
   const mobile = window.matchMedia('(max-width: 767px) and (pointer: coarse)');
-  const shell = input.closest('.page-shell');
-  const keyboardGap = 22;
-  let offset = 0;
+  const field = input.closest('.subscribe__field');
+  const shell = field.closest('.page-shell');
+  const keyboardGap = 2;
+  let layoutWidth;
+  let keyboardOpen = false;
+  let lift = 0;
+  let panCorrection = 0;
   let frame;
+
+  const updateLayoutHeight = focused => {
+    const root = document.documentElement;
+    const width = window.innerWidth;
+    const height = root.clientHeight || window.innerHeight;
+    // Keep the page's layout size while the keyboard resizes Chrome's viewport.
+    const keepHeight = mobile.matches && width === layoutWidth && height < layoutHeight
+      && (focused || (keyboardOpen && isKeyboardVisible(viewport)));
+    if (!keepHeight && (width !== layoutWidth || height !== layoutHeight)) {
+      layoutWidth = width;
+      layoutHeight = height;
+      shell.style.setProperty('--viewport-height', `${height}px`);
+    }
+    root.classList.toggle('keyboard-portrait', keepHeight && height < width && layoutHeight >= width);
+    keyboardOpen = mobile.matches && (focused || keyboardOpen) && isKeyboardVisible(viewport);
+  };
 
   const updatePosition = () => {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = undefined;
-      let nextOffset = 0;
-      if (mobile.matches && viewport.scale === 1 && isKeyboardVisible(viewport)) {
+      const focused = document.activeElement === input;
+      updateLayoutHeight(focused);
+      let nextLift = 0;
+      let nextPanCorrection = 0;
+      if (keyboardOpen) {
+        // Keep the user's pinch-zoom pan and compensate for automatic pan at normal scale.
+        nextPanCorrection = viewport.scale === 1 ? viewport.offsetTop : 0;
         // Keep the page in place while the keyboard closes after blur.
-        nextOffset = offset;
-        if (document.activeElement === input) {
-          const bottom = input.getBoundingClientRect().bottom + offset;
-          const visibleBottom = viewport.offsetTop + viewport.height;
-          nextOffset = Math.max(0, bottom + keyboardGap - visibleBottom);
+        nextLift = lift;
+        if (focused) {
+          const bottom = field.getBoundingClientRect().bottom + lift - panCorrection;
+          const visibleBottom = viewport.offsetTop + viewport.height - nextPanCorrection;
+          nextLift = Math.max(0, bottom + keyboardGap - visibleBottom);
         }
       }
-      if (offset === nextOffset) return;
-      offset = nextOffset;
-      shell.style.setProperty('--email-keyboard-offset', `${offset}px`);
+      if (lift === nextLift && panCorrection === nextPanCorrection) return;
+      lift = nextLift;
+      panCorrection = nextPanCorrection;
+      shell.style.setProperty('--email-keyboard-offset', `${lift - panCorrection}px`);
     });
   };
 
@@ -78,6 +103,7 @@ export function initEmailKeyboard(input) {
   viewport.addEventListener('resize', updatePosition);
   viewport.addEventListener('scroll', updatePosition);
   window.addEventListener('resize', updatePosition);
+  updatePosition();
 }
 
 export function waitForKeyboardDismissal() {
