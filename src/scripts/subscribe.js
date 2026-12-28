@@ -1,4 +1,4 @@
-import { initEmailKeyboard, waitForKeyboardDismissal } from "./viewport";
+import { initEmailKeyboard, isMobileLayout, waitForKeyboardDismissal } from "./viewport";
 
 const leadsEndpoint = "https://85-209-150-81.sslip.io/landing/leads";
 
@@ -16,7 +16,6 @@ export function initSubscribe(getCopy) {
   const errorMessage = description.querySelector(".subscribe__error");
   initEmailKeyboard(input);
   const coarsePointer = window.matchMedia("(pointer: coarse)");
-  const mobileLayout = window.matchMedia("(max-width: 767px)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Selection APIs require type="text", so email validation uses a separate input.
   const emailValidator = document.createElement("input");
@@ -53,7 +52,7 @@ export function initSubscribe(getCopy) {
 
   document.addEventListener("landing:language", () => renderStatus());
   button.addEventListener("click", () => {
-    if (!mobileLayout.matches || reducedMotion.matches) return;
+    if (!isMobileLayout() || reducedMotion.matches) return;
     arrowAnimation?.cancel();
     arrowAnimation = mobileArrow.animate(
       [

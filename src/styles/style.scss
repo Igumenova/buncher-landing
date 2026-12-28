@@ -880,7 +880,7 @@ button {
   outline: none;
 }
 
-@media (max-width: 767px) {
+@mixin mobile-layout {
   .page-shell {
     position: relative;
     top: calc(-1 * var(--email-keyboard-offset, 0px));
@@ -1013,8 +1013,29 @@ button {
     font-size: tokens.mobile-size(14);
   }
 }
+@media (max-width: 767px) {
+  @include mobile-layout;
+}
+
+:where(.phone-landscape) {
+  @include mobile-layout;
+
+  .page-shell {
+    height: var(--landscape-viewport-height, var(--viewport-height, 100dvh));
+  }
+
+  .brand,
+  .socials {
+    transform: none;
+  }
+
+  .language {
+    margin-top: 0;
+  }
+}
+
 @media (min-width: 768px) and (max-height: 600px) {
-  :root {
+  :root:not(.phone-landscape) {
     --header-top: #{tokens.desktop-size(22)};
   }
 }
@@ -1026,7 +1047,7 @@ button {
     --social-size: #{tokens.desktop-size(24)};
   }
 }
-@container page-shell (max-width: 767px) and (max-height: 460px) and (orientation: landscape) {
+@mixin compact-landscape-layout {
   .landing {
     --header-top: max(12px, env(safe-area-inset-top));
     --page-bottom: max(10px, env(safe-area-inset-bottom));
@@ -1058,6 +1079,16 @@ button {
     }
   }
 }
+@container page-shell (max-height: 460px) and (orientation: landscape) {
+  @media (max-width: 767px) {
+    @include compact-landscape-layout;
+  }
+
+  :where(.phone-landscape) {
+    @include compact-landscape-layout;
+  }
+}
+
 @container page-shell (max-width: 767px) and (max-height: 360px) and (orientation: portrait) {
   .site-footer {
     visibility: hidden;

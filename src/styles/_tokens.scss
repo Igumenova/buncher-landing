@@ -46,28 +46,37 @@
   }
 }
 
+@mixin mobile-tokens {
+  --mobile-design-pixel: 1px;
+  --rail-top-size: #{mobile-size(2)};
+  --rail-bottom-size: 0px;
+  --page-inline: #{mobile-size(26)};
+  --page-bottom: max(#{mobile-size(22)}, env(safe-area-inset-bottom));
+  --header-top: max(#{mobile-size(20)}, env(safe-area-inset-top));
+  --brand-line-height: #{mobile-size(32)};
+  --language-icon-size: #{mobile-size(25)};
+  --hero-offset: #{mobile-size(20)};
+  --hero-logo-width: #{mobile-size(48)};
+  --hero-logo-height: #{mobile-size(50)};
+  --hero-logo-gap: #{mobile-size(13)};
+  --hero-gap: #{mobile-size(44)};
+  --hero-inline-padding: #{mobile-size(12)};
+  --social-size: #{mobile-size(30)};
+  --social-gap: #{mobile-size(28)};
+  // Leave room for the longest heading on very narrow screens.
+  --heading-size: min(43px, calc(100vw * 43 / 345));
+  --heading-line-height: #{mobile-size(64)};
+}
+
 @media (max-width: 767px) {
   :root {
-    --mobile-design-pixel: 1px;
-    --rail-top-size: #{mobile-size(2)};
-    --rail-bottom-size: 0px;
-    --page-inline: #{mobile-size(26)};
-    --page-bottom: max(#{mobile-size(22)}, env(safe-area-inset-bottom));
-    --header-top: max(#{mobile-size(20)}, env(safe-area-inset-top));
-    --brand-line-height: #{mobile-size(32)};
-    --language-icon-size: #{mobile-size(25)};
-    --hero-offset: #{mobile-size(20)};
-    --hero-logo-width: #{mobile-size(48)};
-    --hero-logo-height: #{mobile-size(50)};
-    --hero-logo-gap: #{mobile-size(13)};
-    --hero-gap: #{mobile-size(44)};
-    --hero-inline-padding: #{mobile-size(12)};
-    --social-size: #{mobile-size(30)};
-    --social-gap: #{mobile-size(28)};
-    // Leave room for the longest heading on very narrow screens.
-    --heading-size: min(43px, calc(100vw * 43 / 345));
-    --heading-line-height: #{mobile-size(64)};
+    @include mobile-tokens;
   }
+}
+
+:root.phone-landscape {
+  @include mobile-tokens;
+  --desktop-design-pixel: 1px;
 }
 
 @mixin mobile-portrait-scale {

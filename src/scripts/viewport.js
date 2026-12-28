@@ -28,6 +28,9 @@ export function initResponsiveLayout() {
 
 let layoutHeight;
 
+export const isMobileLayout = () =>
+  window.innerWidth <= 767 || document.documentElement.classList.contains('phone-landscape');
+
 // Compare unzoomed heights so pinch zoom doesn't count as the keyboard opening.
 const isKeyboardVisible = viewport =>
   (layoutHeight ?? window.innerHeight) - viewport.height * viewport.scale > 80;
@@ -36,7 +39,8 @@ export function initEmailKeyboard(input) {
   const viewport = window.visualViewport;
   if (!viewport) return;
 
-  const mobile = window.matchMedia('(max-width: 767px) and (pointer: coarse)');
+  const touch = window.matchMedia('(pointer: coarse)');
+  const useMobileKeyboard = () => touch.matches && isMobileLayout();
   const field = input.closest('.subscribe__field');
   const shell = field.closest('.page-shell');
   const keyboardGap = 2;
@@ -44,6 +48,9 @@ export function initEmailKeyboard(input) {
   let keyboardOpen = false;
   let lift = 0;
   let panCorrection = 0;
+  let landscapeHeight;
+  let scrollBeforeKeyboard;
+  let automaticScroll;
   let frame;
 
   const updateLayoutHeight = focused => {
@@ -51,15 +58,42 @@ export function initEmailKeyboard(input) {
     const width = window.innerWidth;
     const height = root.clientHeight || window.innerHeight;
     // Keep the page's layout size while the keyboard resizes Chrome's viewport.
-    const keepHeight = mobile.matches && width === layoutWidth && height < layoutHeight
+    const keepHeight = touch.matches && width === layoutWidth && height < layoutHeight
       && (focused || (keyboardOpen && isKeyboardVisible(viewport)));
     if (!keepHeight && (width !== layoutWidth || height !== layoutHeight)) {
       layoutWidth = width;
       layoutHeight = height;
       shell.style.setProperty('--viewport-height', `${height}px`);
     }
+    const landscape = touch.matches && width > layoutHeight && width <= 1100 && layoutHeight <= 460;
+    root.classList.toggle('phone-landscape', landscape);
     root.classList.toggle('keyboard-portrait', keepHeight && height < width && layoutHeight >= width);
-    keyboardOpen = mobile.matches && (focused || keyboardOpen) && isKeyboardVisible(viewport);
+    keyboardOpen = touch.matches && (focused || keyboardOpen) && isKeyboardVisible(viewport);
+    return landscape;
+  };
+
+  const updateLandscapeScroll = focused => {
+    const visibleHeight = Math.min(layoutHeight, viewport.height);
+    if (visibleHeight === landscapeHeight) return;
+
+    const shrinking = landscapeHeight === undefined || visibleHeight < landscapeHeight;
+    const previousScroll = shell.scrollTop;
+    landscapeHeight = visibleHeight;
+    shell.style.setProperty('--landscape-viewport-height', `${visibleHeight}px`);
+
+    if (keyboardOpen && focused && shrinking) {
+      const bottom = field.getBoundingClientRect().bottom + lift - panCorrection;
+      const overlap = Math.ceil(bottom + keyboardGap - visibleHeight);
+      if (overlap > 0) {
+        scrollBeforeKeyboard ??= previousScroll;
+        shell.scrollTop += overlap;
+        automaticScroll = shell.scrollTop;
+      }
+    } else if (!keyboardOpen && scrollBeforeKeyboard !== undefined) {
+      if (previousScroll === automaticScroll) shell.scrollTop = scrollBeforeKeyboard;
+      scrollBeforeKeyboard = undefined;
+      automaticScroll = undefined;
+    }
   };
 
   const updatePosition = () => {
@@ -67,10 +101,19 @@ export function initEmailKeyboard(input) {
     frame = requestAnimationFrame(() => {
       frame = undefined;
       const focused = document.activeElement === input;
-      updateLayoutHeight(focused);
+      const landscape = updateLayoutHeight(focused);
+      const scrollsInLandscape = landscape && viewport.scale === 1;
+      if (scrollsInLandscape) {
+        updateLandscapeScroll(focused);
+      } else if (landscapeHeight !== undefined) {
+        shell.style.removeProperty('--landscape-viewport-height');
+        landscapeHeight = undefined;
+        scrollBeforeKeyboard = undefined;
+        automaticScroll = undefined;
+      }
       let nextLift = 0;
       let nextPanCorrection = 0;
-      if (keyboardOpen) {
+      if (!scrollsInLandscape && keyboardOpen && useMobileKeyboard()) {
         // Keep the user's pinch-zoom pan and compensate for automatic pan at normal scale.
         nextPanCorrection = viewport.scale === 1 ? viewport.offsetTop : 0;
         // Keep the page in place while the keyboard closes after blur.
@@ -89,13 +132,13 @@ export function initEmailKeyboard(input) {
   };
 
   input.addEventListener('pointerdown', event => {
-    if (!mobile.matches || viewport.scale !== 1 || event.pointerType !== 'touch'
+    if (!useMobileKeyboard() || viewport.scale !== 1 || event.pointerType !== 'touch'
         || !event.isPrimary || document.activeElement === input) return;
     // Cancel the native focus so Chrome cannot center the field when the IME opens.
     event.preventDefault();
   });
   input.addEventListener('click', event => {
-    if (!event.isTrusted || !mobile.matches || viewport.scale !== 1
+    if (!event.isTrusted || !useMobileKeyboard() || viewport.scale !== 1
         || document.activeElement === input) return;
     input.focus({ preventScroll: true });
   });
