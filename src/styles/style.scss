@@ -943,7 +943,7 @@ button {
     --field-success-image: url("../img/ui/email-success-en-mobile.svg");
     --input-inset: #{tokens.mobile-size(16)};
     --input-end-gap: #{tokens.mobile-size(8)};
-    --input-size: #{tokens.mobile-size(16)};
+    --input-size: #{tokens.mobile-size(12)};
     --submit-center-x: calc(100% * (var(--field-width) - 18.199) / var(--field-width));
     --submit-center-y: calc(100% * 17.7998 / var(--field-viewbox-height));
     --submit-size: 31;
