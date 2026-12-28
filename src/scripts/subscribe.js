@@ -75,13 +75,8 @@ export function initSubscribe(getCopy) {
       event.preventDefault();
     }
   });
-  input.addEventListener("focus", () => {
-    if (state !== "success") return;
-    keyboardDismissal = undefined;
-    state = "";
-    renderStatus();
-  });
   input.addEventListener("input", () => {
+    if (state === "success") return;
     input.removeAttribute("aria-invalid");
     if (!isSending) {
       keyboardDismissal = undefined;
@@ -92,7 +87,7 @@ export function initSubscribe(getCopy) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (isSending) return;
+    if (isSending || state === "success") return;
 
     const isTouchDevice = coarsePointer.matches;
     if (isTouchDevice) {
@@ -153,8 +148,8 @@ export function initSubscribe(getCopy) {
     } finally {
       window.clearTimeout(timeout);
       isSending = false;
-      button.disabled = false;
-      input.disabled = false;
+      button.disabled = state === "success";
+      input.disabled = button.disabled;
       button.removeAttribute("aria-busy");
       renderStatus();
     }

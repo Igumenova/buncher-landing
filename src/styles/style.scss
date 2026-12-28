@@ -415,7 +415,7 @@ button {
       opacity var(--field-color-duration) ease,
       background-color var(--field-color-duration) ease;
   }
-  &:has(.subscribe__input:disabled) {
+  &:has(.subscribe__submit[aria-busy="true"]) {
     opacity: 0.55;
     cursor: wait;
   }
@@ -580,7 +580,7 @@ button {
     position: absolute;
     inset: -5px;
   }
-  &:disabled {
+  &[aria-busy="true"] {
     cursor: wait;
   }
 }
