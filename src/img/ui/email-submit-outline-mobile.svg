@@ -1,0 +1,9 @@
+<svg width="280" height="36" viewBox="0 0 280 36" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="email-submit-shape" d="M277.072 17.7998C277.072 27.8748 271.647 33.2998 261.572 33.2998C251.497 33.2998 246.072 27.8748 246.072 17.7998C246.072 7.72481 251.497 2.2998 261.572 2.2998C271.647 2.2998 277.072 7.72481 277.072 17.7998Z"/>
+    <clipPath id="email-submit-clip">
+      <use href="#email-submit-shape"/>
+    </clipPath>
+  </defs>
+  <use href="#email-submit-shape" stroke="white" stroke-width="1.6" clip-path="url(#email-submit-clip)"/>
+</svg>

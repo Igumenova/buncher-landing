@@ -106,7 +106,7 @@ button {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 200ms ease;
+    transition: opacity 215ms ease-in-out;
   }
 
   &::before {
@@ -365,6 +365,12 @@ button {
   position: relative;
   margin: 0;
 }
+@property --field-focus-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .subscribe__field {
   --field-width: 332;
   --field-height: 44;
@@ -374,6 +380,20 @@ button {
   --field-outline-image: url("../img/ui/email-outline-desktop.svg");
   --field-success-image: url("../img/ui/email-success-en-desktop.svg");
   --field-color-duration: 200ms;
+  --field-focus-duration: 215ms;
+  --field-success-tint-duration: 65ms;
+  --field-success-fade-duration: 175ms;
+  --field-success-overlap: 25ms;
+  // Start fading at 18% of the focus transition while the tint finishes at 30%.
+  --field-tint-progress: clamp(0, var(--field-focus-progress) / 0.3, 1);
+  --field-fade-progress: clamp(0, (var(--field-focus-progress) - 0.18) / 0.82, 1);
+  --field-tint-opacity: calc(
+    var(--field-tint-progress) * var(--field-tint-progress) * (3 - 2 * var(--field-tint-progress))
+  );
+  --field-outline-opacity: calc(
+    var(--field-fade-progress) * var(--field-fade-progress) * (3 - 2 * var(--field-fade-progress))
+  );
+  --field-focus-progress: 0;
   --field-accent: var(--color-input-outline);
   --input-inset: #{tokens.desktop-size(18)};
   --input-end-gap: #{tokens.desktop-size(8)};
@@ -390,32 +410,14 @@ button {
   width: min(100%, tokens.desktop-size(var(--field-width)));
   aspect-ratio: var(--field-width) / var(--field-height);
   margin-inline: auto;
-  transition: opacity 180ms ease;
+  transition:
+    opacity 180ms ease,
+    --field-focus-progress var(--field-focus-duration) linear;
 
   &:lang(ru) {
     --field-success-image: url("../img/ui/email-success-ru-desktop.svg");
   }
 
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: opacity var(--field-color-duration) ease;
-  }
-  &::before {
-    background: var(--field-idle-image) center / 100% 100% no-repeat;
-  }
-  &::after {
-    z-index: 2;
-    background-color: var(--field-accent);
-    mask: var(--field-outline-image) center / 100% 100% no-repeat;
-    opacity: 0;
-    transition:
-      opacity var(--field-color-duration) ease,
-      background-color var(--field-color-duration) ease;
-  }
   &:has(.subscribe__submit[aria-busy="true"]) {
     opacity: 0.55;
     cursor: wait;
@@ -426,31 +428,87 @@ button {
     &:has(.subscribe__input:not(:placeholder-shown)),
     &:has(.subscribe__input:is(:autofill, :-webkit-autofill)),
     &:has(.subscribe__input[aria-invalid="true"]) {
-      &::before { opacity: 0; }
-      &::after { opacity: 1; }
+      --field-focus-progress: 1;
     }
   }
   &:has(.subscribe__input[aria-invalid="true"]) {
     --field-accent: var(--color-error);
   }
+  &:has(.subscribe__input:-webkit-autofill) .subscribe__artwork {
+    // Keep the outline above the white inset shadow used for autofilled inputs.
+    z-index: 2;
+  }
   &.is-success {
-    &::before,
+    .subscribe__artwork::before {
+      opacity: 0;
+      transition: opacity var(--field-success-fade-duration) ease;
+    }
+    .subscribe__artwork::after {
+      opacity: 0;
+      transition:
+        opacity var(--field-success-fade-duration) ease-in-out,
+        background-color var(--field-color-duration) ease;
+    }
     .subscribe__arrow { opacity: 0; }
     .subscribe__confirmation {
       opacity: 1;
-      transition-delay: 100ms;
+    }
+    .subscribe__success-tint {
+      flood-opacity: 0;
+      transition-delay: calc(var(--field-success-fade-duration) - var(--field-success-overlap));
     }
     .subscribe__submit,
     .subscribe__caret { visibility: hidden; }
   }
 }
+.subscribe__artwork {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  &::before {
+    background: var(--field-idle-image) center / 100% 100% no-repeat;
+    filter: url("#subscribe-idle-tint");
+    opacity: calc(1 - var(--field-outline-opacity));
+  }
+  &::after {
+    background-color: var(--field-accent);
+    mask: var(--field-outline-image) center / 100% 100% no-repeat;
+    opacity: var(--field-outline-opacity);
+    // Keep shared strokes at full strength through the crossfade.
+    mix-blend-mode: plus-lighter;
+    transition: background-color var(--field-color-duration) ease;
+  }
+}
+.subscribe__tints {
+  position: absolute;
+  pointer-events: none;
+}
+.subscribe__idle-tint,
+.subscribe__success-tint {
+  flood-color: var(--color-input-outline);
+}
+.subscribe__idle-tint {
+  flood-opacity: var(--field-tint-opacity);
+}
+.subscribe__success-tint {
+  flood-opacity: 1;
+  transition: flood-opacity var(--field-success-tint-duration) ease;
+}
 .subscribe__confirmation {
   position: absolute;
   inset: 0;
   background: var(--field-success-image) center / 100% 100% no-repeat;
+  filter: url("#subscribe-success-tint");
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 120ms ease;
+  transition: opacity var(--field-success-fade-duration) ease-in-out;
 }
 @keyframes field-gradient-flow {
   0%,
@@ -530,6 +588,8 @@ button {
   }
 }
 .subscribe__caret {
+  // Reveal the caret once the outline has finished fading in.
+  --field-caret-opacity: round(down, var(--field-focus-progress), 1);
   position: absolute;
   z-index: 3;
   top: var(--submit-center-y);
@@ -537,6 +597,7 @@ button {
   height: tokens.desktop-size(20);
   transform: translateY(-50%);
   background: var(--field-accent);
+  opacity: var(--field-caret-opacity);
   pointer-events: none;
   animation: input-caret-blink 1.05s step-end infinite;
   transition: background-color var(--field-color-duration) ease;
@@ -557,7 +618,7 @@ button {
 @keyframes input-caret-blink {
   0%,
   100% {
-    opacity: 1;
+    opacity: var(--field-caret-opacity);
   }
   50% {
     opacity: 0;
@@ -937,6 +998,7 @@ button {
   .subscribe__field {
     --field-width: 276;
     --field-height: 36;
+    --field-viewbox-width: 280;
     --field-viewbox-height: 36;
     top: tokens.mobile-size(-5);
     --field-idle-image: url("../img/ui/email-idle-mobile.svg");
@@ -945,10 +1007,9 @@ button {
     --input-inset: #{tokens.mobile-size(16)};
     --input-end-gap: #{tokens.mobile-size(8)};
     --input-size: #{tokens.mobile-size(12)};
-    --submit-center-x: calc(100% * (var(--field-width) - 18.199) / var(--field-width));
+    --submit-center-x: calc(100% * 261.572 / var(--field-viewbox-width));
     --submit-center-y: calc(100% * 17.7998 / var(--field-viewbox-height));
     --submit-size: 31;
-    --submit-width: calc(100% * var(--submit-size) / var(--field-width));
     width: min(100%, calc(var(--field-width) * var(--mobile-design-pixel)));
 
     &:lang(ru) {
@@ -968,9 +1029,23 @@ button {
   }
   .subscribe__arrow--mobile {
     display: block;
-    inset: var(--submit-top) auto auto var(--submit-left);
-    width: var(--submit-width);
-    height: var(--submit-height);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: currentColor;
+      // Match the field outline's viewport and raster bounds at fractional scales.
+      mask: url("../img/ui/email-submit-outline-mobile.svg") center / 100% 100% no-repeat;
+    }
+
+    svg {
+      position: absolute;
+      top: var(--submit-top);
+      left: var(--submit-left);
+      width: var(--submit-width);
+      height: var(--submit-height);
+    }
   }
   .subscribe__description {
     grid-template-columns: minmax(0, 1fr);
