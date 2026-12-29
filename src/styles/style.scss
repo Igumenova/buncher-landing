@@ -434,6 +434,10 @@ button {
   &:has(.subscribe__input[aria-invalid="true"]) {
     --field-accent: var(--color-error);
   }
+  &:has(.subscribe__input:-webkit-autofill) .subscribe__artwork {
+    // Keep the outline above the white inset shadow used for autofilled inputs.
+    z-index: 2;
+  }
   &.is-success {
     .subscribe__artwork::before {
       opacity: 0;
