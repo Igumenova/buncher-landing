@@ -1,6 +1,10 @@
-import { initEmailKeyboard, isMobileLayout, waitForKeyboardDismissal } from "./viewport";
+import {
+  initEmailKeyboard,
+  isMobileLayout,
+  waitForKeyboardDismissal,
+} from "./viewport";
 
-const leadsEndpoint = "https://85-209-150-81.sslip.io/landing/leads";
+const leadsEndpoint = process.env.LEADS_ENDPOINT;
 
 export function initSubscribe(getCopy) {
   const form = document.getElementById("subscribe-form");

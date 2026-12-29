@@ -4,6 +4,7 @@
   "description": "landing for Buncher app",
   "scripts": {
     "build": "webpack --mode production",
+    "build:test": "cross-env LANDING_ENV=test webpack --mode production",
     "dev": "webpack --mode development",
     "start": "webpack serve --mode development"
   },
