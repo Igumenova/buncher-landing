@@ -14,7 +14,7 @@
   --color-muted: #92adc2;
   --color-control: #384d60;
   --color-input-outline: #92adc2;
-  --color-input-text: #7e8994;
+  --color-input-text: #384d60;
   --color-error: #ec5f33;
   --color-background: #fff;
   --rail-height: #{desktop-size(3)};
@@ -35,7 +35,7 @@
   --hero-inline-padding: 0px;
   --heading-size: #{desktop-size(98)};
   --heading-line-height: #{desktop-size(98)};
-  --field-gradient-duration: 8s;
+  --field-gradient-duration: 3s;
   --social-size: #{desktop-size(30)};
   --social-gap: #{desktop-size(28)};
 }
@@ -46,34 +46,53 @@
   }
 }
 
+@mixin mobile-tokens {
+  --mobile-design-pixel: 1px;
+  --rail-top-size: #{mobile-size(2)};
+  --rail-bottom-size: 0px;
+  --page-inline: #{mobile-size(26)};
+  --page-bottom: max(#{mobile-size(22)}, env(safe-area-inset-bottom));
+  --header-top: max(#{mobile-size(20)}, env(safe-area-inset-top));
+  --brand-line-height: #{mobile-size(32)};
+  --language-icon-size: #{mobile-size(25)};
+  --hero-offset: #{mobile-size(20)};
+  --hero-logo-width: #{mobile-size(48)};
+  --hero-logo-height: #{mobile-size(50)};
+  --hero-logo-gap: #{mobile-size(13)};
+  --hero-gap: #{mobile-size(44)};
+  --hero-inline-padding: #{mobile-size(12)};
+  --social-size: #{mobile-size(30)};
+  --social-gap: #{mobile-size(28)};
+  // Leave room for the longest heading on very narrow screens.
+  --heading-size: min(43px, calc(100vw * 43 / 345));
+  --heading-line-height: #{mobile-size(64)};
+}
+
 @media (max-width: 767px) {
   :root {
-    --mobile-design-pixel: 1px;
-    --rail-top-size: #{mobile-size(2)};
-    --rail-bottom-size: 0px;
-    --page-inline: #{mobile-size(26)};
-    --page-bottom: max(#{mobile-size(22)}, env(safe-area-inset-bottom));
-    --header-top: max(#{mobile-size(20)}, env(safe-area-inset-top));
-    --brand-line-height: #{mobile-size(32)};
-    --language-icon-size: #{mobile-size(25)};
-    --hero-offset: #{mobile-size(20)};
-    --hero-logo-width: #{mobile-size(48)};
-    --hero-logo-height: #{mobile-size(50)};
-    --hero-logo-gap: #{mobile-size(13)};
-    --hero-gap: #{mobile-size(44)};
-    --hero-inline-padding: #{mobile-size(12)};
-    --social-size: #{mobile-size(30)};
-    --social-gap: #{mobile-size(28)};
-    // Leave room for the longest heading on very narrow screens.
-    --heading-size: min(43px, calc(100vw * 43 / 345));
-    --heading-line-height: #{mobile-size(64)};
+    @include mobile-tokens;
   }
 }
 
-@media (max-width: 767px) and (orientation: portrait) {
-  :root {
-    // One design pixel at 375px. Stop growing at a wide phone viewport.
-    --mobile-design-pixel: calc(min(100vw, 430px) / 375);
-    --heading-size: #{mobile-size(43)};
+:root.phone-landscape {
+  @include mobile-tokens;
+  --desktop-design-pixel: 1px;
+}
+
+@mixin mobile-portrait-scale {
+  // One design pixel at 375px. Stop growing at a wide phone viewport.
+  --mobile-design-pixel: calc(min(100vw, 430px) / 375);
+  --heading-size: #{mobile-size(43)};
+}
+
+@media (max-width: 767px) {
+  :root.keyboard-portrait {
+    @include mobile-portrait-scale;
+  }
+
+  @media (orientation: portrait) {
+    :root {
+      @include mobile-portrait-scale;
+    }
   }
 }

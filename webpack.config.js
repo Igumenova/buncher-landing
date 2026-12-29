@@ -1,4 +1,5 @@
 const path = require('path');
+const { DefinePlugin } = require('webpack');
 const HTMLWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -15,9 +16,19 @@ const alternateUrls = {
   en: `${siteUrl}${localePaths.en}`,
 };
 const languagePages = [['en', ''], ...Object.entries(localePaths)];
+const leadsEndpoints = {
+  local: 'http://localhost:4001/leads',
+  test: 'https://85-209-150-81.sslip.io/landing-test/leads',
+  prod: 'https://85-209-150-81.sslip.io/landing/leads',
+};
 
 module.exports = (_env, argv = {}) => {
   const isProduction = argv.mode === 'production';
+  const landingEnvironment = process.env.LANDING_ENV ?? (isProduction ? 'prod' : 'local');
+  if (!Object.hasOwn(leadsEndpoints, landingEnvironment)) {
+    throw new Error('LANDING_ENV must be local, test, or prod.');
+  }
+
   const filename = extension => isProduction
     ? `[name].[contenthash:8].${extension}`
     : `[name].${extension}`;
@@ -45,6 +56,7 @@ module.exports = (_env, argv = {}) => {
       compress: true,
     },
     plugins: [
+      new DefinePlugin({ 'process.env.LEADS_ENDPOINT': JSON.stringify(leadsEndpoints[landingEnvironment]) }),
       ...languagePages.map(([locale, route]) => new HTMLWebpackPlugin({
         template: './index.html',
         filename: `${route}index.html`,

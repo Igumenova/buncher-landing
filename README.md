@@ -20,7 +20,8 @@ npm start
 npm run build
 ```
 
-Готовый сайт — в `dist/`. Для разовой сборки без минификации: `npm run dev`.
+Готовый сайт — в `dist/`. `npm run build` собирает боевую версию, а
+`npm run build:test` — тестовую. Для разовой сборки без минификации: `npm run dev`.
 Русская версия открывается на `/ru/`, английская — на `/en/`.
 Главная `/` выбирает версию по сохранённому выбору или языку браузера.
 При отключённом JavaScript главная сразу открывает `/en/`.
@@ -47,5 +48,5 @@ git worktree add ../buncher-legacy legacy
 
 ## Публикация
 
-GitHub Pages обновляется при push в `main`. Ручной запуск доступен в GitHub Actions
-через workflow `Deploy GitHub Pages`.
+GitHub Pages публикует тестовую сборку при push в `main`. Ручной запуск доступен
+в GitHub Actions через workflow `Deploy GitHub Pages`. Боевая сборка публикуется отдельно.
