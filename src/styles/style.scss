@@ -1064,14 +1064,14 @@ button {
   .site-footer {
     flex-direction: column;
     align-items: center;
-    gap: tokens.mobile-size(30);
+    gap: tokens.mobile-size(27);
   }
   .socials {
     order: -1;
   }
   .legal-links {
     flex-direction: column;
-    gap: tokens.mobile-size(18);
+    gap: tokens.mobile-size(16);
   }
   .legal-links button {
     font-size: tokens.mobile-size(14);
