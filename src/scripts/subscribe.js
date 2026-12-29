@@ -11,7 +11,7 @@ export function initSubscribe(getCopy) {
   const input = form.elements.email;
   const field = input.closest(".subscribe__field");
   const button = form.querySelector("[data-submit]");
-  const mobileArrow = form.querySelector(".subscribe__arrow--mobile > path");
+  const mobileArrow = form.querySelector(".subscribe__arrow--mobile svg > path");
   const status = document.getElementById("subscribe-status");
   const description = document.getElementById("subscribe-description");
   const prompt = description.querySelector(".subscribe__prompt");
